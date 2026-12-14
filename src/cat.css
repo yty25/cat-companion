@@ -101,6 +101,10 @@
   gap: 8px;
 }
 
+.cat-room-actions {
+  flex-wrap: wrap;
+}
+
 .cat-room-controls {
   flex-wrap: wrap;
   justify-content: space-between;

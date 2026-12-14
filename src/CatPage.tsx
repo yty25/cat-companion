@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { Cat, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
+import { Cat, ScanFace, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
 import { createCatStage } from './cat-stage'
 import './cat.css'
 
-const posterUrl = import.meta.env.BASE_URL + 'models/cat-companion.png'
+const posterUrl = import.meta.env.BASE_URL + 'models/cat-companion.png?v=2'
 const motionPreference = '(prefers-reduced-motion: reduce)'
 const directions: Record<string, [number, number] | undefined> = {
   ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1],
@@ -89,6 +89,7 @@ export default function CatPage() {
       <div className="cat-room-actions" role="group" aria-label="视角控制">
         <button type="button" disabled={!ready} onClick={() => stage.current?.zoom(true)} aria-label="放大"><ZoomIn size={18} aria-hidden="true" /></button>
         <button type="button" disabled={!ready} onClick={() => stage.current?.zoom(false)} aria-label="缩小"><ZoomOut size={18} aria-hidden="true" /></button>
+        <button type="button" disabled={!ready} onClick={() => stage.current?.portrait()}><ScanFace size={17} aria-hidden="true" />看脸</button>
         <button type="button" disabled={!ready} onClick={() => stage.current?.reset()}><RotateCcw size={17} aria-hidden="true" />重置视角</button>
       </div>
       <label className="cat-room-motion">
@@ -97,6 +98,6 @@ export default function CatPage() {
       </label>
     </div>
     <p id={instructions} className="cat-room-hint">拖动转动视角，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
-    <p className="cat-room-note">这是根据六张照片制作的第一版坐姿模型，尺寸为估算。</p>
+    <p className="cat-room-note">坐姿取自她的正面照，背毛参考了俯拍照。模型尺寸为估算。</p>
   </section>
 }

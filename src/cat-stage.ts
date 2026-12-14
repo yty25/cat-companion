@@ -1,12 +1,12 @@
 import {
-  ACESFilmicToneMapping, Box3, CanvasTexture, Color, DirectionalLight, Group,
+  ACESFilmicToneMapping, Box3, Color, DirectionalLight, Group,
   HemisphereLight, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry,
-  Scene, Texture, Vector3, WebGLRenderer, type Object3D,
+  Scene, Texture, TextureLoader, Vector3, WebGLRenderer, type Object3D,
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=2'
 
 function disposeModel(model: Object3D) {
   model.traverse(object => {
@@ -22,26 +22,10 @@ function disposeModel(model: Object3D) {
   })
 }
 
-function makeShadow() {
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 64
-  const context = canvas.getContext('2d')!
-  const gradient = context.createRadialGradient(32, 32, 4, 32, 32, 32)
-  gradient.addColorStop(0, 'rgba(42, 55, 40, .23)')
-  gradient.addColorStop(1, 'rgba(42, 55, 40, 0)')
-  context.fillStyle = gradient
-  context.fillRect(0, 0, 64, 64)
-  const material = new MeshBasicMaterial({ map: new CanvasTexture(canvas), transparent: true, depthWrite: false })
-  const shadow = new Mesh(new PlaneGeometry(1, 1), material)
-  shadow.rotation.x = -Math.PI / 2
-  shadow.position.y = -.004
-  return shadow
-}
-
 export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, onError: () => void) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.toneMapping = ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.12
+  renderer.toneMappingExposure = 1.0
   const scene = new Scene()
   const camera = new PerspectiveCamera(35, 1, .02, 20)
   const controls = new OrbitControls(camera, canvas)
@@ -50,17 +34,26 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   controls.minPolarAngle = Math.PI * .15
   controls.enabled = false
 
-  scene.add(new HemisphereLight(new Color('#fff7e6'), new Color('#b0bca9'), 2.3))
-  const key = new DirectionalLight('#fff1d9', 2.35)
+  scene.add(new HemisphereLight(new Color('#fffaf4'), new Color('#c3c9d0'), 2.1))
+  const key = new DirectionalLight('#fff5e9', 1.35)
   key.position.set(-1.5, 1.8, 2)
-  const fill = new DirectionalLight('#e2edff', 1.1)
+  const fill = new DirectionalLight('#e8f1ff', .78)
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
-  const shadow = makeShadow()
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=2', () => {
+    if (!disposed) render()
+  })
+  const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
+    map: shadowMap, transparent: true, depthWrite: false, toneMapped: false,
+  }))
+  shadow.rotation.x = -Math.PI / 2
+  shadow.position.y = -.0005
   shadow.visible = false
   scene.add(key, fill, shadow, cat)
 
   let model: Object3D | undefined
+  const faceTarget = new Vector3()
+  let portraitDistance = 0
   let motion = false
   let disposed = false
   let animation = 0
@@ -85,9 +78,9 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     const { width, height } = canvas.getBoundingClientRect()
     if (!width || !height) return
     camera.aspect = width / height
-    camera.fov = camera.aspect < 1 ? Math.min(49, 35 / camera.aspect) : 35
+    camera.fov = 2 * Math.atan(Math.tan(35 * Math.PI / 360) / Math.min(1, camera.aspect)) * 180 / Math.PI
     camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio, 1.5), 2))
     renderer.setSize(width, height, false)
     render()
   }
@@ -113,12 +106,16 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     model.position.sub(new Vector3(center.x, bounds.min.y, center.z))
     cat.add(model)
     const extent = Math.max(size.x, size.y, size.z)
-    const distance = extent * 2.4
+    const distance = extent * 1.98
     shadow.visible = true
-    shadow.scale.set(size.x * 1.7, size.z * 1.55, 1)
-    controls.target.set(0, size.y * .48, 0)
-    camera.position.set(0, size.y * .61, distance)
-    controls.minDistance = extent * 1.05
+    // The baked footprint includes a 9 cm border on each side in model space.
+    shadow.scale.set(size.x + .18, size.z + .18, 1)
+    controls.target.set(0, size.y * .5, 0)
+    camera.position.set(0, size.y * .64, distance)
+    // The landmark sits on the nose bridge of the fitted seated mesh (glTF metres).
+    faceTarget.set(-.005, .374, .093).add(model.position)
+    portraitDistance = size.y * .73
+    controls.minDistance = extent * .48
     controls.maxDistance = extent * 4.5
     controls.enabled = true
     controls.update()
@@ -134,9 +131,17 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       syncMotion()
     },
     reset: () => controls.reset(),
+    portrait() {
+      if (!model) return
+      controls.target.copy(faceTarget)
+      camera.position.copy(faceTarget)
+      camera.position.z += portraitDistance
+      camera.position.y += portraitDistance * .035
+      controls.update()
+    },
     zoom(inward: boolean) {
-      if (inward) controls.dollyIn(1.17)
-      else controls.dollyOut(1.17)
+      if (inward) controls.dollyIn(1 / 1.17)
+      else controls.dollyOut(1 / 1.17)
     },
     rotate(horizontal: number, vertical: number) {
       if (horizontal) controls.rotateLeft(horizontal * .17)

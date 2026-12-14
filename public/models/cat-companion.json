@@ -1,17 +1,20 @@
 {
-  "revision": 1,
-  "source": "Owner-supplied six cat photographs; original mesh and groom built in Blender",
+  "revision": 2,
+  "source": "Six owner-supplied reference photographs. Seated silhouette, coat and facial markings fitted in Blender using cropped fur and facial texture samples.",
   "weight_kg": 4.5,
-  "dimensions": "estimated; no calibrated measurements",
+  "dimensions": "Estimated; no calibrated measurements",
+  "posed_height_cm": 49.8,
   "pose": "seated",
-  "triangles": 187577,
-  "bytes": 8994120,
-  "sha256": "f081c7d421b9dfa0a61d2391322218d3a5d49fc66708cc20b7153e109241becf",
+  "triangles": 217244,
+  "meshes": 17,
+  "embedded_images": 9,
+  "bytes": 9419940,
+  "sha256": "6b23fff309d1fca34433c0b1aedd42dfd784a7c6d723c4148f6408a463e7b14c",
   "animations": 0,
   "scene_count": 1,
   "limitations": [
-    "Reference-based approximation, not a calibrated 1:1 scan",
-    "Ribbon fur approximation for mobile WebGL",
-    "No deformable skeleton or animal action clips in this revision"
+    "Side profile and concealed anatomy inferred from photographs",
+    "Layered hair cards for real-time rendering",
+    "No deformable skeleton or animal action clips"
   ]
 }
