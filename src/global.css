@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+:root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #e9f0f1; background: #101d27; font-synthesis: none; text-rendering: optimizeLegibility; }
+body { margin: 0; min-width: 280px; min-height: 100svh; }
+main { width: min(1100px, 100%); margin: auto; padding: clamp(14px, 3vw, 36px); }
+button,input { font: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid #88cbe0; outline-offset: 3px; }
+.cat-room { max-width: none; background: #172935; border-color: #334957; color: #e9f0f1; }
+.cat-room-title { margin-bottom: 20px; }
+.cat-room-icon { color: #b0d8e5; background: #264250; }
+.cat-room-viewer { height: clamp(340px, 67svh, 760px); background: radial-gradient(ellipse at 50% 45%, #314d60, #172d3d 80%); border-color: #3d5666; }
+.cat-room button { color: #d9eaf0; background: #233e4e; border-color: #496371; }
+.cat-room button:hover:enabled { background: #345368; }
+.cat-room-hint,.cat-room-note { color: #bfd1db; font-size: .95rem; line-height: 1.7; }
+.cat-room-note { border-color: #344c5b; }
+.cat-room-status { background: #203b4e; border-color: #50758b; color: #edf5f7; }
+.cat-room-motion { font-size: 1rem; }
+.cat-room-motion input { accent-color: #94d2e7; }
+@media(max-width:540px) { .cat-room { padding: 16px; border-radius: 18px; } .cat-room-viewer { height: clamp(330px, 55svh, 620px); } }
