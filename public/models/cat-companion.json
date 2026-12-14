@@ -1,20 +1,23 @@
 {
-  "revision": 2,
-  "source": "Six owner-supplied reference photographs. Seated silhouette, coat and facial markings fitted in Blender using cropped fur and facial texture samples.",
+  "revision": 3,
+  "pose": "neutral standing",
   "weight_kg": 4.5,
-  "dimensions": "Estimated; no calibrated measurements",
-  "posed_height_cm": 49.8,
-  "pose": "seated",
-  "triangles": 217244,
-  "meshes": 17,
-  "embedded_images": 9,
-  "bytes": 9419940,
-  "sha256": "6b23fff309d1fca34433c0b1aedd42dfd784a7c6d723c4148f6408a463e7b14c",
+  "dimensions": "estimated from photographs; not measured",
+  "source": "Original connected subdivision mesh. Coat, eyes and mask based on the owner’s photographs.",
+  "editable_source": "source/companion-standing.blend",
+  "cage_vertices": 7722,
+  "cage_quads": 7558,
+  "triangles": 195982,
+  "meshes": 33,
+  "embedded_images": 12,
+  "bytes": 12921036,
+  "sha256": "f50c16200227b168778078545ac7d0b4e54990719159e768e221de37ada30db3",
   "animations": 0,
   "scene_count": 1,
+  "deformation_check": "source/deformation-check.json",
   "limitations": [
-    "Side profile and concealed anatomy inferred from photographs",
-    "Layered hair cards for real-time rendering",
-    "No deformable skeleton or animal action clips"
+    "Photograph-based proportions and inferred side profile",
+    "Static neutral standing pose; production rig, corrective poses and action clips remain future work",
+    "Real-time groom uses textured hair cards"
   ]
 }

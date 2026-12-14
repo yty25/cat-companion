@@ -1,12 +1,13 @@
 import {
-  ACESFilmicToneMapping, Box3, Color, DirectionalLight, Group,
+  AgXToneMapping, Box3, Color, DirectionalLight, Group,
   HemisphereLight, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry,
   Scene, Texture, TextureLoader, Vector3, WebGLRenderer, type Object3D,
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=2'
+const fieldOfView = 24
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=3'
 
 function disposeModel(model: Object3D) {
   model.traverse(object => {
@@ -24,23 +25,23 @@ function disposeModel(model: Object3D) {
 
 export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, onError: () => void) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
-  renderer.toneMapping = ACESFilmicToneMapping
+  renderer.toneMapping = AgXToneMapping
   renderer.toneMappingExposure = 1.0
   const scene = new Scene()
-  const camera = new PerspectiveCamera(35, 1, .02, 20)
+  const camera = new PerspectiveCamera(fieldOfView, 1, .02, 20)
   const controls = new OrbitControls(camera, canvas)
   controls.enablePan = false
   controls.maxPolarAngle = Math.PI * .54
   controls.minPolarAngle = Math.PI * .15
   controls.enabled = false
 
-  scene.add(new HemisphereLight(new Color('#fffaf4'), new Color('#c3c9d0'), 2.1))
-  const key = new DirectionalLight('#fff5e9', 1.35)
+  scene.add(new HemisphereLight(new Color('#fffaf4'), new Color('#c3c9d0'), 2.35))
+  const key = new DirectionalLight('#fff5e9', 1.55)
   key.position.set(-1.5, 1.8, 2)
   const fill = new DirectionalLight('#e8f1ff', .78)
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=2', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=3', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
@@ -78,7 +79,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     const { width, height } = canvas.getBoundingClientRect()
     if (!width || !height) return
     camera.aspect = width / height
-    camera.fov = 2 * Math.atan(Math.tan(35 * Math.PI / 360) / Math.min(1, camera.aspect)) * 180 / Math.PI
+    camera.fov = 2 * Math.atan(Math.tan(fieldOfView * Math.PI / 360) / Math.min(1, camera.aspect)) * 180 / Math.PI
     camera.updateProjectionMatrix()
     renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio, 1.5), 2))
     renderer.setSize(width, height, false)
@@ -106,16 +107,17 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     model.position.sub(new Vector3(center.x, bounds.min.y, center.z))
     cat.add(model)
     const extent = Math.max(size.x, size.y, size.z)
-    const distance = extent * 1.98
+    const projectedWidth = size.x * .92 + size.z * .40
+    const distance = Math.max(size.y, projectedWidth) * .57 / Math.tan(fieldOfView * Math.PI / 360) + .08
     shadow.visible = true
     // The baked footprint includes a 9 cm border on each side in model space.
     shadow.scale.set(size.x + .18, size.z + .18, 1)
-    controls.target.set(0, size.y * .5, 0)
-    camera.position.set(0, size.y * .64, distance)
-    // The landmark sits on the nose bridge of the fitted seated mesh (glTF metres).
-    faceTarget.set(-.005, .374, .093).add(model.position)
-    portraitDistance = size.y * .73
-    controls.minDistance = extent * .48
+    controls.target.set(-size.x * .07, size.y * .51, size.z * .023)
+    camera.position.copy(controls.target).add(new Vector3(distance * .40, distance * .16, distance * .92))
+    // The landmark sits on the nose bridge of the standing mesh (glTF metres).
+    faceTarget.set(.001, .284, .245).add(model.position)
+    portraitDistance = size.y * 1.31
+    controls.minDistance = size.y * .52
     controls.maxDistance = extent * 4.5
     controls.enabled = true
     controls.update()

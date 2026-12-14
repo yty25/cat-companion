@@ -3,7 +3,7 @@ import { Cat, ScanFace, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
 import { createCatStage } from './cat-stage'
 import './cat.css'
 
-const posterUrl = import.meta.env.BASE_URL + 'models/cat-companion.png?v=2'
+const posterUrl = import.meta.env.BASE_URL + 'models/cat-companion.png?v=3'
 const motionPreference = '(prefers-reduced-motion: reduce)'
 const directions: Record<string, [number, number] | undefined> = {
   ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1],
@@ -72,7 +72,7 @@ export default function CatPage() {
       <h1 id="cat-title">数字猫咪</h1>
     </header>
     <div className="cat-room-viewer" data-ready={ready}>
-      {!ready && <img className="cat-room-poster" src={posterUrl} alt="数字猫咪坐姿模型的静态预览" />}
+      {!ready && <img className="cat-room-poster" src={posterUrl} alt="数字猫咪站姿模型的静态预览" />}
       <canvas ref={canvas} key={attempt} className="cat-room-canvas"
         role="img" aria-label="数字猫咪的互动 3D 模型" aria-describedby={instructions}
         aria-hidden={!ready} tabIndex={ready ? 0 : -1} onKeyDown={handleKeyboard} />
@@ -98,6 +98,6 @@ export default function CatPage() {
       </label>
     </div>
     <p id={instructions} className="cat-room-hint">拖动转动视角，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
-    <p className="cat-room-note">坐姿取自她的正面照，背毛参考了俯拍照。模型尺寸为估算。</p>
+    <p className="cat-room-note">按她的照片重建的自然站姿，体型尺寸为估算。</p>
   </section>
 }
