@@ -16,15 +16,23 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第六版面部对照
+
+[直接看脸](https://yty25.github.io/cat-companion/?view=face&v=6) · [同机位对照与多角度视频](https://yty25.github.io/cat-companion/studies/portrait/) · [Blender 母版](source/companion-portrait.blend)
+
+对照页默认显示第六版正脸。选择“拖动对比”，左右移动分隔线即可比较同一机位下的第五版和第六版。也可以切换至斜侧或侧脸，观察眼睑、鼻梁、下巴和脸颊毛流。分隔线支持方向键调节。
+
+互动版根据视角计算两眼的窗光反射。[临时骨架检查脚本](source/check_portrait.py)和[检查结果](source/portrait-check.json)记录了模型的变形测试。
+
 ## 第五版面部精修
 
-[直接看脸](https://yty25.github.io/cat-companion/?view=face) · [正脸、斜侧与全身对照](https://yty25.github.io/cat-companion/studies/face/) · [Blender 母版](source/companion-face.blend)
+[正脸、斜侧与全身对照](https://yty25.github.io/cat-companion/studies/face/) · [Blender 母版](source/companion-face.blend)
 
 以第 8 张照片的眼距和鼻唇位置为主要参照，重塑了眼睑、须垫和下巴。虹膜以两眼各自的照片采样为基础，补入径向纹理和高光。鼻翼、鼻孔、唇线和胡须是独立的三维网格，随头部移动。尚无表情控制器或正式动作骨架。[临时骨架测试](source/check_face.py)和[结果](source/face-check.json)用于核对皮肤变形、毛发跟随和回到初始姿势的情况。
 
 ## 第四版照片校正
 
-[互动模型](https://yty25.github.io/cat-companion/) · [修模前后对照与 Blender 转台](https://yty25.github.io/cat-companion/studies/form/) · [可编辑的 Blender 工程](source/companion-photo-fit.blend)
+[修模前后对照与 Blender 转台](https://yty25.github.io/cat-companion/studies/form/) · [可编辑的 Blender 工程](source/companion-photo-fit.blend)
 
 用新增照片 8 的正脸校准眼线、鼻头、耳根与面部花色。近景补充了嘴边的短毛，照片 5 与 9 用于颈圈、背部和尾巴。母版使用 Blender 原生毛发曲线，网页使用从同一毛流生成的轻量毛片。毛根以独立 UV 绑定到皮肤。正式动作骨架和步态尚待制作，当前站姿与绝对尺寸按照片估计。
 
