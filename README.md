@@ -16,6 +16,14 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 照片校正版
+
+[互动模型](https://yty25.github.io/cat-companion/) · [修模前后对照与 Blender 转台](https://yty25.github.io/cat-companion/studies/form/) · [可编辑的 Blender 工程](source/companion-photo-fit.blend)
+
+用新增照片 8 的正脸校准眼线、鼻头、耳根与面部花色。近景补充了嘴边的短毛，照片 5 与 9 用于颈圈、背部和尾巴。母版使用 Blender 原生毛发曲线，网页使用从同一毛流生成的轻量毛片。毛根以独立 UV 绑定到皮肤。正式动作骨架和步态尚待制作，当前站姿与绝对尺寸按照片估计。
+
+[校正版变形测试](source/check_photo_fit.py)在临时骨架上移动前腿、后腿、头颈和尾巴，采样原生毛根的位移并检查皮肤自交。[查看测试结果](source/photo-fit-check.json)。
+
 ## 第三版模型
 
 [下载可编辑的 Blender 工程](source/companion-standing.blend)。在 Blender 4.5.17 LTS 中制作，贴图已打包。皮肤采用中立站姿，肩胛、四肢、骨盆、颈部和尾巴共用连续的细分网格。两眼各自有独立球体，眼睑边缘属于面部网格。脸部花纹与背部毛色来自猫主人提供的局部照片，身体尺寸和侧脸深度为估算。

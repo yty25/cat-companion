@@ -16,3 +16,5 @@ button:focus-visible, input:focus-visible { outline: 3px solid #88cbe0; outline-
 .cat-room-motion { font-size: 1rem; }
 .cat-room-motion input { accent-color: #94d2e7; }
 @media(max-width:540px) { .cat-room { padding: 16px; border-radius: 18px; } .cat-room-viewer { height: clamp(330px, 55svh, 620px); } }
+
+.cat-room-note a { color: #b0dfed; text-underline-offset: .2em; }

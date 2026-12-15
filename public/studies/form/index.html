@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="icon" href="../../favicon.svg">
+<title>她的造型对照 · 数字猫咪</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3ec;color:#242f2d;font:16px/1.65 "PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+main{width:min(100% - 36px,900px);margin:auto;padding:23px 0 54px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #c4cbc2;padding-bottom:12px}
+a{color:#225b49;text-underline-offset:.2em}
+nav a{text-decoration:none}h1,h2,p,figure{margin:0}
+h1,h2{font-family:"Songti SC","STSong",serif;font-weight:600;letter-spacing:.025em}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.22;margin:28px 0 15px}
+h2{font-size:1.55rem;line-height:1.34;margin-bottom:10px}
+header p,figcaption,.note{color:#47574f}header p{max-width:44em}
+figure,section{margin-top:23px}
+.controls{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:3px}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:42px;cursor:pointer}
+label span{padding:6px 12px;border-radius:5px;color:#384e43}
+input{position:absolute;opacity:0}
+input:checked+span{background:#244537;color:white}
+input:focus-visible+span,a:focus-visible,video:focus-visible{outline:2px solid #af5b30;outline-offset:2px}
+.stage{border-radius:8px;overflow:hidden;background:#374346}
+.stage img,video{display:block;width:100%;height:auto}
+figcaption{margin-top:11px;min-height:3.3em}
+section{border-top:1px solid #c4cbc2;padding-top:19px}
+video{max-height:580px;background:#354047;border-radius:8px;margin:12px 0}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 30px}
+.sources p{margin:.2em 0}
+@media(max-width:540px){main{width:calc(100% - 26px);padding-top:14px}label span{padding:5px 9px}h1{margin-top:22px}}
+</style>
+</head>
+<body><main>
+<nav aria-label="数字猫咪项目"><a href="../../">‹ 打开新版互动模型</a><a href="https://github.com/yty25/cat-companion/raw/refs/heads/main/source/companion-photo-fit.blend">下载本次 Blender 工程</a></nav>
+<header><h1>她的造型对照</h1><p>用相同机位和灯光比较第三版与照片校正版。第 8 张照片用来对齐双眼、鼻头与耳根，第 2 张补足脸部近景，第 5、9、10 张用来核对颈毛、背色和垂尾。</p></header>
+<figure>
+<div class="controls">
+<fieldset><legend>建模版本</legend><label><input type="radio" name="version" value="before"><span>第三版</span></label><label><input type="radio" name="version" value="after" checked><span>照片校正版</span></label></fieldset>
+<fieldset><legend>观察角度</legend><label><input type="radio" name="angle" value="standing" checked><span>全身</span></label><label><input type="radio" name="angle" value="profile"><span>侧面</span></label><label><input type="radio" name="angle" value="portrait"><span>面部</span></label></fieldset>
+</div>
+<div class="stage"><img id="photo" src="after-standing.webp" alt="照片校正版的全身视图" width="960" height="740"></div>
+<figcaption id="caption" aria-live="polite">胸腔更宽，尾巴降低，颈下的白毛向胸前垂落。站姿里，前爪承重仍显均匀。</figcaption>
+</figure>
+<section><h2>转一圈看轮廓</h2><video controls playsinline loop preload="none" poster="after-standing.webp" width="672" height="520" aria-label="本次 Blender 模型完整一周转台"><source src="turntable.mp4" type="video/mp4"></video><p class="note">固定站姿的 Blender 渲染。体长、肩高和侧脸深度按照片估算。</p></section>
+<section><h2>成品参照</h2><div class="sources">
+<div><a href="https://www.vfxgrace.com/product/british-shorthair-animation-blender-3d-model/">British Shorthair · VFX Grace ↗</a><p>看低身探爪时肩、腕与脚趾怎样传递重量，也看上眼睑遮住虹膜的程度。</p></div>
+<div><a href="https://www.fab.com/listings/9a7c2f56-d4e3-493e-9f76-cb8a39fa07a7">Ragdoll Cat · Nyilonelycompany ↗</a><p>看长毛猫的侧面。颈、腹和后腿处的毛长不同，腿与躯干的交界也会随之变化。</p></div>
+</div></section>
+</main>
+<script>
+const viewNames={standing:'全身',profile:'侧面',portrait:'面部'};
+const notes={
+  before:{standing:'第三版的胸廓偏窄，前腿从腕部到脚尖几乎一样粗。',profile:'腹底显得平直，后腿折角尖，尾尖向上卷成钩。',portrait:'两眼使用相同的虹膜和高光，眼睑外圈较硬，胡须走向接近平行。'},
+  after:{standing:'胸腔更宽，尾巴降低，颈下的白毛向胸前垂落。站姿里，前爪承重仍显均匀。',profile:'侧面可看见鼻梁到嘴部的距离缩短，尾巴从臀后向下伸展。肩胛到胸廓的起伏仍偏平。',portrait:'白色额斑和眼罩按照片 8 重新对齐，鼻头贴合嘴部，左右眼各用她自己的虹膜。眼睑和嘴角仍显生硬。'}
+};
+const picture=document.getElementById('photo');
+document.querySelector('.controls').addEventListener('change',()=>{
+  const version=document.querySelector('input[name=version]:checked').value;
+  const angle=document.querySelector('input[name=angle]:checked').value;
+  picture.src=version+'-'+angle+'.webp';
+  picture.alt=(version==='before'?'第三版':'照片校正版')+'的'+viewNames[angle]+'视图';
+  document.getElementById('caption').textContent=notes[version][angle];
+});
+</script>
+</body></html>

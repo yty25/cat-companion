@@ -3,7 +3,7 @@ import { Cat, ScanFace, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
 import { createCatStage } from './cat-stage'
 import './cat.css'
 
-const posterUrl = import.meta.env.BASE_URL + 'models/cat-companion.png?v=3'
+const posterUrl = import.meta.env.BASE_URL + 'models/cat-companion.png?v=4'
 const motionPreference = '(prefers-reduced-motion: reduce)'
 const directions: Record<string, [number, number] | undefined> = {
   ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1],
@@ -98,6 +98,6 @@ export default function CatPage() {
       </label>
     </div>
     <p id={instructions} className="cat-room-hint">拖动转动视角，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
-    <p className="cat-room-note">按她的照片重建的自然站姿，体型尺寸为估算。</p>
+    <p className="cat-room-note">按她的照片重建的自然站姿，体型尺寸为估算。 <a href={import.meta.env.BASE_URL + 'studies/form/'}>查看 Blender 转台与前后对照</a></p>
   </section>
 }

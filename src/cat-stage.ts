@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=3'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=4'
 
 function disposeModel(model: Object3D) {
   model.traverse(object => {
@@ -41,7 +41,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const fill = new DirectionalLight('#e8f1ff', .78)
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=3', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=4', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
@@ -59,7 +59,19 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   let disposed = false
   let animation = 0
 
-  const render = () => renderer.render(scene, camera)
+  // Keep the brush inside the frame when rotating to either side on a phone.
+  function render() {
+    const widthFactor = Math.abs(Math.sin(controls.getAzimuthalAngle()))
+    const profile = Math.max(0, (widthFactor - .4) / .6)
+    const fit = controls.target.distanceTo(faceTarget) < .001 ? 1 : 1 + .26 * profile
+    const tangent = Math.tan(fieldOfView * Math.PI / 360) * fit / Math.min(1, camera.aspect)
+    const fov = 2 * Math.atan(tangent) * 180 / Math.PI
+    if (Math.abs(camera.fov - fov) > .001) {
+      camera.fov = fov
+      camera.updateProjectionMatrix()
+    }
+    renderer.render(scene, camera)
+  }
   const animate = (time: number) => {
     cat.scale.y = 1 + Math.sin(time * .002) * .006
     render()
@@ -79,7 +91,6 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     const { width, height } = canvas.getBoundingClientRect()
     if (!width || !height) return
     camera.aspect = width / height
-    camera.fov = 2 * Math.atan(Math.tan(fieldOfView * Math.PI / 360) / Math.min(1, camera.aspect)) * 180 / Math.PI
     camera.updateProjectionMatrix()
     renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio, 1.5), 2))
     renderer.setSize(width, height, false)
@@ -115,7 +126,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     controls.target.set(-size.x * .07, size.y * .51, size.z * .023)
     camera.position.copy(controls.target).add(new Vector3(distance * .40, distance * .16, distance * .92))
     // The landmark sits on the nose bridge of the standing mesh (glTF metres).
-    faceTarget.set(.001, .284, .245).add(model.position)
+    faceTarget.set(0, .274, .241).add(model.position)
     portraitDistance = size.y * 1.31
     controls.minDistance = size.y * .52
     controls.maxDistance = extent * 4.5
