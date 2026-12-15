@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="icon" href="../../favicon.svg">
+<title>第五版面部对照 · 数字猫咪</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3ec;color:#242f2d;font:16px/1.65 "PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+main{width:min(100% - 36px,900px);margin:auto;padding:23px 0 54px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #c4cbc2;padding-bottom:12px}
+a{color:#225b49;text-underline-offset:.2em}
+nav a{text-decoration:none}h1,h2,p,figure{margin:0}
+h1,h2{font-family:"Songti SC","STSong",serif;font-weight:600;letter-spacing:.025em}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.22;margin:28px 0 15px}
+h2{font-size:1.55rem;line-height:1.34;margin-bottom:10px}
+header p,figcaption,.note{color:#47574f}header p{max-width:44em}
+figure,section{margin-top:23px}
+.controls{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:3px}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:42px;cursor:pointer}
+label span{padding:6px 12px;border-radius:5px;color:#384e43}
+input{position:absolute;opacity:0}
+input:checked+span{background:#244537;color:white}
+input:focus-visible+span,a:focus-visible,video:focus-visible{outline:2px solid #af5b30;outline-offset:2px}
+.stage{border-radius:8px;overflow:hidden;background:#374346}
+.stage img,video{display:block;width:100%;height:auto}
+figcaption{margin-top:11px;min-height:3.3em}
+section{border-top:1px solid #c4cbc2;padding-top:19px}
+video{max-height:580px;background:#354047;border-radius:8px;margin:12px 0}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 30px}
+.sources p{margin:.2em 0}
+@media(max-width:540px){main{width:calc(100% - 26px);padding-top:14px}label span{padding:5px 9px}h1{margin-top:22px}}
+</style>
+</head>
+<body><main>
+<nav aria-label="数字猫咪项目"><a href="../../?view=face">‹ 打开新版互动模型</a><a href="https://github.com/yty25/cat-companion/raw/refs/heads/main/source/companion-face.blend">下载本次 Blender 工程</a></nav>
+<header><h1>她的眼神和嘴角</h1><p>先看双眼之间的白斑，再看鼻尖下方的短沟。切换版本，比较眼睑覆盖虹膜的幅度，以及两侧胡须垫怎样接到下巴。</p></header>
+<figure>
+<div class="controls">
+<fieldset><legend>建模版本</legend><label><input type="radio" name="version" value="before"><span>第四版</span></label><label><input type="radio" name="version" value="after" checked><span>第五版</span></label></fieldset>
+<fieldset><legend>观察角度</legend><label><input type="radio" name="angle" value="front" checked><span>正脸</span></label><label><input type="radio" name="angle" value="cheek"><span>斜侧</span></label><label><input type="radio" name="angle" value="standing"><span>全身</span></label></fieldset>
+</div>
+<div class="stage"><img id="photo" src="after-front.webp" alt="第五版正脸" width="960" height="740"></div>
+<figcaption id="caption" aria-live="polite">两眼的高光更小，眼皮贴着眼球。鼻翼向内收，唇缝从鼻尖下方分向两侧。</figcaption>
+</figure>
+<section><h2>从左脸看到右脸</h2><video controls playsinline loop preload="none" poster="after-cheek.webp" width="672" height="520" aria-label="第五版面部多角度渲染"><source src="turntable.mp4" type="video/mp4"></video><p class="note">镜头绕固定站姿的模型移动。眼睛和口鼻主要参考第 2、3、8 张照片，侧脸深度由照片估计。网页互动版精简了毛发，本页保留 Blender 渲染的细节。</p></section>
+<section><a href="../form/">回看第三版与第四版的全身对照和转台</a></section>
+</main>
+<script>
+const viewNames={front:'正脸',cheek:'斜侧',standing:'全身'};
+const notes={
+ before:{front:'上眼睑倾斜，鼻翼与鼻孔的轮廓不清楚。',cheek:'从侧面可以看到鼻头下方的硬边，嘴线与脸面有间隙。',standing:'第四版确定了躯干比例、奶白色颈毛和尾巴的弧度。'},
+ after:{front:'两眼的高光更小，眼皮贴着眼球。鼻翼向内收，唇缝从鼻尖下方分向两侧。',cheek:'鼻翼有了凹陷，胡须从两侧鼓起的须垫长出。眼神和嘴角仍有些僵硬。',standing:'第五版保留站姿，收窄耳根附近的轮廓，让脸颊短毛逐渐过渡到胸前长毛。'}
+};
+const picture=document.getElementById('photo');
+document.querySelector('.controls').addEventListener('change',()=>{
+  const version=document.querySelector('input[name=version]:checked').value;
+  const angle=document.querySelector('input[name=angle]:checked').value;
+  picture.src=version+'-'+angle+'.webp';
+  picture.alt=(version==='before'?'第四版':'第五版')+'的'+viewNames[angle]+'视图';
+  document.getElementById('caption').textContent=notes[version][angle];
+});
+</script>
+</body></html>

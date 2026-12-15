@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=4'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=5'
 
 function disposeModel(model: Object3D) {
   model.traverse(object => {
@@ -41,7 +41,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const fill = new DirectionalLight('#e8f1ff', .78)
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=4', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=5', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
@@ -127,7 +127,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     camera.position.copy(controls.target).add(new Vector3(distance * .40, distance * .16, distance * .92))
     // The landmark sits on the nose bridge of the standing mesh (glTF metres).
     faceTarget.set(0, .274, .241).add(model.position)
-    portraitDistance = size.y * 1.31
+    portraitDistance = size.y * 1.12
     controls.minDistance = size.y * .52
     controls.maxDistance = extent * 4.5
     controls.enabled = true

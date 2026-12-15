@@ -16,7 +16,13 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
-## 照片校正版
+## 第五版面部精修
+
+[直接看脸](https://yty25.github.io/cat-companion/?view=face) · [正脸、斜侧与全身对照](https://yty25.github.io/cat-companion/studies/face/) · [Blender 母版](source/companion-face.blend)
+
+以第 8 张照片的眼距和鼻唇位置为主要参照，重塑了眼睑、须垫和下巴。虹膜以两眼各自的照片采样为基础，补入径向纹理和高光。鼻翼、鼻孔、唇线和胡须是独立的三维网格，随头部移动。尚无表情控制器或正式动作骨架。[临时骨架测试](source/check_face.py)和[结果](source/face-check.json)用于核对皮肤变形、毛发跟随和回到初始姿势的情况。
+
+## 第四版照片校正
 
 [互动模型](https://yty25.github.io/cat-companion/) · [修模前后对照与 Blender 转台](https://yty25.github.io/cat-companion/studies/form/) · [可编辑的 Blender 工程](source/companion-photo-fit.blend)
 
