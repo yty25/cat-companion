@@ -16,6 +16,27 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第二十七版 · 眼神与眉间白纹
+
+[旋转模型](https://yty25.github.io/cat-companion/?view=face&v=27) · [放大比较两版的眼睛](https://yty25.github.io/cat-companion/studies/silk27/?angle=front&version=split&detail=eyes#compare) · [仰头时的反光](https://yty25.github.io/cat-companion/studies/silk27/?angle=ceiling&version=split&detail=eyes#compare)
+
+这一轮把瞳孔受环境光的影响和瞳孔收缩分开调整，减轻眉下的暗影，让虹膜的下缘更柔和。仰头时两只眼睛看得更近，窗光随灯位变化。额间白纹朝右偏一点，眼角附近收窄。9,480 根短毛调整了走向，身体与脸部 509,091 根毛发的根部位置保持不变。
+
+### 打开工程
+
+- [站姿母版](https://github.com/yty25/cat-companion/releases/download/silk27/companion-silk27.blend)保留可编辑的皮肤、毛发和蒙皮权重。
+- [门后探头](https://github.com/yty25/cat-companion/releases/download/silk27/companion-maple27.blend)和[柜边暖光](https://github.com/yty25/cat-companion/releases/download/silk27/companion-linen27.blend)包含试摆骨架和两个室内场景。[校验文件](https://github.com/yty25/cat-companion/releases/download/silk27/SHA256SUMS)可核对下载结果。
+
+使用 Blender 4.5.17 打开工程，按 F12 渲染。选中 `Feline skin`，调节 `Daylight` 改变瞳孔大小，调节 `Dusk` 观察暗部回光。`GazeX`、`GazeZ` 控制视线，`Convergence` 控制近距离对焦，`Relax.L`、`Relax.R` 分别调节两侧眼睑。
+
+### 转头检查与限制
+
+630 个顶点的权重经过调整。28 个大角度姿势中，局部最大边长比从 1.692 降至 1.470，最小边长比从 0.456 上升到 0.565。第 99 百分位的最差值略有上升，从 1.345 到 1.349。另测了八条头颈路径的 81 个不同采样姿势，颈侧最大边长比约 1.504。两组中都未检出控制网格或细分皮肤自交。这些检查未覆盖采样间动作和全部毛发碰撞。母版尚未配备正式动作骨架，完整眨眼和步态仍待制作。
+
+[网页模型](https://yty25.github.io/cat-companion/models/companion-silk27.glb)约 25 MB，用 36,600 组透明毛片近似毛发。眼部反光与视线效果在网站里实现，单独打开 GLB 时会有差异。近看眉毛和下眼睑仍以 Blender 渲染为准。[第 26 版互动模型](https://yty25.github.io/cat-companion/?view=face&v=26)继续保留。
+
+[本版源文件与复测记录](https://github.com/yty25/cat-companion/tree/main/source/silk27)包含建模和复测脚本。重建时将脚本放在单独目录，用 Blender 4.5.17 后台打开第 26 版站姿母版并执行 `assemble.py`。重新打开生成的母版，可用 `facehd.py` 渲染正面与斜侧面，用 `web_coat.py` 导出网页模型。
+
 ## 第二十六版 · 从鼻尖到下巴
 
 [旋转查看第 26 版](https://yty25.github.io/cat-companion/?view=face&v=26) · [比较 7 组同机位渲染](https://yty25.github.io/cat-companion/studies/cedar26/) · [放大正面鼻口](https://yty25.github.io/cat-companion/studies/cedar26/?angle=front&version=split&detail=muzzle#compare) · [对照侧脸](https://yty25.github.io/cat-companion/studies/cedar26/?angle=side&version=split&detail=muzzle#compare)

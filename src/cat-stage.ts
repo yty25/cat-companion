@@ -7,8 +7,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-export const legacyModel = new URLSearchParams(window.location.search).get('v') === '23'
-const modelUrl = import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : 'models/companion-cedar26.glb')
+const revision = new URLSearchParams(window.location.search).get('v')
+export const legacyModel = revision === '23'
+const cedarModel = revision === '26'
+export const studyFolder = legacyModel ? 'veil23' : cedarModel ? 'cedar26' : 'silk27'
+const modelUrl = import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : `models/companion-${studyFolder}.glb`)
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -27,6 +30,15 @@ function layerCoat(mesh: Mesh) {
   }
 
   material.onBeforeCompile = shader => {
+    if (studyFolder === 'silk27') {
+      shader.defines = { ...shader.defines, SILK_COAT: 1 }
+      shader.vertexShader = 'varying float silkBrow;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
+        #include <begin_vertex>
+        float temple = smoothstep(.009, .027, abs(position.x)) * (1. - smoothstep(.050, .068, abs(position.x)));
+        silkBrow = smoothstep(.264, .285, position.y) * smoothstep(.176, .207, position.z) * temple;
+      `)
+      shader.fragmentShader = 'varying float silkBrow;\n' + shader.fragmentShader
+    }
     shader.fragmentShader = shader.fragmentShader.replace('#include <alphatest_fragment>', `
       #ifdef USE_MAP
         float edgeWidth = 0.17 + 0.14 * vMapUv.y;
@@ -34,7 +46,14 @@ function layerCoat(mesh: Mesh) {
         float width = smoothstep(0., edgeWidth, edgeDist);
         float root = smoothstep(0., .14, vMapUv.y);
         float taper = 1. - smoothstep(.53, 1., vMapUv.y);
-        diffuseColor.a = min(1., diffuseColor.a * (1.23 * width * root * taper));
+        #ifdef SILK_COAT
+          float tip = 1. - smoothstep(.40, 1., vMapUv.y);
+          float lift = .44 * smoothstep(.12, .49, edgeDist);
+          float density = mix(1.18 * taper, (.32 + lift) * tip, silkBrow);
+          diffuseColor.a = min(.96, diffuseColor.a * density * width * root);
+        #else
+          diffuseColor.a = min(1., diffuseColor.a * (1.23 * width * root * taper));
+        #endif
       #endif
       #include <alphatest_fragment>
     `)
@@ -92,6 +111,7 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
   material.onBeforeCompile = shader => {
     // Keep the historical comparison links on their original lighting.
     if (!legacyModel) shader.defines = { ...shader.defines, CEDAR_EYES: 1 }
+    if (!legacyModel && !cedarModel) shader.defines = { ...shader.defines, SILK_EYES: 1 }
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
     shader.uniforms.daylight = daylight
     shader.uniforms.gaze = gaze
@@ -185,8 +205,21 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
           float glimmer = sin(48. * pigment.x + 3. * sin(26. * pigment.y + eyeSign));
           float cover = 1. - smoothstep(-.04,.34,film.y);
           outgoingLight *= mix(1., .59 + .31 * cover + .074 * glimmer, ring);
+          #ifdef SILK_EYES
+            // Separate illumination of the pupil from the surrounding blue-grey pigment.
+            float value = dot(outgoingLight, vec3(.2126,.7152,.0722));
+            outgoingLight = mix(outgoingLight, vec3(value), .16 * ring);
+            vec3 stroma = texture2D(map, .5 + 1.108 * pigment).rgb;
+            float transition = smoothstep(.15,.279,iris) * (1. - smoothstep(.322,.417,iris));
+            outgoingLight = mix(outgoingLight, stroma * vec3(.77,.84,.895), transition * .28);
+            outgoingLight *= 1. + .036 * ring;
+            float veil = mix(.022,.032, smoothstep(-.21,.16,film.y));
+            outgoingLight += veil * vec3(.81,.838,.915) *
+              (1. - smoothstep(.20,.372,iris)) * (1. + .40 * daylight);
+          #else
           outgoingLight += (.012 + .006 * film.y) * vec3(.87,.92,1.) *
             (1. - smoothstep(.23,.36,iris)) * (1. + .48 * daylight);
+          #endif
         #endif
         outgoingLight += visible * room + vec3(.0026,.0031,.0034) * smoothstep(-.16,.51,ray.y);
       #endif

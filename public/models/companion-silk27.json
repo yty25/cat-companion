@@ -1,0 +1,62 @@
+{
+  "revision": 27,
+  "pose": "neutral standing",
+  "dimensions": "estimated from photographs; not measured",
+  "source": "Silk 27. Refined iris scatter, brow hairs, blaze edges and neck weights. Browser materials and hair cards approximate the Blender groom.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/silk27/companion-silk27.blend",
+  "cage_vertices": 7722,
+  "cage_quads": 7558,
+  "triangles": 256704,
+  "meshes": 33,
+  "embedded_images": 13,
+  "bytes": 25035352,
+  "sha256": "b512668faf49a5c4cfbcec261357719a72cfd614d450d5896617898f2217edba",
+  "animations": 0,
+  "scene_count": 1,
+  "deformation_check": "source/silk27/deformation-check.json",
+  "limitations": [
+    "Photograph-based proportions and inferred side profile",
+    "Standing pose. Partial lid closure, no production rig or action clips.",
+    "Real-time groom uses textured hair cards"
+  ],
+  "blender_strands": 546291,
+  "web_hair_cards": 36600,
+  "controls": [
+    "Relax.L",
+    "Relax.R",
+    "Daylight",
+    "GazeX",
+    "GazeZ",
+    "Convergence"
+  ],
+  "daylight_range": [
+    -1,
+    1
+  ],
+  "editable_sha256": "baee2d1bab3344d0e1685413d9e1b5a2e8fd0c517c0386fdfb9a8f5e626ec412",
+  "lid_range": [
+    -0.15,
+    1
+  ],
+  "web_presets": [
+    "level",
+    "alert",
+    "relax",
+    "daylight",
+    "dim"
+  ],
+  "gaze_range": [
+    -1,
+    1
+  ],
+  "web_gaze": [
+    "left",
+    "center",
+    "right",
+    "up"
+  ],
+  "convergence_range": [
+    0,
+    1
+  ]
+}

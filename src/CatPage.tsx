@@ -1,12 +1,12 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Cat, ScanFace, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
-import { createCatStage, legacyModel } from './cat-stage'
+import { createCatStage, legacyModel, studyFolder } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
 const posterUrl = import.meta.env.BASE_URL + (legacyModel
   ? (openPortrait ? 'studies/veil23/after-front.webp?v=23' : 'models/cat-companion.png?v=23')
-  : (openPortrait ? 'studies/cedar26/front.webp' : 'studies/cedar26/standing.webp'))
+  : `studies/${studyFolder}/${openPortrait ? 'front' : 'standing'}.webp`)
 const looks = [
   { name: 'left', label: '看左' },
   { name: 'center', label: '正前' },
@@ -123,7 +123,7 @@ export default function CatPage() {
     <header className="cat-room-title">
       <span className="cat-room-icon" aria-hidden="true"><Cat size={25} strokeWidth={1.65} /></span>
       <h1 id="cat-title">数字猫咪</h1>
-      <a className="cat-room-study" href={import.meta.env.BASE_URL + (legacyModel ? 'studies/veil23/' : 'studies/cedar26/')}>面部对比 ↗</a>
+      <a className="cat-room-study" href={import.meta.env.BASE_URL + `studies/${studyFolder}/`}>面部对比 ↗</a>
     </header>
     <div className="cat-room-viewer" data-ready={ready}>
       {!ready && <img className="cat-room-poster" src={posterUrl} alt="数字猫咪的静态预览" />}
@@ -178,7 +178,7 @@ export default function CatPage() {
     </div>
     <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
     <p className="cat-room-note">
-      <a href={import.meta.env.BASE_URL + 'studies/cedar26/'}>第 26 版预览 · 从鼻尖到下巴</a>
+      <a href={import.meta.env.BASE_URL + 'studies/silk27/'}>第 27 版预览 · 眼神与眉间白纹</a>
       <br />
       <a href={import.meta.env.BASE_URL + 'studies/veil23/?angle=nook&version=split'}>低头近照</a>
       {' · '}
