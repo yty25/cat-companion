@@ -1,0 +1,38 @@
+{
+  "R": {
+    "cornea": {
+      "area_px": 7827,
+      "width": 134,
+      "height": 83,
+      "centre_x": 260.4,
+      "centre_y": 633.6,
+      "max_chord_px": 76
+    },
+    "iris": {
+      "area_px": 7555,
+      "width": 133,
+      "height": 81,
+      "centre_x": 260.3,
+      "centre_y": 632.8,
+      "max_chord_px": 75
+    }
+  },
+  "L": {
+    "cornea": {
+      "area_px": 2873,
+      "width": 107,
+      "height": 44,
+      "centre_x": 542.8,
+      "centre_y": 665.9,
+      "max_chord_px": 36
+    },
+    "iris": {
+      "area_px": 2674,
+      "width": 105,
+      "height": 42,
+      "centre_x": 541.8,
+      "centre_y": 665.3,
+      "max_chord_px": 34
+    }
+  }
+}

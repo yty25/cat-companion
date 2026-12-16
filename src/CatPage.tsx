@@ -176,6 +176,8 @@ export default function CatPage() {
     </div>
     <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
     <p className="cat-room-note">
+      <a href={import.meta.env.BASE_URL + 'studies/willow24/'}>第 24 版预览 · 柜边探头</a>
+      <br />
       <a href={import.meta.env.BASE_URL + 'studies/veil23/?angle=nook&version=split'}>低头近照</a>
       {' · '}
       <a href={import.meta.env.BASE_URL + 'studies/veil23/#focus-distance'}>远近对照</a>

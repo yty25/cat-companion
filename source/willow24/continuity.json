@@ -1,0 +1,30 @@
+{
+  "baseline": "veil23",
+  "revision": "willow24",
+  "unchanged_mesh_topology": 35,
+  "rest_geometry_edits": [
+    "Mystacial and brow whiskers",
+    "Pinna.L",
+    "Pinna.R"
+  ],
+  "skin_keys_unchanged": true,
+  "shoulder_vertices": 237,
+  "peak_transfer": 0.10712200403213501,
+  "body_curve_roots_unchanged": 509091,
+  "body_curves_changed": 2410,
+  "body_tints_changed": 3093,
+  "whisker_length_error_mm": 4.571252734564268e-06,
+  "whisker_roots_unchanged": 52,
+  "pinnae": {
+    "L": {
+      "fixed_uv": 18600,
+      "max_root_travel_mm": 2.743293523788452,
+      "reshaped": 16173
+    },
+    "R": {
+      "fixed_uv": 18600,
+      "max_root_travel_mm": 1.893926978111267,
+      "reshaped": 17063
+    }
+  }
+}

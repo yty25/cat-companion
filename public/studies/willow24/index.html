@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d27">
+<title>探出头来 · 第 24 版 Blender 抢先预览 · 数字猫咪</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--paper:#f1f6f8;--quiet:#bbd0da;--line:#344c5b;--ice:#b0dfed;--gold:#f1c797}
+body{margin:0;background:#101d27;color:var(--paper);font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1080px,calc(100% - 44px));margin:auto}
+a,button,label{cursor:pointer;text-decoration:none;color:var(--ice);-webkit-tap-highlight-color:transparent}
+button{font:inherit;background:transparent;border:1px solid #597282;border-radius:8px;padding:0 14px;min-height:44px}
+a:focus-visible,button:focus-visible,input:focus-visible+span,#stage:focus-within{outline:3px solid #ffbf86;outline-offset:4px}
+nav,footer,.row,.bar,dialog div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 18px}
+nav,footer{padding:10px 0;font-size:.93rem}
+nav{border-bottom:1px solid var(--line)}
+nav a,footer a,.row a,dialog a{display:inline-flex;align-items:center;min-height:44px}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1,h2{font-family:"Songti SC",STSong,serif;letter-spacing:.04em;line-height:1.3}
+h1{font-size:clamp(2.1rem,5vw,4rem);margin:13px 0 18px}
+h2{font-size:clamp(1.45rem,3vw,2rem)}
+p,figcaption{color:var(--quiet)}
+img{display:block;width:100%;height:auto;background:#243847}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);align-items:center;gap:clamp(24px,6vw,84px);padding:30px 0 42px}
+.hero .still{width:min(100%,65svh);justify-self:center}
+.still{display:block;position:relative;overflow:hidden;cursor:zoom-in;border-radius:13px}
+.still::after{content:'↗';position:absolute;bottom:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;background:#101d27b8;color:white;border-radius:50%;font:20px system-ui}
+.kicker{color:var(--gold);font-size:.88rem;letter-spacing:.1em;font-weight:600}
+.hero p{max-width:24em}
+.hero .row{justify-content:start;gap:10px 20px;margin:25px 0 14px}
+.primary{color:#102735;background:var(--ice);padding:3px 18px;border-radius:8px;font-weight:600}
+small{font-size:.88rem;color:var(--quiet)}
+section,footer{border-top:1px solid var(--line);padding:28px 0 36px}
+section>p{margin:8px 0 18px}
+.bar{margin:16px 0}
+fieldset{display:flex;gap:4px;border:0;border-radius:10px;min-width:0;background:#1b303e;padding:3px}
+label{flex:1;white-space:nowrap}
+label span{min-height:44px;padding:6px 15px;display:grid;place-items:center;border-radius:8px;color:#c8dce3}
+input[type=radio],legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+input:checked+span,button[aria-pressed=true]{background:var(--ice);color:#102735;font-weight:600}
+#stage{position:relative;margin:auto;overflow:hidden;width:min(100%,var(--max,960px));background:#243847;aspect-ratio:var(--ratio,960/740);--position:50%;border-radius:12px;isolation:isolate;user-select:none;-webkit-user-select:none}
+#stage img,#split,.crop{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.crop{clip-path:inset(0 calc(100% - var(--position)) 0 0)}
+.magnified img{transform:scale(2);transform-origin:var(--origin)}
+.tag{position:absolute;top:12px;background:#101d27cf;color:white;border-radius:5px;padding:3px 9px;font-size:.85rem}
+.old{left:12px}.new{right:12px}
+.line{position:absolute;left:var(--position);top:0;bottom:0;width:2px;margin-left:-1px;background:white}
+.handle{position:absolute;left:clamp(24px,var(--position),100% - 24px);transform:translateX(-50%);bottom:8%;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#102735;background:white;font-size:23px}
+#divider{position:absolute;inset:0 -22px;margin:0;width:calc(100% + 44px);height:100%;appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+#divider::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px}
+#divider::-moz-range-thumb{width:44px;height:44px;border:0}
+.controls{justify-content:center;margin-block:12px}
+figcaption{text-align:center;font-size:.94rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gallery img{aspect-ratio:1;object-fit:cover}
+.gallery figcaption{padding-top:6px}
+.downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.downloads a{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1b303e;border-radius:8px}
+.downloads a::after{content:'↓'}
+dialog{background:#101d27;border:1px solid var(--line);border-radius:14px;padding:10px;width:fit-content;max-width:96vw;max-height:96svh}
+dialog::backdrop{background:#050d14e8}
+dialog img{max-height:calc(96svh - 82px);width:auto;max-width:100%;object-fit:contain;border-radius:8px}
+dialog div{padding-top:6px;gap:6px;font-size:.95rem}
+@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:.25em}button:hover,label:hover span,.downloads a:hover{background:#304c5e;color:white}}
+@media(max-width:760px){
+ main{width:calc(100% - 28px)}
+ nav,footer{padding:6px 0;gap:2px 8px;font-size:.86rem}
+ .hero{grid-template-columns:1fr;gap:17px;padding:14px 0 24px}
+ .hero .still{width:min(100%,47svh)}
+ h1{font-size:2rem;margin:4px 0 7px}
+ .hero .row{margin:12px 0 4px;gap:2px 12px}
+ .hero p{max-width:none}
+ section{padding:20px 0 25px}
+ .bar{margin-block:12px;gap:8px}
+ .angles{width:100%}
+ label span{padding:4px 6px;font-size:.9rem}
+ .controls{justify-content:space-between}
+ .modes{flex:1}
+ button{padding:0 9px;font-size:.9rem}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
+ .downloads{grid-template-columns:1fr}
+ .controls a{display:none}
+}
+@media(max-width:380px){nav,footer,.row a,label span,button{font-size:.8rem}label span{padding:3px 2px}button{padding:0 6px}.primary{padding-inline:12px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="数字猫咪"><a href="../../?view=face&amp;v=23">← 第 23 版互动模型</a><a href="#downloads">下载 Blender 工程 ↓</a></nav>
+<header class="hero">
+  <a class="still" href="linen.webp" aria-label="放大探头画面"><img src="linen.webp" width="960" height="1120" alt="暖色窗帘前，猫咪歪着头从一侧探出脸" fetchpriority="high"></a>
+  <div>
+    <div class="kicker">第 24 版　 /　 Blender 抢先预览</div>
+    <h1>探出头来</h1>
+    <p>它从柜板后探出头，露出两只眼睛。点开大图，看看眉须、鼻梁上的短毛和眼里的暖光。</p>
+    <div class="row"><a class="primary" href="#compare">对比两版 ↓</a><a href="#gallery">看更多姿势 ↓</a></div>
+    <small>本页展示第 24 版渲染图。网页互动模型仍是第 23 版。</small>
+  </div>
+</header>
+<section id="compare">
+  <h2>第 23 版与第 24 版</h2>
+  <p>左右拖动分隔线，也可以用方向键移动。切到单张后，点「查看大图」看细节。</p>
+  <div class="bar">
+    <fieldset class="angles">
+      <legend>观察角度</legend>
+      <label><input type="radio" name="angle" value="front" checked><span>正脸</span></label>
+      <label><input type="radio" name="angle" value="cheek"><span>斜侧</span></label>
+      <label><input type="radio" name="angle" value="ceiling"><span>仰头</span></label>
+      <label><input type="radio" name="angle" value="seat"><span>低头</span></label>
+      <label><input type="radio" name="angle" value="standing"><span>全身</span></label>
+    </fieldset>
+    <button type="button" id="zoom" aria-controls="stage" aria-pressed="false">局部放大</button>
+  </div>
+  <figure>
+    <div id="stage">
+      <img id="photo" src="after-front.webp" alt="第 24 版正脸" width="960" height="740" draggable="false">
+      <div id="split">
+        <div class="crop"><img id="previous" src="before-front.webp" alt="第 23 版正脸" width="960" height="740" draggable="false"></div>
+        <span class="tag old">第 23 版</span><span class="tag new">第 24 版</span>
+        <span class="line"></span><span class="handle" aria-hidden="true">↔</span>
+        <input id="divider" type="range" min="0" max="100" value="50" aria-label="移动两版之间的分隔线">
+      </div>
+    </div>
+    <div class="bar controls">
+      <fieldset class="modes">
+        <legend>对比方式</legend>
+        <label><input type="radio" name="version" value="before"><span>第 23 版</span></label>
+        <label><input type="radio" name="version" value="split" checked><span>拖动对比</span></label>
+        <label><input type="radio" name="version" value="after"><span>第 24 版</span></label>
+      </fieldset>
+      <button type="button" id="large" hidden>查看大图</button>
+    </div>
+    <figcaption id="caption" aria-live="polite"></figcaption>
+  </figure>
+</section>
+<section id="gallery">
+  <h2>第 24 版 · 六个瞬间</h2>
+  <p>点开任意一张，查看完整画面。</p>
+  <div class="gallery">
+    <figure><a class="still" href="portrait.webp"><img src="portrait.webp" width="1080" height="1350" loading="lazy" alt="室内肖像"></a><figcaption>室内肖像</figcaption></figure>
+    <figure><a class="still" href="sofa.webp"><img src="sofa.webp" width="880" height="800" loading="lazy" alt="暖光下的眼神"></a><figcaption>暖光</figcaption></figure>
+    <figure><a class="still" href="door.webp"><img src="door.webp" width="880" height="800" loading="lazy" alt="侧光下的脸颊"></a><figcaption>侧光</figcaption></figure>
+    <figure><a class="still" href="side.webp"><img src="side.webp" width="960" height="740" loading="lazy" alt="侧脸轮廓"></a><figcaption>侧脸</figcaption></figure>
+    <figure><a class="still" href="lift.webp"><img src="lift.webp" width="880" height="800" loading="lazy" alt="抬头看向上方"></a><figcaption>抬头</figcaption></figure>
+    <figure><a class="still" href="after-nook.webp"><img src="after-nook.webp" width="900" height="1200" loading="lazy" alt="标准灯下的低头近照"></a><figcaption>低头近照</figcaption></figure>
+  </div>
+</section>
+<section id="downloads">
+  <h2>Blender 工程</h2>
+  <p>选择第 24 版的主模型，或下载带有对应姿势和灯光的场景。</p>
+  <div class="downloads">
+    <a href="https://github.com/yty25/cat-companion/releases/download/willow24/companion-willow24.blend">主模型</a>
+    <a href="https://github.com/yty25/cat-companion/releases/download/willow24/companion-linen24.blend">探头</a>
+    <a href="https://github.com/yty25/cat-companion/releases/download/willow24/companion-ceiling24.blend">仰头与耳朵试摆</a>
+    <a href="https://github.com/yty25/cat-companion/releases/download/willow24/companion-seat24.blend">窗光下低头</a>
+  </div>
+</section>
+<footer><a href="../veil23/">← 第 23 版对照页</a><a href="../../?view=face&amp;v=23">第 23 版互动模型 ↗</a></footer>
+</main>
+<dialog id="viewer" aria-label="查看大图">
+  <img alt="">
+  <div><a target="_blank" rel="noopener">打开原尺寸图片 ↗</a><button type="button" autofocus>关闭</button></div>
+</dialog>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const selected=name=>$('input[name='+name+']:checked').value;
+const angles={
+ front:[960,740,'50% 46%','看眼睛里的高光，再沿鼻尖下方的唇线看到嘴角。','正脸'],
+ cheek:[960,740,'33% 55%','斜侧看鼻尖和脸颊的轮廓，留意胡须根部的短毛。','斜侧'],
+ ceiling:[1694,1540,'50% 26%','第 24 版在仰头时试着调整了耳朵的朝向。放大看耳尖和耳根的位置。','仰头'],
+ seat:[900,1200,'52% 54%','低头时，看眼皮下露出的蓝灰色和眼里的窗光。','窗光下低头'],
+ standing:[960,740,'54% 50%','沿背线看到尾尖，比较后腿和尾巴外侧的毛束。','全身站姿']
+};
+const stage=$('#stage'),divider=$('#divider'),photo=$('#photo'),previous=$('#previous'),zoom=$('#zoom'),viewer=$('#viewer');
+function reveal(){
+ const x=divider.valueAsNumber;
+ stage.style.setProperty('--position',x+'%');
+ divider.setAttribute('aria-valuetext','第 23 版占 '+x+'%，第 24 版占 '+(100-x)+'%');
+ $('.old').hidden=x*stage.clientWidth<8800;
+ $('.new').hidden=(100-x)*stage.clientWidth<8800;
+}
+function update(){
+ const angle=selected('angle'),version=selected('version'),before=version==='before',split=version==='split';
+ const [width,height,origin,hint,name]=angles[angle];
+ stage.style.setProperty('--ratio',width+' / '+height);
+ stage.style.setProperty('--max','min('+width+'px, max(300px, '+(width/height*70).toFixed(2)+'svh))');
+ stage.style.setProperty('--origin',origin);
+ for(const image of [photo,previous]){image.width=width;image.height=height}
+ photo.src=(before?'before-':'after-')+angle+'.webp';
+ photo.alt=(before?'第 23 版':'第 24 版')+name;
+ previous.src='before-'+angle+'.webp';
+ previous.alt='第 23 版'+name;
+ $('#split').hidden=!split;
+ $('#large').hidden=split;
+ $('#caption').textContent=hint;
+ reveal();
+}
+const query=new URLSearchParams(location.search);
+for(const input of document.querySelectorAll('input[type=radio]')){
+ if(query.get(input.name)===input.value)input.checked=true;
+ input.addEventListener('change',update);
+}
+zoom.onclick=()=>{
+ const active=stage.classList.toggle('magnified');
+ zoom.setAttribute('aria-pressed',String(active));
+ zoom.textContent=active?'恢复原图':'局部放大';
+};
+function enlarge(image){
+ if(!viewer.showModal){location.href=image.src;return}
+ $('#viewer img').src=$('#viewer a').href=image.src;
+ $('#viewer img').alt=image.alt;
+ viewer.showModal();
+}
+document.querySelectorAll('.still').forEach(link=>link.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();enlarge(link.querySelector('img'));
+});
+$('#large').onclick=()=>enlarge(photo);
+$('#viewer button').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+divider.addEventListener('input',reveal);
+window.addEventListener('resize',reveal);
+window.addEventListener('pageshow',update);
+update();
+</script>
+</body>
+</html>

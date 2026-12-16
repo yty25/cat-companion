@@ -16,6 +16,23 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第二十四版 · 柜边探头
+
+[看柜边暖光与多角度对照](https://yty25.github.io/cat-companion/studies/willow24/) · [打开第二十三版互动模型](https://yty25.github.io/cat-companion/?view=face&v=23)
+
+这是可编辑的 Blender 预览。新做的柜边场景里，猫歪着头从柜板后探出脸。窗帘、柜板和光源都在场景里，可以移动相机检查遮挡和眼里的反光。预览页只展示模型渲染。站点里的实时互动模型仍为第二十三版。
+
+- [站姿母版](https://github.com/yty25/cat-companion/releases/download/willow24/companion-willow24.blend)保留全身毛发、眼睑和视线控制。用它继续建模和绑定。
+- [柜边探头](https://github.com/yty25/cat-companion/releases/download/willow24/companion-linen24.blend)包含暖光、布帘、柜板与歪头姿势。
+- [仰头看灯](https://github.com/yty25/cat-companion/releases/download/willow24/companion-ceiling24.blend)单独转动了左耳，适合比较耳尖轮廓。
+- [低头窗光](https://github.com/yty25/cat-companion/releases/download/willow24/companion-seat24.blend)可近看鼻梁短毛、眉须和角膜反射。
+
+在 Blender 4.5 中打开工程后按 F12 可重渲。站姿下猫的左耳尖降低约 2.7 毫米，右耳尖降低约 1.7 毫米。37,200 根耳毛沿原有附着位置跟随耳廓。调整了 52 根胡须和眉须的弯曲与粗细，长度和根部位置保持不变。鼻梁处缩短了 2,410 根毛，鼻头上沿透出少量粉色。
+
+肩部 237 个顶点重新分配了颈部和胸部的权重。8 条头颈路径的 81 个抽样姿态中，皮肤网格最大边长比由 1.775 降至 1.646，仍有局部拉伸。这些姿态和另外 28 个大角度姿态均未检出皮肤基础网格或细分表面自交。检查未覆盖所有连续帧、眼球及毛发碰撞。测试骨架供姿势检查使用，完整闭眼和行走尚未完成。
+
+[四份工程的校验文件](https://github.com/yty25/cat-companion/releases/download/willow24/SHA256SUMS)
+
 ## 第二十三版 · 眼里的窗光与嘴角
 
 [看正脸](https://yty25.github.io/cat-companion/?view=face&v=23) · [低头换光](https://yty25.github.io/cat-companion/studies/veil23/?angle=nook&version=after&light=seat) · [两版嘴角](https://yty25.github.io/cat-companion/studies/veil23/?angle=muzzle&version=split) · [侧身与尾尖](https://yty25.github.io/cat-companion/studies/veil23/?angle=flank&version=split)
