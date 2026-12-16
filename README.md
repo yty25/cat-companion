@@ -16,6 +16,16 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第十二版鼻口与表情
+
+[转动模型](https://yty25.github.io/cat-companion/?view=face&v=12) · [第十一、十二版鼻口特写](https://yty25.github.io/cat-companion/studies/muzzle12/?angle=muzzle&version=split) · [四种角度和光线](https://yty25.github.io/cat-companion/studies/muzzle12/#lift) · [Blender 工程](source/companion-muzzle12.blend)
+
+按两眼的间距对齐歪头和抬头的照片后，调低鼻头的粉色区域，重塑鼻翼和鼻孔的内弯，缩短嘴角露出的唇线。须垫上的短毛绕过胡须根部，向两侧散开。额头的白毛分出长短不同的几束。七组对照使用同一机位。另有四幅头部姿态渲染和一幅室内暖光肖像。
+
+工程使用 Blender 4.5 LTS 制作，包含 546,243 根毛发曲线。按 F12 可渲染正面。选中 Feline skin，可在形态键中分别调整 Relax.L 和 Relax.R，在自定义属性中调整 Daylight。已检查部分闭眼和小幅屈伸，完整骨架、眨眼及步行动作仍待制作。网页端使用简化的毛发和三组预设神态。早期对照页保留各版静帧和独立工程，互动模型始终展示最新版。
+
+[鼻口及胡须距离](source/muzzle12-distances.json) · [眼睑](source/muzzle12-lids.json) · [虹膜](source/muzzle12-eyes.json) · [头部姿态](source/muzzle12-poses.json) · [皮肤与权重](source/muzzle12-check.json)
+
 ## 第十一版眼神、胸毛和站姿
 
 [互动模型](https://yty25.github.io/cat-companion/?view=face&v=11) · [眼睛近照](https://yty25.github.io/cat-companion/studies/nuance/?angle=eyes&version=split) · [站姿对照](https://yty25.github.io/cat-companion/studies/nuance/?angle=standing&version=split) · [Blender 工程](source/companion-nuance.blend)
