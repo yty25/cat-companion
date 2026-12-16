@@ -26,5 +26,9 @@
     "Relax.L",
     "Relax.R",
     "Daylight"
+  ],
+  "daylight_range": [
+    -1,
+    1
   ]
 }

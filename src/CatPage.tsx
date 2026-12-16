@@ -9,6 +9,7 @@ const expressions = [
   { name: 'level', label: '平视' },
   { name: 'relax', label: '放松' },
   { name: 'daylight', label: '日光' },
+  { name: 'dim', label: '暗光' },
 ] as const
 type Expression = typeof expressions[number]['name']
 const motionPreference = '(prefers-reduced-motion: reduce)'
@@ -134,7 +135,7 @@ export default function CatPage() {
         减少动态效果
       </label>
     </div>
-    <p id={instructions} className="cat-room-hint">选神态看近景。拖动旋转，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
+    <p id={instructions} className="cat-room-hint">日光和暗光调节瞳孔。拖动旋转，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
     <p className="cat-room-note">
       <a href={import.meta.env.BASE_URL + 'studies/muzzle12/'}>第十二版鼻口对照</a>
       {' · '}

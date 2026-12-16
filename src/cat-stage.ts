@@ -80,7 +80,8 @@ function addCornealReflection(material: Material, daylight: { value: number }) {
         float r = length(radial);
         vec2 ray = radial / max(r, 0.00001);
         float contracted = 1.0 / max(1.0, length(ray * vec2(7.69, 5.38)));
-        float pupil = mix(0.296, contracted, daylight);
+        // Negative values enlarge the pupil uniformly. Positive values narrow it into an oval.
+        float pupil = mix(0.296, contracted, max(0.0, daylight)) - 0.059 * min(daylight, 0.0);
         float blend = clamp(min(r / pupil, (0.423 - r) / max(0.001, 0.423 - pupil)), 0.0, 1.0);
         return uv + ray * blend * (0.296 - pupil);
       }
@@ -92,7 +93,7 @@ function addCornealReflection(material: Material, daylight: { value: number }) {
       `)
       .replace('#include <emissivemap_fragment>', `
         #ifdef USE_EMISSIVEMAP
-          totalEmissiveRadiance = texture2D(emissiveMap, irisUv(vEmissiveMapUv)).rgb * (0.151 + 0.44 * daylight);
+          totalEmissiveRadiance = texture2D(emissiveMap, irisUv(vEmissiveMapUv)).rgb * (0.151 + 0.44 * max(0.0, daylight) + 0.112 * min(0.0, daylight));
         #endif
       `)
     // Undo the offset of the pigment within each 18.63 × 18.25 mm UV map.
@@ -295,9 +296,9 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       syncMotion()
     },
     reset: () => controls.reset(),
-    expression(name: 'level' | 'relax' | 'daylight') {
-      daylight.value = name === 'daylight' ? 1 : name === 'relax' ? .12 : 0
-      const fall = name === 'relax' ? 1 : name === 'daylight' ? .15 : 0
+    expression(name: 'level' | 'relax' | 'daylight' | 'dim') {
+      daylight.value = name === 'daylight' ? 1 : name === 'relax' ? .12 : name === 'dim' ? -1 : 0
+      const fall = name === 'relax' ? 1 : name === 'daylight' ? .15 : name === 'dim' ? .11 : 0
       for (const { weights, index } of upperLids) weights[index] = fall
       render()
     },
