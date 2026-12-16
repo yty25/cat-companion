@@ -1,0 +1,50 @@
+{
+  "sha256": "3cc6a0bbd341a6b57485ce7cfd23f3deeefe394bb7b8e3621ae9e8331818dc0b",
+  "per_pose": 6666,
+  "free_spans": 3,
+  "poses": {
+    "curious": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "lift": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "door": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "sofa": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "portrait": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "ceiling": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    }
+  },
+  "sample": "Intervals between the four free controls. Excludes the follicle span. Straight chords, no radius. Evaluated surfaces."
+}

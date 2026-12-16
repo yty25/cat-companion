@@ -16,6 +16,27 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十五版 · 眼神和额心白纹
+
+[正面和暖灯下的双眼](https://yty25.github.io/cat-companion/studies/mist35/) · [额心白纹](https://yty25.github.io/cat-companion/studies/mist35/?angle=crest#compare) · [放松表情](https://yty25.github.io/cat-companion/studies/mist35/rest.webp) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/mist35/companion-mist35.blend) · [放松表情工程](https://github.com/yty25/cat-companion/releases/download/mist35/companion-rest35.blend) · [校验值](source/mist35/SHA256SUMS)
+
+白纹收短，尖端仍有小分叉。重新梳理 6,666 根额头和眼角短毛，并调整了 2,934 根毛发的颜色。皮肤网格、毛根、权重和形态键保持不变。眼部材质调整了中等光线下的瞳孔大小、窗影和蓝灰色虹膜的明暗。[毛发改动](source/mist35/sweep.json) · [眼部材质](source/mist35/drift.py)
+
+微距配对图用同一机位和光线拍摄两版模型。双眼微距使用相同的日光控制值 0.14，暖光微距使用 −0.24。正面与斜侧肖像另按明亮环境设置瞳孔。可旋转的[网页轻量模型](https://yty25.github.io/cat-companion/?view=face&v=33)仍为第 33 版。
+
+对改变走向的细毛逐根采样，[81 个常规姿态](source/mist35/distance35.json)、[六个特写](source/mist35/angles.json)和[放松表情](source/mist35/rest-free.json)中均未检出采样点进入皮肤。另检查了[常规姿态](source/mist35/passages.json)和[六个特写](source/mist35/through.json)中的毛发自由段与眼球、角膜及皮肤的相交情况。测试不含毛根首段、曲线半径、毛发间碰撞和连续动作。放松表情沿用站姿和 30 根临时骨骼，正式绑定与完整眨眼待制作。
+
+### 复现第 35 版
+
+下载[第 34 版母版](https://github.com/yty25/cat-companion/releases/download/rose34/companion-rose34.blend)到仓库根目录，在干净副本中用 Blender 4.5.17 LTS 运行。两份新工程会保存在 `source/mist35/`。打开后按 F12 渲染完整毛发。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-rose34.blend --python-exit-code 1 -P source/mist35/build.py
+cd source/mist35
+SAVE=1 NO_RENDER=1 blender -b --factory-startup --disable-autoexec companion-mist35.blend --python-exit-code 1 -P rest.py
+blender -b --factory-startup --disable-autoexec companion-rest35.blend --python-exit-code 1 -P rest-check.py -P rest-free.py
+```
+
 ## 第三十四版 · 鼻尖、胡须垫与放松的眼神
 
 [三组同机位微距对照与三张肖像](https://yty25.github.io/cat-companion/studies/rose34/) · [放松表情大图](https://yty25.github.io/cat-companion/studies/rose34/rest.webp) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/rose34/companion-rose34.blend) · [放松表情工程](https://github.com/yty25/cat-companion/releases/download/rose34/companion-rest34.blend) · [文件校验](source/rose34/SHA256SUMS)

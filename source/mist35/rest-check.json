@@ -1,0 +1,21 @@
+{
+  "study": "Resting Gaze",
+  "cage_intersections": 0,
+  "subdivided_intersections": 0,
+  "eye_centres_px": [
+    [
+      433,
+      367
+    ],
+    [
+      613,
+      392
+    ]
+  ],
+  "gaze_X": -0.205,
+  "gaze_Z": -0.048,
+  "Daylight": 0.172,
+  "convergence": 0.12,
+  "pose_bones": 30,
+  "camera_elevation_deg": 24.311
+}
