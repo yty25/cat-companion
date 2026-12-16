@@ -1,0 +1,82 @@
+{
+  "master_sha256": "75c0a1b076607c00a5b45bf5af862ac93efb91684093185bafa1be43c3b75053",
+  "strands": 546291,
+  "points": 2731455,
+  "points_per_strand": 5,
+  "groups": [
+    {
+      "name": "Combed undercoat and guard hairs",
+      "first": 0,
+      "count": 509091,
+      "radius_m": [
+        1.4160293630993692e-06,
+        7.0998961746227e-05
+      ],
+      "moved_strands": 32955,
+      "moved_points": 163438,
+      "max_delta_mm": 4.1055879555642605,
+      "round_trip_error_m": 0.0
+    },
+    {
+      "name": "Ear velvet.R",
+      "first": 509091,
+      "count": 18600,
+      "radius_m": [
+        2.669539469479787e-07,
+        6.124219362391159e-05
+      ],
+      "moved_strands": 0,
+      "moved_points": 0,
+      "max_delta_mm": 0.0,
+      "round_trip_error_m": 0.0
+    },
+    {
+      "name": "Ear velvet.L",
+      "first": 527691,
+      "count": 18600,
+      "radius_m": [
+        3.061298059492401e-07,
+        6.148926331661642e-05
+      ],
+      "moved_strands": 0,
+      "moved_points": 0,
+      "max_delta_mm": 0.0,
+      "round_trip_error_m": 0.0
+    }
+  ],
+  "subdivision": 2,
+  "format": "little-endian IEEE 754 float32, no header",
+  "axes": [
+    "X",
+    "Z",
+    "-Y"
+  ],
+  "units": "m",
+  "neutral": {
+    "file": "companion-prism42-fur.bin",
+    "bytes": 52443936,
+    "sha256": "3aa4f68c84c6a096f8b8c9af3999c008909b44a14b8a8d0f9fd6734c942fd419",
+    "point_xyz_radius_byte_offset": 0,
+    "strand_linear_rgba_byte_offset": 43703280,
+    "min_xyz": [
+      -0.12493642419576645,
+      0.00027999840676784515,
+      -0.49685633182525635
+    ],
+    "max_xyz": [
+      0.2234276384115219,
+      0.33461427688598633,
+      0.2697390913963318
+    ]
+  },
+  "relax": {
+    "file": "companion-prism42-relax.bin",
+    "bytes": 32777460,
+    "sha256": "a464bbc9635f618efbf205b6b7425a3585c6629da3f45c5b4cbc2f119c225944",
+    "left": 0.85,
+    "right": 0.75,
+    "point_xyz_delta_byte_offset": 0,
+    "unchanged_radius_and_tint": true,
+    "exact_float32_round_trip": true
+  }
+}

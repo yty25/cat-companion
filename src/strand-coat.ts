@@ -6,11 +6,12 @@ import {
 export const strandCount = 546291
 export const pointCount = strandCount * 5
 const n = strandCount
-const sizes = { fur: n * 96, motion: 32955 * 64, light: n * 4 }
+const sizes = { fur: n * 96, motion: 32955 * 64, light: n * 4, tints: 1845 * 16 }
 type Key = keyof typeof sizes
 
 async function requestFile(key: Key, signal: AbortSignal, update: (bytes: number) => void) {
-  const source = await fetch(import.meta.env.BASE_URL + 'models/companion-window40-' + key + '.bin', { signal })
+  const revision = key === 'tints' ? 'prism42' : 'window40'
+  const source = await fetch(import.meta.env.BASE_URL + `models/companion-${revision}-${key}.bin`, { signal })
   if (!source.ok) throw new Error('Missing ' + key)
   const expected = sizes[key]
   if (!source.body) {
@@ -33,17 +34,38 @@ async function requestFile(key: Key, signal: AbortSignal, update: (bytes: number
   return bytes.buffer
 }
 
+// Only RGB changed in the full coat. Apply one sorted record per affected
+// strand before constructing the GPU buffers. Never mutate a cached response.
+function applyTints(fur: ArrayBuffer, records: ArrayBuffer) {
+  const rgba = new Float32Array(fur, n * 80)
+  const data = new DataView(records)
+  let last = -1
+  for (let at = 0; at < records.byteLength; at += 16) {
+    const id = data.getUint32(at, true)
+    if (id <= last || id >= n) throw new Error('Invalid pigment index')
+    last = id
+    for (let k = 0; k < 3; k++) {
+      const value = data.getFloat32(at + 4 * (k + 1), true)
+      if (!Number.isFinite(value) || value < 0 || value > 1) throw new Error('Invalid pigment channel')
+      rgba[id * 4 + k] = value
+    }
+  }
+}
+
 // All five controls and their measured radii are retained. Each control gets
 // two camera-facing edges in the vertex shader. The fixed index buffer is
 // shared by every fibre. No pre-baked textures or representative clumps.
-export async function loadStrands(signal: AbortSignal, progress: (part: number) => void) {
+export async function loadStrands(signal: AbortSignal, progress: (part: number) => void, prism: boolean) {
   let loaded = 0
-  const total = sizes.fur + sizes.motion + sizes.light
+  const total = sizes.fur + sizes.motion + sizes.light + (prism ? sizes.tints : 0)
   function get(key: Key) {
     return requestFile(key, signal, more => { loaded += more; progress(loaded / total) })
   }
-  const [fur, motion, light] = await Promise.all([get('fur'), get('motion'), get('light')])
+  const [fur, motion, light, tints] = await Promise.all([
+    get('fur'), get('motion'), get('light'), prism ? get('tints') : null,
+  ])
   if (signal.aborted) throw new DOMException('Cancelled', 'AbortError')
+  if (tints) applyTints(fur, tints)
   const moved = new Uint32Array(motion, 0, sizes.motion / 64)
   const offsets = new Float32Array(motion, moved.byteLength)
   const expanded = new Float32Array(n * 15)

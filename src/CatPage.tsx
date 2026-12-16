@@ -1,16 +1,18 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Cat, ScanFace, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
-import { complete, createCatStage, gazeStudy, legacyModel, studyFolder } from './cat-stage'
+import { complete, createCatStage, gazeStudy, legacyModel, prism, studyFolder } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
-const posterUrl = import.meta.env.BASE_URL + (legacyModel
+const posterUrl = import.meta.env.BASE_URL + (prism && complete
+  ? `studies/prism42/${openPortrait ? 'front' : 'standing'}.webp`
+  : legacyModel
   ? (openPortrait ? 'studies/veil23/after-front.webp?v=23' : 'models/cat-companion.png?v=23')
   : studyFolder === 'window40' || studyFolder === 'silvertip39' || studyFolder === 'helix38'
     ? (openPortrait ? `studies/${studyFolder}/new-front.webp` : `models/companion-${studyFolder}.webp`)
     : `studies/${studyFolder}/${openPortrait ? 'front' : 'standing'}.webp`)
 const latest = studyFolder === 'window40'
-const comparison = gazeStudy ? 'lumen41' : studyFolder
+const comparison = prism ? 'prism42' : gazeStudy ? 'lumen41' : studyFolder
 const altQuality = new URL(window.location.href)
 if (complete) altQuality.searchParams.set('quality', 'lite')
 else altQuality.searchParams.delete('quality')
@@ -213,12 +215,16 @@ export default function CatPage() {
       拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。
     </p>
     {latest && <p className="model-links">
-      <a href={gazeStudy
+      <a href={prism
+        ? 'https://github.com/yty25/cat-companion/releases/download/prism42/companion-prism42.blend'
+        : gazeStudy
         ? 'https://github.com/yty25/cat-companion/releases/download/lumen41/companion-lumen41.blend'
         : 'https://github.com/yty25/cat-companion/releases/download/window40/companion-window40.blend'}>下载 Blender 母版</a>
-      <span> · </span><a href={import.meta.env.BASE_URL + (gazeStudy ? 'studies/lumen41/#portrait' : 'studies/window40/#portrait')}>查看实渲</a>
+      <span> · </span><a href={import.meta.env.BASE_URL + `studies/${comparison}/#portrait`}>查看实渲</a>
     </p>}
     <p className="cat-room-note">
+      <a href={import.meta.env.BASE_URL + 'studies/prism42/'}>第 42 版 · 蓝灰虹膜与鼻梁白斑</a>
+      <br />
       <a href={import.meta.env.BASE_URL + 'studies/lumen41/'}>第 41 版 · 双眼追视与仰视灯光</a>
       <br />
       <a href={import.meta.env.BASE_URL + 'studies/window40/'}>第 40 版 · 窗光与虹膜</a>

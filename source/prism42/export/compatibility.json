@@ -1,0 +1,29 @@
+{
+  "master_sha256": "75c0a1b076607c00a5b45bf5af862ac93efb91684093185bafa1be43c3b75053",
+  "mesh": {
+    "meshes": 34,
+    "triangles": 304440,
+    "unchanged_non_image_blocks": 188,
+    "changed_textures": [
+      "eye-L",
+      "eye-R"
+    ]
+  },
+  "coat": {
+    "strands": 546291,
+    "points": 2731455,
+    "unchanged_position_radius_sha256": "6b115c4c0b9a45dc8fdfb13612d3dc29a07b3e36c0b23071e3670d94d6da6abc",
+    "changed_tints": 1845,
+    "moved_strands": 32955,
+    "sparse_motion_exact": true,
+    "exposure_input_unchanged": true
+  },
+  "exported": {
+    "companion-prism42-full.glb": "a391b61f6694f25666082aff08ef22632f6db0eaa6d278efefbc96e9b392e2e1",
+    "companion-prism42-fur.bin": "3aa4f68c84c6a096f8b8c9af3999c008909b44a14b8a8d0f9fd6734c942fd419"
+  },
+  "reused": {
+    "companion-window40-light.bin": "6a19b5079df5809c26d61dbdc0b09cf190c3e781f029df37554b941638c2070a",
+    "companion-window40-motion.bin": "433ac8fbdd595a0b0a88bd430a1090fbb2783096a6c38a32cc24a5bae35e8fd2"
+  }
+}

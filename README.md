@@ -16,6 +16,25 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第四十二版 · 蓝灰虹膜与鼻梁白斑
+
+[完整模型](https://yty25.github.io/cat-companion/?v=42) · [近看眼神](https://yty25.github.io/cat-companion/?v=42&view=face&track=1) · [放大比较正面与仰视](https://yty25.github.io/cat-companion/studies/prism42/) · [Blender 工程](https://github.com/yty25/cat-companion/releases/tag/prism42) · [文件校验值](source/prism42/SHA256SUMS)
+
+这一版分别调整双眼的蓝灰色纹理、瞳孔边缘和外侧亮弧，保留双眼追视、明暗响应与看近处。鼻梁白毛过渡到深色眼罩时，两边的小黑钩略有不同。正面和抬头两个机位均可放大查看。网页使用实时光照，反光和毛发边缘与 Blender 实渲有所差异。
+
+默认 3D 页面载入 34 个网格、304,440 个三角面和全部 546,291 根毛发。全量毛发控制点、半径、眼睑位移和光照继续沿用原数据。加载时逐根替换 1,845 处毛色，新增毛色文件共 29,520 字节。还原后的毛发缓冲区与本版完整导出逐字节一致。[导出说明](source/prism42/export/README.md)和[核验记录](source/prism42/export/compatibility.json)列出了共用范围。轻量版保留第 40 版简化资源。
+
+### 重建第 42 版
+
+在仓库根目录放入[第 41 版发布页](https://github.com/yty25/cat-companion/releases/tag/lumen41)的两份工程。使用 Blender 4.5.17 LTS 执行下面的命令。新工程会保存到 source/prism42。再次保存工程可能改变文件哈希，重新构建时可按贴图、控制点、权重和关键姿势逐项核对。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-lumen41.blend --python-exit-code 1 -P source/prism42/build.py
+blender -b --factory-startup --disable-autoexec companion-ceiling41.blend --python-exit-code 1 -P source/prism42/build.py
+blender -b --factory-startup --disable-autoexec source/prism42/companion-prism42.blend --python-exit-code 1 -P source/prism42/tracking.py
+blender -b --factory-startup --disable-autoexec source/prism42/companion-ceiling42.blend --python-exit-code 1 -P source/prism42/tracking.py
+```
+
 ## 第四十一版 · 双眼追视与仰视灯光
 
 [移动鼠标或轻点画面试试追视](https://yty25.github.io/cat-companion/?v=41&view=face&track=1) · [滑动对比仰视实渲](https://yty25.github.io/cat-companion/studies/lumen41/) · [两份 Blender 工程](https://github.com/yty25/cat-companion/releases/tag/lumen41) · [文件校验值](source/lumen41/SHA256SUMS)

@@ -9,14 +9,15 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { loadStrands, pointCount, strandCount } from './strand-coat'
 
 const fieldOfView = 24
-const revision = new URLSearchParams(window.location.search).get('v') || '41'
+const revision = new URLSearchParams(window.location.search).get('v') || '42'
 const studyFolders = new Map([
-  ['41', 'window40'], ['40', 'window40'],
+  ['42', 'window40'], ['41', 'window40'], ['40', 'window40'],
   ['39', 'silvertip39'], ['38', 'helix38'], ['33', 'glass33'], ['32', 'lace32'],
   ['31', 'chin30'], ['30', 'chin30'], ['27', 'silk27'], ['26', 'cedar26'], ['23', 'veil23'],
 ])
 export const studyFolder = studyFolders.get(revision) ?? 'glass33'
-export const gazeStudy = revision === '41'
+export const prism = revision === '42'
+export const gazeStudy = prism || revision === '41'
 export const legacyModel = studyFolder === 'veil23'
 const cedarModel = studyFolder === 'cedar26'
 const windowEyes = studyFolder === 'window40'
@@ -24,7 +25,10 @@ const helixEyes = windowEyes || studyFolder === 'silvertip39' || studyFolder ===
 const glassEyes = helixEyes || studyFolder === 'glass33'
 const fullCoat = studyFolder === 'chin30' || studyFolder === 'lace32' || glassEyes
 export const complete = windowEyes && new URLSearchParams(window.location.search).get('quality') !== 'lite'
-const modelUrl = complete ? import.meta.env.BASE_URL + 'models/companion-window40-full.glb' : import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : `models/companion-${studyFolder}.glb`)
+const modelFile = complete
+  ? (prism ? 'companion-prism42-full.glb' : 'companion-window40-full.glb')
+  : (legacyModel ? 'cat-companion.glb?v=23' : `companion-${studyFolder}.glb`)
+const modelUrl = import.meta.env.BASE_URL + 'models/' + modelFile
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -541,7 +545,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     if (e.total > 0) surfacePart = e.loaded / e.total
     report()
   })
-  const fibres = complete ? loadStrands(controller.signal, part => {coatPart = part; report()}) : Promise.resolve(null)
+  const fibres = complete ? loadStrands(controller.signal, part => {coatPart = part; report()}, prism) : Promise.resolve(null)
   Promise.all([base, fibres]).then(([gltf, strands]) => {
     coat = strands
     if (coat) {

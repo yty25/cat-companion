@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10212c">
+<title>蓝灰色的虹膜 · 数字猫咪 42</title>
+<style>
+:root{color-scheme:dark;--a:#b0e1f2;--ink:#edf7fb;--dim:#adbfca;--line:#304b5b;--night:#10212c}
+*{box-sizing:border-box}
+body{font:16px/1.65 system-ui,sans-serif;color:var(--ink);background:var(--night);margin:0}
+main{margin:auto;width:min(1060px,92vw);padding-bottom:38px}
+a{color:var(--a);text-underline-offset:.27em;text-decoration-thickness:1px}a:hover{color:white}
+nav,header,.tools,footer,.pair{display:flex;justify-content:space-between;align-items:center;gap:.7em;flex-wrap:wrap}
+nav{padding:20px 0 15px;font-size:15px;border-bottom:1px solid var(--line)}
+nav a,footer a{text-decoration:none}nav span,small{font-size:13px;color:var(--dim);letter-spacing:.07em;font-variant-numeric:tabular-nums}
+header{margin:30px 0 19px}
+h1,h2{margin:0;line-height:1.32;letter-spacing:.025em}h1{font-size:clamp(29px,4vw,42px)}h2{font-size:clamp(21px,3vw,26px)}
+p,figcaption{color:var(--dim);margin:.42em 0 0;max-width:46em}
+.primary,button,.download a{border-radius:11px;display:inline-block;text-decoration:none;padding:.53em .95em;border:1px solid var(--line);background:#18303e;font:inherit;color:var(--ink);cursor:pointer}
+.primary,button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#102534;font-weight:600}
+.primary:hover,button[aria-pressed=true]:hover{background:#d5f5ff;color:#102534}
+button:hover,.download a:hover{border-color:var(--a)}button:focus-visible,a:focus-visible,.wipe:focus-within{outline:2px solid var(--a);outline-offset:3px}
+figure{margin:0}
+.wipe,.stage{position:relative;aspect-ratio:1.78;isolation:isolate;overflow:hidden;border-radius:16px;background:#233845;--zoom:1;--center:50% 42%;--cut:50%}
+.wipe img,.stage img,.layer{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:var(--center);transform-origin:var(--center)}
+.wipe img,.stage img{transform:scale(var(--zoom))}
+.wipe.tight{--zoom:2.18;--center:49% 40%}
+.wipe.front{--center:50% 47%}
+.wipe.front.tight{--zoom:2.65}
+#angles{margin-bottom:12px;font-size:14px}
+.wipe.min .before,.wipe.max .after{visibility:hidden}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.divider{position:absolute;left:var(--cut);top:0;bottom:0;width:2px;translate:-50%;background:#fff9}
+.divider b{position:absolute;top:74%;left:50%;translate:-50% -50%;border-radius:50%;height:40px;width:40px;display:grid;place-items:center;background:#f8fffe;color:#172c37;font-size:22px;box-shadow:0 1px 9px #14243359}
+.wipe input{opacity:0;display:block;position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;margin:0;touch-action:pan-y}
+.wipe span{position:absolute;top:13px;padding:4px 11px;border-radius:7px;background:#091822c9;color:white;font-size:14px}
+.tools{margin:13px 0;font-size:14px}
+.options{display:flex;flex-wrap:wrap;gap:7px} .tools button,.options button{padding:.41em .85em}
+#portrait,.download,footer{border-top:1px solid var(--line);padding-top:24px;margin-top:32px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1.6fr) minmax(255px,1fr);margin-top:16px}
+.stage{aspect-ratio:960/740}
+.stage.detail{--zoom:2.35;--center:50% 47%}
+aside{align-self:center}aside .options{margin-bottom:1.25em;font-size:15px}aside p{margin-bottom:1.1em;min-height:3.55em}
+.tools span,footer{color:var(--dim)}.download .options{margin:14px 0}
+footer{font-size:14px}footer span{color:var(--dim)}
+@media(max-width:760px){
+ body{font-size:15px}.grid{display:block}.stage{margin-bottom:15px}aside p{min-height:auto}.wipe{aspect-ratio:1.1}
+ .wipe.tight{--zoom:2.42}.wipe span{top:9px;font-size:12px}.divider b{width:33px;height:33px}
+ .tools button,.options button{padding:.43em .68em}header{margin:18px 0 14px}.primary{font-size:15px}
+ .tools{gap:.55em} #portrait,.download,footer{margin-top:21px;padding-top:19px}
+}
+</style>
+<main>
+<nav><a href="../../?v=42">← 数字猫咪</a><span>第 42 版　/　BLENDER</span></nav>
+<header><div><h1>蓝灰色的虹膜</h1><p>沿着虹膜从外眼角看到鼻梁，留意亮弧的宽度和颜色。</p></div>
+<a class="primary" href="../../?v=42&amp;view=face&amp;track=1">打开 3D 追视 ↗</a></header>
+<figure>
+<div class="options" role="group" id="angles" aria-label="对照角度">
+<button data-angle="front" aria-pressed="true">正面</button><button data-angle="ceiling" aria-pressed="false">仰头</button>
+</div>
+<div class="wipe front" id="wipe">
+<img src="front.webp" alt="第 42 版正面">
+<div class="layer" id="old"><img src="../lumen41/front.webp" alt="第 41 版正面"></div>
+<span class="before" style="left:12px">第 41 版</span><span class="after" style="right:12px">第 42 版</span>
+<div class="divider"><b aria-hidden="true">↔</b></div>
+<input aria-label="调整第 41 版所占比例" type="range" min="0" max="100" value="50" step=".5">
+</div>
+<div class="tools"><div class="options"><button id="close" aria-pressed="false">放大眼睛</button><button id="middle">分界线居中</button></div><span>拖动分界线，或按方向键对照</span></div>
+<figcaption aria-live="polite" id="note">两版使用同一机位。放大后，沿着两边内眼角向上看，比较鼻梁白毛与深色面罩的交界。</figcaption>
+</figure>
+<section id="portrait">
+<h2>视线与光线</h2>
+<div class="grid">
+<div class="stage" id="stage"><img id="still" src="left.webp" alt="向画面左侧看"></div>
+<aside>
+<div class="options" id="choices" role="group" aria-label="选择实渲角度"></div>
+<h3 id="label" style="margin:0"></h3>
+<p id="desc" aria-live="polite"></p>
+<div class="tools"><button id="detail" aria-pressed="false">放大细节</button><a href="left.webp" id="original">查看原尺寸 ↗</a></div>
+</aside>
+</div>
+</section>
+<section class="download">
+<h2>在 Blender 里移动注视点</h2>
+<p>选中 Gaze Target，把自定义属性 Follow 设为 1，按 G 移动目标。设为 0 可恢复手动视线。仰视工程已开启追视，保留 30 根试摆骨骼。</p>
+<div class="options">
+<a href="https://github.com/yty25/cat-companion/releases/download/prism42/companion-prism42.blend">中性站姿母版 ↓</a>
+<a href="https://github.com/yty25/cat-companion/releases/download/prism42/companion-ceiling42.blend">仰视工程 ↓</a>
+</div>
+<p>用 Blender 4.5 LTS 打开，按 F12 渲染。追视通过移动虹膜纹理实现，头部和眼睑需要另外控制。完整眨眼与全身动作绑定仍在制作中。</p>
+</section>
+<footer><a href="../lumen41/">← 第 41 版 · 双眼追视与仰视灯光</a><a href="../../?v=42&amp;view=face">旋转看脸 ↗</a></footer>
+</main>
+<script>
+const get=k=>document.getElementById(k),range=document.querySelector('input'),wipe=get('wipe')
+const adjust=()=>{
+ wipe.classList.toggle('min',Number(range.value)<14)
+ wipe.classList.toggle('max',Number(range.value)>86)
+ wipe.style.setProperty('--cut',range.value+'%');range.setAttribute('aria-valuetext','第 41 版占 '+range.value+'%')}
+range.oninput=adjust;adjust()
+const angles=document.querySelectorAll('#angles button')
+const frontText=get('note').textContent
+angles.forEach(button=>button.onclick=()=>{
+ const key=button.dataset.angle
+ const front=key==='front'
+ wipe.classList.toggle('front',front)
+ angles.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ wipe.querySelectorAll('img').forEach((im,k)=>{
+   im.src=(k?'../lumen41/':'')+key+'.webp'
+   im.alt=(k?'第 41 版':'第 42 版')+button.textContent
+ })
+ get('note').textContent=front?frontText:'两版都保留了天花板灯带的倒影。拖动分界线，看看眼睛下方的蓝灰色亮弧和靠近鼻梁的阴影。'
+})
+get('middle').onclick=()=>{range.value=50;adjust()}
+function toggle(id,viewer,mode){
+ const b=get(id);b.onclick=()=>{const on=viewer.classList.toggle(mode);b.setAttribute('aria-pressed',String(on))}
+}
+toggle('close',wipe,'tight');toggle('detail',get('stage'),'detail')
+const views=[
+ ['left','看左','向画面左侧看','先看瞳孔与两侧眼角的距离，再切换到「看右」。灯光反射的位置基本不动。'],
+ ['right','看右','向画面右侧看','头和相机保持静止，两只眼睛追随同一个目标。'],
+ ['top','看上','抬眼','视线向上，瞳孔下方露出的蓝灰色虹膜变宽。'],
+ ['near','近处','看向鼻尖前方','目标距离双眼中点约 18 厘米，两只眼睛分别向内汇聚。'],
+ ['front','正面','正面平视','关闭追视，回到手动控制的正面视线。'],
+ ['cheek','斜侧','从斜侧看','移动相机，检查眼睑边缘、鼻梁与颊毛的衔接。'],
+ ['side','侧脸','接近侧面','从侧面看角膜的弧度和鼻尖到下巴的轮廓。'],
+ ['dusk','暖光','暗处的瞳孔','降低主光亮度，调暖灯光，扩大瞳孔。'],
+ ['standing','全身','自然站姿','保留完整的胸毛和深色长尾。站姿是后续绑定的基础。']
+]
+function show(i){
+ const [img,tag,label,txt]=views[i]
+ get('still').src=img+'.webp';get('still').alt=label
+ get('original').href=img+'.webp';get('desc').textContent=txt;get('label').textContent=label
+ get('stage').style.setProperty('--center',img==='standing'?'22% 33%':img==='side'?'35% 46%':'50% 47%')
+ Array.from(get('choices').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+}
+views.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[1];b.onclick=()=>show(i);get('choices').append(b)})
+show(0)
+</script></html>

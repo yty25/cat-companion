@@ -1,0 +1,414 @@
+{
+  "file": "companion-prism42-full.glb",
+  "sha256": "a391b61f6694f25666082aff08ef22632f6db0eaa6d278efefbc96e9b392e2e1",
+  "bytes": 19519764,
+  "master_sha256": "75c0a1b076607c00a5b45bf5af862ac93efb91684093185bafa1be43c3b75053",
+  "blender": "4.5.17 LTS",
+  "coordinates": "metres, Blender (X,Z,-Y), no recentering",
+  "meshes": 34,
+  "triangles": 304440,
+  "primitives": 44,
+  "images": 12,
+  "texture_sha256": {
+    "portrait-mask.png": "a28c86c8e039a907d05821af527fc62af48ae0a90a1ae6d001be8ab444486056",
+    "saddle-fit.png": "df9212fb28cb5a7462c511d3b76abb9281fbed47700a0d439871aa97761decdc",
+    "fore-left.jpg": "b0a3d3dc869d96c5af4889f62f0f52d7f789405a7209d69d467af925638570a9",
+    "stockings.jpg": "d420b8ca3e64cde355f8efcbc8be0538cd443b0711d9d3709d23ebb5dfc7c000",
+    "hind-left.jpg": "45c36a4b9720695aaac629573885e14dfc5c76bb30f984c90c892032446cd6ca",
+    "fore-right.jpg": "e717f8e331bb04b23f15349c631d950b639fec6369e05fd6331b93319bd6680f",
+    "hind-right.jpg": "9f4cd75112815a55209a7984a3a4b1b8c462bbf2f8eb8040549685628576f252",
+    "brush.jpg": "ad808cea03cea8aab9fa59a2be2b680008c4b14533b77f45c6cd6c49b765c40c",
+    "eye-R.png": "6f70ab26c7e059b2ce5bb793abdcd98796aed1f5a2c3c357912b94d44de91c65",
+    "pinna-right.png": "2c11b4474d2cb1fcb92c9983342e937867f00f42c2e01beac50f14356f041c9b",
+    "eye-L.png": "fd6bf0e0e1b045e4ba3adbaf11695fcd6eb13849535f2285b4998d7eb0437cbe",
+    "pinna-left.png": "984561ff5a96373c9da8544275772bff0dbca2cb9b3e2acbe4e06fd99665d984"
+  },
+  "render_levels": {
+    "Feline skin": 2,
+    "Pinna.R": 2,
+    "Pinna.L": 2
+  },
+  "relax": {
+    "Relax.L": 0.85,
+    "Relax.R": 0.75
+  },
+  "morph_primitives": 12,
+  "corners_verified": 913320,
+  "objects": {
+    "Feline skin": {
+      "render_vertices": 124818,
+      "triangles": 249632,
+      "gltf_vertices": 196395,
+      "materials": {
+        "mask": 20672,
+        "lid": 3520,
+        "saddle": 67200,
+        "fore-left": 25024,
+        "stockings": 4512,
+        "hind-left": 29184,
+        "fore-right": 25024,
+        "hind-right": 29184,
+        "brush": 45312
+      },
+      "uv_layers": [
+        "Coat UV",
+        "Follicle attachment"
+      ],
+      "color_layers": [],
+      "relax_max_mm": 3.7080824840813875
+    },
+    "Eye.R": {
+      "render_vertices": 1730,
+      "triangles": 3456,
+      "gltf_vertices": 1730,
+      "materials": {
+        "Iris from portrait R": 3456
+      },
+      "uv_layers": [
+        "Coat UV"
+      ],
+      "color_layers": []
+    },
+    "Pinna.R": {
+      "render_vertices": 2282,
+      "triangles": 4560,
+      "gltf_vertices": 3707,
+      "materials": {
+        "pinna-right": 3720,
+        "ear shadow": 840
+      },
+      "uv_layers": [
+        "Ear grain",
+        "Follicle attachment"
+      ],
+      "color_layers": []
+    },
+    "Eye.L": {
+      "render_vertices": 1730,
+      "triangles": 3456,
+      "gltf_vertices": 1730,
+      "materials": {
+        "Iris from portrait L": 3456
+      },
+      "uv_layers": [
+        "Coat UV"
+      ],
+      "color_layers": []
+    },
+    "Pinna.L": {
+      "render_vertices": 2282,
+      "triangles": 4560,
+      "gltf_vertices": 3697,
+      "materials": {
+        "pinna-left": 3720,
+        "ear shadow": 840
+      },
+      "uv_layers": [
+        "Ear grain",
+        "Follicle attachment"
+      ],
+      "color_layers": []
+    },
+    "Fore.Paw.R central pad": {
+      "render_vertices": 122,
+      "triangles": 240,
+      "gltf_vertices": 122,
+      "materials": {
+        "toe pads": 240
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Fore.Paw.R digit 1": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Fore.Paw.R digit 2": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Fore.Paw.R digit 3": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Fore.Paw.R digit 4": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.R central pad": {
+      "render_vertices": 122,
+      "triangles": 240,
+      "gltf_vertices": 122,
+      "materials": {
+        "toe pads": 240
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.R digit 1": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.R digit 2": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.R digit 3": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.R digit 4": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Fore.Paw.L central pad": {
+      "render_vertices": 122,
+      "triangles": 240,
+      "gltf_vertices": 122,
+      "materials": {
+        "toe pads": 240
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Fore.Paw.L digit 1": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Fore.Paw.L digit 2": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Fore.Paw.L digit 3": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Fore.Paw.L digit 4": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.L central pad": {
+      "render_vertices": 122,
+      "triangles": 240,
+      "gltf_vertices": 122,
+      "materials": {
+        "toe pads": 240
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.L digit 1": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.L digit 2": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.L digit 3": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Hind.Paw.L digit 4": {
+      "render_vertices": 98,
+      "triangles": 192,
+      "gltf_vertices": 98,
+      "materials": {
+        "toe pads": 192
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Nose leather": {
+      "render_vertices": 4753,
+      "triangles": 9216,
+      "gltf_vertices": 4753,
+      "materials": {
+        "nose leather": 9216
+      },
+      "uv_layers": [],
+      "color_layers": [
+        "Rose stipple"
+      ]
+    },
+    "Nostril -1": {
+      "render_vertices": 231,
+      "triangles": 384,
+      "gltf_vertices": 231,
+      "materials": {
+        "naris": 384
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Nostril 1": {
+      "render_vertices": 231,
+      "triangles": 384,
+      "gltf_vertices": 231,
+      "materials": {
+        "naris": 384
+      },
+      "uv_layers": [],
+      "color_layers": []
+    },
+    "Philtrum and lip corners": {
+      "render_vertices": 1008,
+      "triangles": 1968,
+      "gltf_vertices": 1008,
+      "materials": {
+        "lip line": 1968
+      },
+      "uv_layers": [],
+      "color_layers": [
+        "Furrow"
+      ]
+    },
+    "Mystacial and brow whiskers": {
+      "render_vertices": 5720,
+      "triangles": 10920,
+      "gltf_vertices": 5720,
+      "materials": {
+        "vibrissae": 10920
+      },
+      "uv_layers": [],
+      "color_layers": [],
+      "relax_max_mm": 0.7082195952534676
+    },
+    "Corneal film.L": {
+      "render_vertices": 1730,
+      "triangles": 3456,
+      "gltf_vertices": 1730,
+      "materials": {
+        "Moist cornea": 3456
+      },
+      "uv_layers": [
+        "Coat UV"
+      ],
+      "color_layers": []
+    },
+    "Corneal film.R": {
+      "render_vertices": 1730,
+      "triangles": 3456,
+      "gltf_vertices": 1730,
+      "materials": {
+        "Moist cornea": 3456
+      },
+      "uv_layers": [
+        "Coat UV"
+      ],
+      "color_layers": []
+    },
+    "Tear meniscus.L": {
+      "render_vertices": 1250,
+      "triangles": 2480,
+      "gltf_vertices": 1250,
+      "materials": {
+        "Lacrimal margin": 2480
+      },
+      "uv_layers": [],
+      "color_layers": [],
+      "relax_max_mm": 0.17635586846154183
+    },
+    "Tear meniscus.R": {
+      "render_vertices": 1250,
+      "triangles": 2480,
+      "gltf_vertices": 1250,
+      "materials": {
+        "Lacrimal margin": 2480
+      },
+      "uv_layers": [],
+      "color_layers": [],
+      "relax_max_mm": 0.14921101683285087
+    }
+  }
+}
