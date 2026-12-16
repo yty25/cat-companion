@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Cat, ScanFace, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
-import { complete, createCatStage, legacyModel, studyFolder } from './cat-stage'
+import { complete, createCatStage, gazeStudy, legacyModel, studyFolder } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
@@ -10,6 +10,7 @@ const posterUrl = import.meta.env.BASE_URL + (legacyModel
     ? (openPortrait ? `studies/${studyFolder}/new-front.webp` : `models/companion-${studyFolder}.webp`)
     : `studies/${studyFolder}/${openPortrait ? 'front' : 'standing'}.webp`)
 const latest = studyFolder === 'window40'
+const comparison = gazeStudy ? 'lumen41' : studyFolder
 const altQuality = new URL(window.location.href)
 if (complete) altQuality.searchParams.set('quality', 'lite')
 else altQuality.searchParams.delete('quality')
@@ -42,6 +43,7 @@ export default function CatPage() {
   const [percent, setPercent] = useState(0)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [near, setNear] = useState(false)
+  const [tracking, setTracking] = useState(() => complete && new URLSearchParams(window.location.search).get('track') === '1')
   const [look, setLook] = useState<Look>('center')
   const [expression, setExpression] = useState<Expression>('level')
   const [reducedBySystem, setReducedBySystem] = useState(() => window.matchMedia(motionPreference).matches)
@@ -72,7 +74,8 @@ export default function CatPage() {
         if (expression !== 'level') stage.current?.expression(expression)
         if (look !== 'center') stage.current?.look(look)
         if (near) stage.current?.focusNear(true)
-        if (openPortrait || near || look !== 'center' || expression !== 'level') stage.current?.portrait()
+        if (tracking) stage.current?.track(true)
+        if (openPortrait || tracking || near || look !== 'center' || expression !== 'level') stage.current?.portrait()
         setStatus('ready')
       }, onError, part => setPercent(Math.min(100, Math.floor(part * 100))))
     } catch {
@@ -113,7 +116,16 @@ export default function CatPage() {
     if (!ready || !view) return
     view.look(name)
     view.portrait()
+    setTracking(false)
     setLook(name)
+  }
+
+  function toggleTracking() {
+    const view = stage.current
+    if (!ready || !view) return
+    view.track(!tracking)
+    if (!tracking) view.portrait()
+    setTracking(!tracking)
   }
 
   function handleExpressionKeys(event: KeyboardEvent<HTMLDivElement>) {
@@ -127,11 +139,13 @@ export default function CatPage() {
     next.click()
   }
 
-  return <section className="cat-room" aria-labelledby="cat-title">
+  return <section className="cat-room" aria-labelledby="cat-title" onKeyDown={event => {
+    if (event.key === 'Escape' && tracking) toggleTracking()
+  }}>
     <header className="cat-room-title">
       <span className="cat-room-icon" aria-hidden="true"><Cat size={25} strokeWidth={1.65} /></span>
       <h1 id="cat-title">数字猫咪</h1>
-      <a className="cat-room-study" href={import.meta.env.BASE_URL + `studies/${studyFolder}/`}>面部对比 ↗</a>
+      <a className="cat-room-study" href={import.meta.env.BASE_URL + `studies/${comparison}/`}>面部对比 ↗</a>
     </header>
     {latest && <div className="quality-line">
       <div><strong>{complete ? '完整模型' : '轻量模型'}</strong>
@@ -139,11 +153,12 @@ export default function CatPage() {
       </div>
       <a href={altQuality.href}>{complete ? '切换轻量版' : '切换完整版'}</a>
     </div>}
-    <div className="cat-room-viewer" data-ready={ready}>
+    <div className="cat-room-viewer" data-ready={ready} data-tracking={tracking && ready}>
       {!ready && <img className="cat-room-poster" src={posterUrl} alt="数字猫咪的静态预览" />}
       <canvas ref={canvas} key={attempt} className="cat-room-canvas"
         role="img" aria-label="数字猫咪的互动 3D 模型" aria-describedby={instructions}
         aria-hidden={!ready} tabIndex={ready ? 0 : -1} onKeyDown={handleKeyboard} />
+      {tracking && ready && <p className="cat-room-track-hint" role="status">移动鼠标或轻点画面，让猫咪看这里</p>}
       {status === 'loading' && <p className="cat-room-status" role="status">{complete ? (percent === 100 ? '正在绘制完整毛发…' : '正在加载完整版 · ' + percent + '%') : '正在加载 3D 模型…'}</p>}
       {status === 'error' && <div className="cat-room-status">
         <p role="status">3D 模型暂时无法显示。当前为静态预览。</p>
@@ -172,15 +187,17 @@ export default function CatPage() {
         <span aria-hidden="true">视线</span>
         {looks.map(({ name, label }) =>
           <button type="button" key={name} className="gaze-option" data-look={name} disabled={!ready}
-            aria-pressed={look === name} onClick={() => selectLook(name)}>{label}</button>
+            aria-pressed={!tracking && look === name} onClick={() => selectLook(name)}>{label}</button>
         )}
+        {complete && <button type="button" data-look="track" disabled={!ready} aria-pressed={tracking}
+          aria-describedby={instructions} onClick={toggleTracking}>追视</button>}
       </div>
       <div className="cat-room-toggles">
         <label className="cat-room-motion">
           <input type="checkbox" name="near" checked={near} disabled={!ready} onChange={event => {
             const enabled = event.target.checked
             stage.current?.focusNear(enabled)
-            stage.current?.portrait()
+            if (!tracking) stage.current?.portrait()
             setNear(enabled)
           }} />
           看近处
@@ -191,12 +208,19 @@ export default function CatPage() {
         </label>
       </div>
     </div>
-    <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
+    <p id={instructions} className="cat-room-hint">
+      {tracking && '移动鼠标或轻点画面选择注视点。按 Esc 或再点追视退出。'}
+      拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。
+    </p>
     {latest && <p className="model-links">
-      <a href="https://github.com/yty25/cat-companion/releases/download/window40/companion-window40.blend">下载 Blender 母版</a>
-      <span> · </span><a href={import.meta.env.BASE_URL + 'studies/window40/#portrait'}>查看实渲</a>
+      <a href={gazeStudy
+        ? 'https://github.com/yty25/cat-companion/releases/download/lumen41/companion-lumen41.blend'
+        : 'https://github.com/yty25/cat-companion/releases/download/window40/companion-window40.blend'}>下载 Blender 母版</a>
+      <span> · </span><a href={import.meta.env.BASE_URL + (gazeStudy ? 'studies/lumen41/#portrait' : 'studies/window40/#portrait')}>查看实渲</a>
     </p>}
     <p className="cat-room-note">
+      <a href={import.meta.env.BASE_URL + 'studies/lumen41/'}>第 41 版 · 双眼追视与仰视灯光</a>
+      <br />
       <a href={import.meta.env.BASE_URL + 'studies/window40/'}>第 40 版 · 窗光与虹膜</a>
       <br />
       <a href={import.meta.env.BASE_URL + 'studies/silvertip39/'}>第 39 版 · 脸颊与围脖</a>

@@ -16,6 +16,27 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第四十一版 · 双眼追视与仰视灯光
+
+[移动鼠标或轻点画面试试追视](https://yty25.github.io/cat-companion/?v=41&view=face&track=1) · [滑动对比仰视实渲](https://yty25.github.io/cat-companion/studies/lumen41/) · [两份 Blender 工程](https://github.com/yty25/cat-companion/releases/tag/lumen41) · [文件校验值](source/lumen41/SHA256SUMS)
+
+打开完整模型后可选择「追视」。移动鼠标或轻点触屏改变注视点，勾选「看近处」会缩短目标距离。按 Esc、再点一次「追视」或选择固定方向均可退出。默认首页保持手动视线，轻量版保留原有方向预设。第 41 版直接复用已核验的第 40 版完整网格、全部曲线和眼睑位移。
+
+在 Blender 中选中 `Gaze Target`，按 G 移动。它的自定义属性 `Follow` 可打关键帧。设为 0 使用原来的手动控制，设为 1 让双眼注视同一个世界坐标。中间值混合两种控制。中性母版默认 0，仰视工程默认 1。仰视工程使用两条共享的天花板反光面，保留 30 根试摆骨骼。网页采用屏幕选点，灯带反射见仰视工程及实渲。
+
+- 追视按两眼相对目标的方向分别移动虹膜纹理。目标过近或移到脑后时淡回手动控制。眼动范围有限，不会带动头部。完整眨眼与全身动画绑定尚未完成。
+- 重新打开工程后检查了[中性母版](source/lumen41/tracking-lumen.json)和[仰视试摆](source/lumen41/tracking-ceiling.json)的驱动与坐标，其中有 15 个转头姿势。保留第 40 版体型、毛发和形态键。
+
+### 重建第 41 版
+
+把[第 40 版母版](https://github.com/yty25/cat-companion/releases/download/window40/companion-window40.blend)放在仓库根目录。保留仓库中的 `source/window40`。在 Blender 4.5.17 LTS 下从仓库根目录分别执行以下命令，生成文件写入 `source/lumen41`。仰视版会在临时目录中重建上一版的抬头姿势。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-window40.blend --python-exit-code 1 -P source/lumen41/build.py
+POSE=ceiling blender -b --factory-startup --disable-autoexec companion-window40.blend --python-exit-code 1 -P source/lumen41/build.py
+blender -b --factory-startup --disable-autoexec source/lumen41/companion-ceiling41.blend --python-exit-code 1 -P source/lumen41/tracking.py
+```
+
 ## 第四十版 · 完整模型与窗光
 
 [旋转看脸](https://yty25.github.io/cat-companion/?view=face&v=40) · [全身](https://yty25.github.io/cat-companion/?v=40) · [同机位对比第 39、40 版](https://yty25.github.io/cat-companion/studies/window40/) · [下载 Blender 工程](https://github.com/yty25/cat-companion/releases/tag/window40) · [文件校验值](source/window40/SHA256SUMS)

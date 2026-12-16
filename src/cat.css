@@ -61,6 +61,23 @@
   cursor: grabbing;
 }
 
+.cat-room-viewer[data-tracking='true'] .cat-room-canvas:not(:active) {
+  cursor: crosshair;
+}
+
+.cat-room-track-hint {
+  position: absolute;
+  bottom: 10px;
+  pointer-events: none;
+  margin: 0 6px;
+  padding: 5px 10px;
+  border-radius: 14px;
+  color: #d9eaf0;
+  background: #10232fd9;
+  font-size: .81rem;
+  text-align: center;
+}
+
 .cat-room-canvas:focus-visible {
   outline: 3px solid #3b7058;
   outline-offset: -4px;
@@ -170,6 +187,11 @@
 .cat-room-expressions button:focus-visible {
   outline-color: #ffbf86;
   outline-offset: 1px;
+}
+
+.cat-room .cat-room-gaze:has([data-look='track']) button {
+  min-width: 0;
+  padding-inline: 2px;
 }
 
 .cat-room-toggles {

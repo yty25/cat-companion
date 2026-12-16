@@ -9,13 +9,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { loadStrands, pointCount, strandCount } from './strand-coat'
 
 const fieldOfView = 24
-const revision = new URLSearchParams(window.location.search).get('v') || '40'
+const revision = new URLSearchParams(window.location.search).get('v') || '41'
 const studyFolders = new Map([
-  ['40', 'window40'],
+  ['41', 'window40'], ['40', 'window40'],
   ['39', 'silvertip39'], ['38', 'helix38'], ['33', 'glass33'], ['32', 'lace32'],
   ['31', 'chin30'], ['30', 'chin30'], ['27', 'silk27'], ['26', 'cedar26'], ['23', 'veil23'],
 ])
 export const studyFolder = studyFolders.get(revision) ?? 'glass33'
+export const gazeStudy = revision === '41'
 export const legacyModel = studyFolder === 'veil23'
 const cedarModel = studyFolder === 'cedar26'
 const windowEyes = studyFolder === 'window40'
@@ -378,7 +379,15 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const cat = new Group()
   const daylight = { value: 0 }
   const convergence = { value: 0 }
-  const gaze = { value: new Vector2() }
+  const manualGaze = new Vector2()
+  const leftGaze = { value: new Vector2() }
+  const rightGaze = { value: new Vector2() }
+  let near = false
+  let tracking = false
+  const pointer = new Vector2()
+  const eyeCentre = new Vector3(0, .2758, .2361)
+  const goal = new Vector3()
+  const direction = new Vector3()
   const upperLids: { weights: number[], index: number }[] = []
   const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=23', () => {
     if (!disposed) render()
@@ -399,6 +408,71 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   let motion = false
   let disposed = false
   let animation = 0
+
+  function aimEyes() {
+    if (!tracking || !model) return
+    camera.updateMatrixWorld()
+    // Read the screen offset at the eyes' depth, then place it on a parallel
+    // plane in front of the face. Zooming through the focus plane stays safe.
+    if (model.worldToLocal(direction.copy(camera.position)).z <= eyeCentre.z) return
+    const depth = model.localToWorld(goal.copy(eyeCentre)).project(camera).z
+    goal.set(pointer.x, pointer.y, depth).unproject(camera)
+    model.worldToLocal(goal).sub(eyeCentre)
+    goal.z = near ? .23 : .68
+    // The existing shader converts normalized travel to UVs and reverses V.
+    direction.copy(goal)
+    direction.x -= .0193
+    direction.normalize()
+    leftGaze.value.set(.48 * direction.x / .08, .48 * direction.y / .06).clampScalar(-1, 1)
+    direction.copy(goal)
+    direction.x += .0193
+    direction.normalize()
+    rightGaze.value.set(.48 * direction.x / .08, .48 * direction.y / .06).clampScalar(-1, 1)
+  }
+
+  function track(enabled: boolean) {
+    tracking = enabled
+    pointer.set(0, 0)
+    tap = null
+    convergence.value = !tracking && near ? 1 : 0
+    if (!tracking) {
+      leftGaze.value.copy(manualGaze)
+      rightGaze.value.copy(manualGaze)
+    }
+    render()
+  }
+
+  // Let OrbitControls own all drags and pinches. Only a single tap or a
+  // hovering pointer moves the focus, with no animation loop while idle.
+  let tap: PointerEvent | null = null
+  function pointAt(event: PointerEvent) {
+    const rect = canvas.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+    const x = 2 * (event.clientX - rect.left) / rect.width - 1
+    const y = 1 - 2 * (event.clientY - rect.top) / rect.height
+    if (Math.abs(x) > 1 || Math.abs(y) > 1 || (pointer.x === x && pointer.y === y)) return
+    pointer.set(x, y)
+    render()
+  }
+  function moved(event: PointerEvent) {
+    return !tap || tap.pointerId !== event.pointerId || Math.hypot(event.clientX - tap.clientX, event.clientY - tap.clientY) > 6
+  }
+  if (complete) {
+    const options = { signal: controller.signal }
+    canvas.addEventListener('pointerdown', event => {
+      tap = tracking && event.isPrimary && event.button === 0 ? event : null
+    }, options)
+    canvas.addEventListener('pointermove', event => {
+      if (!tracking) return
+      if (tap && moved(event)) tap = null
+      if (!event.buttons && event.pointerType !== 'touch') pointAt(event)
+    }, options)
+    canvas.addEventListener('pointerup', event => {
+      if (tracking && !moved(event)) pointAt(event)
+      tap = null
+    }, options)
+    canvas.addEventListener('pointercancel', () => { tap = null }, options)
+  }
 
   // Keep the brush inside the frame when rotating to either side on a phone.
   // Merge quick successive control changes into one full-resolution draw.
@@ -421,6 +495,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       camera.fov = fov
       camera.updateProjectionMatrix()
     }
+    aimEyes()
     renderer.render(scene, camera)
   }
   let lastMotion = 0
@@ -488,7 +563,8 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     gltf.scene.traverse(object => {
       if (!(object instanceof Mesh) || object === coat) return
       const materials = Array.isArray(object.material) ? object.material : [object.material]
-      materials.forEach(material => addCornealReflection(material, daylight, gaze, convergence))
+      materials.forEach(material => addCornealReflection(material, daylight,
+        material.name.endsWith('L') ? leftGaze : rightGaze, convergence))
       const index = object.morphTargetDictionary?.Relax
       if (index !== undefined && object.morphTargetInfluences) {
         upperLids.push({ weights: object.morphTargetInfluences, index })
@@ -534,13 +610,15 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       syncMotion()
     },
     reset: () => controls.reset(),
+    track,
     focusNear(enabled: boolean) {
-      convergence.value = enabled ? 1 : 0
+      near = enabled
+      convergence.value = !tracking && near ? 1 : 0
       render()
     },
     look(name: 'left' | 'center' | 'right' | 'up') {
-      gaze.value.set(name === 'left' ? -1 : name === 'right' ? 1 : 0, name === 'up' ? 1 : 0)
-      render()
+      manualGaze.set(name === 'left' ? -1 : name === 'right' ? 1 : 0, name === 'up' ? 1 : 0)
+      track(false)
     },
     expression(name: 'level' | 'alert' | 'relax' | 'daylight' | 'dim') {
       daylight.value = name === 'daylight' ? 1 : name === 'relax' ? .12 : name === 'dim' ? -1 : 0
