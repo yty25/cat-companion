@@ -16,9 +16,19 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第八版口鼻与颊毛
+
+[互动模型正脸](https://yty25.github.io/cat-companion/?view=face&v=8) · [口鼻特写对比](https://yty25.github.io/cat-companion/studies/muzzle/?angle=muzzle&version=split) · [正脸、斜侧与视频](https://yty25.github.io/cat-companion/studies/muzzle/) · [下载 Blender 工程](source/companion-muzzle.blend)
+
+本版沿用第七版的眼睛和拍摄机位，重新雕刻了鼻翼、鼻下沟、两侧须垫和下巴。口鼻特写采用相同的镜头和灯光。放大后可切换鼻翼、唇线两个区域。深色面罩下缘按平视照的位置重新梳理，另补了耳根和额头的绒毛。侧脸隐藏了地面远端的边线，保留地面反光。
+
+Blender 文件里有 450,028 根毛发曲线，网页采用 36,600 个毛发面片。原始照片未随站点发布。侧脸深度和体型来自照片估算，模型仍是自然站姿，尚未制作正式动作骨架。
+
+[口鼻贴合检查](source/check_seams.py)记录鼻翼、鼻孔、唇线与胡须根部到相邻表面的[距离](source/facial-distances.json)。这些距离用于检查模型部件的贴合程度。另有[临时骨架检查](source/check_muzzle.py)及[形变记录](source/muzzle-check.json)。
+
 ## 第七版眼神与耳廓
 
-[互动模型正脸](https://yty25.github.io/cat-companion/?view=face&v=7) · [眼部特写对照](https://yty25.github.io/cat-companion/studies/gaze/?angle=eyes&version=split) · [多角度渲染与视频](https://yty25.github.io/cat-companion/studies/gaze/) · [Blender 母版](source/companion-gaze.blend)
+[眼部特写对照](https://yty25.github.io/cat-companion/studies/gaze/?angle=eyes&version=split) · [多角度渲染与视频](https://yty25.github.io/cat-companion/studies/gaze/) · [Blender 母版](source/companion-gaze.blend)
 
 第六版和第七版使用相同机位。选择“拖动对比”，用手指、鼠标或方向键移动分隔线。打开“局部放大”后，可在图下切换观察区域。正脸可看眼睑和双耳，眼部特写可分别看左右两侧的虹膜，斜侧和侧脸可检查耳廓边缘和耳根绒毛。
 

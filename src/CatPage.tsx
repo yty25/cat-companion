@@ -4,7 +4,7 @@ import { createCatStage } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
-const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/gaze/after-front.webp?v=7' : 'models/cat-companion.png?v=7')
+const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/muzzle/after-front.webp?v=8' : 'models/cat-companion.png?v=8')
 const motionPreference = '(prefers-reduced-motion: reduce)'
 const directions: Record<string, [number, number] | undefined> = {
   ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1],
@@ -101,6 +101,11 @@ export default function CatPage() {
       </label>
     </div>
     <p id={instructions} className="cat-room-hint">拖动转动视角，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
-    <p className="cat-room-note"><a href={import.meta.env.BASE_URL + 'studies/gaze/'}>对比第六、七版眼神与耳廓</a> · 体型按照片估算。</p>
+    <p className="cat-room-note">
+      <a href={import.meta.env.BASE_URL + 'studies/muzzle/'}>第八版口鼻与颊毛</a>
+      {' · '}
+      <a href={import.meta.env.BASE_URL + 'studies/gaze/?angle=eyes&version=split'}>第七版眼部特写</a>
+      <br />体型按照片估算，互动版简化了毛发。
+    </p>
   </section>
 }

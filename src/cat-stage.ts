@@ -1,5 +1,5 @@
 import {
-  AgXToneMapping, Box3, Color, DirectionalLight, Group,
+  AgXToneMapping, Box3, Color, DirectionalLight, FrontSide, Group,
   HemisphereLight, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry,
   Scene, Texture, TextureLoader, Vector3, WebGLRenderer, type Material, type Object3D,
 } from 'three'
@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=7'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=8'
 
 function addCornealReflection(material: Material) {
   if (!['Iris from portrait L', 'Iris from portrait R'].includes(material.name)) return
@@ -35,6 +35,25 @@ function addCornealReflection(material: Material) {
         outgoingLight += vec3(0.88, 0.95, 1.0) * (visible * (glint + 0.026 * exp(-dot(halo, halo))) + sky);
       #endif
       #include <opaque_fragment>
+    `)
+  }
+}
+
+// Preserve the taper in the asset. At phone resolution a hair becomes
+// narrower than one sample and breaks into dots, so widen its projected
+// silhouette a little while reducing coverage. Draw only its front faces.
+function softenWhiskers(material: Material) {
+  if (material.name !== 'vibrissae') return
+  material.transparent = true
+  material.opacity = .65
+  material.side = FrontSide
+  material.depthWrite = false
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', `
+      #include <begin_vertex>
+      float distanceToHair = -(modelViewMatrix * vec4(position, 1.0)).z;
+      float span = distanceToHair / projectionMatrix[1][1];
+      transformed += objectNormal * min(0.00016, 0.00126 * span);
     `)
   }
 }
@@ -71,7 +90,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const fill = new DirectionalLight('#e8f1ff', .78)
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=7', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=8', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
@@ -146,6 +165,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       if (!(object instanceof Mesh)) return
       const materials = Array.isArray(object.material) ? object.material : [object.material]
       materials.forEach(addCornealReflection)
+      materials.forEach(softenWhiskers)
     })
     const size = bounds.getSize(new Vector3())
     const center = bounds.getCenter(new Vector3())
