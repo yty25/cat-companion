@@ -1,0 +1,17 @@
+{
+  "sha256": "569ee8aaa3f4d7dbe7bfdf2781466336499d7ece249e7dfbe48f60693ad7acea",
+  "reference_sha256": "b512668faf49a5c4cfbcec261357719a72cfd614d450d5896617898f2217edba",
+  "identical_packed_images": 13,
+  "identical_eye_uv_and_centres": true,
+  "identical_hair_uv_draw_order": true,
+  "matching_node_material_morph_names": true,
+  "changed_vertices_over_1um": {
+    "Feline skin": 584,
+    "Nose leather": 4753,
+    "Nostril -1": 231,
+    "Nostril 1": 231,
+    "Philtrum and lip corners": 1008,
+    "Mystacial and brow whiskers": 4180
+  },
+  "bytes_vs_silk": -3408
+}

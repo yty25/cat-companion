@@ -1,0 +1,97 @@
+{
+  "master": "companion-chin30.blend",
+  "static_cage_points": 121,
+  "min_head": 0.9999909400939941,
+  "max_shape_delta_mm": 0.0,
+  "hair_count": 509091,
+  "region_count": 38062,
+  "root_signed_mm": [
+    -0.140143,
+    -0.14001,
+    -0.139741,
+    -0.136068,
+    -0.100368
+  ],
+  "lip_signed_mm": [
+    -0.058664,
+    -0.051647,
+    -0.027405,
+    0.01223,
+    0.013749
+  ],
+  "alar_signed_mm": [
+    -0.238182,
+    -0.236627,
+    -0.103436,
+    -0.013014,
+    0.001541
+  ],
+  "whisker_signed_mm": [
+    -0.276587,
+    -0.273522,
+    -0.164902,
+    -0.161589,
+    -0.159687
+  ],
+  "free_min_mm": [
+    0.023994607152417302,
+    0.03434302704408765,
+    0.04143032804131508,
+    0.04204337438568473,
+    0.042627202812582254,
+    0.04255101224407554,
+    0.03184739185962826
+  ],
+  "below_control_or_midpoint": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "folded": 0,
+  "memberships_uv_topology_exact": true,
+  "changed_cage": 106,
+  "moved_non_head": 0,
+  "key_transfer_error_mm": 0.0,
+  "brow_transfer_error_mm": 0.0,
+  "new_free_below": 0,
+  "signed_depth_drift_mm": [
+    0.0,
+    0.0,
+    3.9e-05,
+    0.001507,
+    0.028572
+  ],
+  "root_transport_error_mm": [
+    0.0,
+    3e-06,
+    1.9e-05,
+    8.2e-05,
+    0.0001
+  ],
+  "bristle_transport_error_mm": [
+    0.0,
+    0.0,
+    1e-05,
+    1.9e-05,
+    2.1e-05
+  ],
+  "lip_transport_error_mm": [
+    2e-06,
+    2e-06,
+    9e-06,
+    1.6e-05,
+    1.6e-05
+  ],
+  "rim_transport_error_mm": [
+    1e-06,
+    2e-06,
+    1.2e-05,
+    2e-05,
+    2.1e-05
+  ],
+  "moved_raw_follicles": 35109
+}

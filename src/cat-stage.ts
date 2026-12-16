@@ -10,7 +10,7 @@ const fieldOfView = 24
 const revision = new URLSearchParams(window.location.search).get('v')
 export const legacyModel = revision === '23'
 const cedarModel = revision === '26'
-export const studyFolder = legacyModel ? 'veil23' : cedarModel ? 'cedar26' : 'silk27'
+export const studyFolder = legacyModel ? 'veil23' : cedarModel ? 'cedar26' : revision === '27' ? 'silk27' : 'chin30'
 const modelUrl = import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : `models/companion-${studyFolder}.glb`)
 
 // Each lock consists of two quads, each exported as a pair of triangles.
@@ -30,8 +30,9 @@ function layerCoat(mesh: Mesh) {
   }
 
   material.onBeforeCompile = shader => {
-    if (studyFolder === 'silk27') {
+    if (studyFolder === 'silk27' || studyFolder === 'chin30') {
       shader.defines = { ...shader.defines, SILK_COAT: 1 }
+      if (studyFolder === 'chin30') shader.defines.CHIN_COAT = 1
       shader.vertexShader = 'varying float silkBrow;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
         #include <begin_vertex>
         float temple = smoothstep(.009, .027, abs(position.x)) * (1. - smoothstep(.050, .068, abs(position.x)));
@@ -50,6 +51,16 @@ function layerCoat(mesh: Mesh) {
           float tip = 1. - smoothstep(.40, 1., vMapUv.y);
           float lift = .44 * smoothstep(.12, .49, edgeDist);
           float density = mix(1.18 * taper, (.32 + lift) * tip, silkBrow);
+          #ifdef CHIN_COAT
+            // Break up the outer edge of a clump without aliasing on small screens.
+            float detail = 1. - smoothstep(.07, .3, fwidth(vMapUv.x));
+            float fibres = sin(33. * vMapUv.x + .81 * sin(5. * vMapUv.y)) *
+                           cos(18. * vMapUv.x - vMapUv.y);
+            float edge = smoothstep(.02, .38, edgeDist);
+            float flow = mix(1., 1. + .53 * fibres, detail);
+            density *= mix(.80, 1.14, edge) * flow;
+            diffuseColor.rgb *= 1. + .087 * detail * fibres;
+          #endif
           diffuseColor.a = min(.96, diffuseColor.a * density * width * root);
         #else
           diffuseColor.a = min(1., diffuseColor.a * (1.23 * width * root * taper));
@@ -112,6 +123,7 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
     // Keep the historical comparison links on their original lighting.
     if (!legacyModel) shader.defines = { ...shader.defines, CEDAR_EYES: 1 }
     if (!legacyModel && !cedarModel) shader.defines = { ...shader.defines, SILK_EYES: 1 }
+    if (studyFolder === 'chin30') shader.defines = { ...shader.defines, CHIN_EYES: 1 }
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
     shader.uniforms.daylight = daylight
     shader.uniforms.gaze = gaze
@@ -213,7 +225,16 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
             float transition = smoothstep(.15,.279,iris) * (1. - smoothstep(.322,.417,iris));
             outgoingLight = mix(outgoingLight, stroma * vec3(.77,.84,.895), transition * .28);
             outgoingLight *= 1. + .036 * ring;
-            float veil = mix(.022,.032, smoothstep(-.21,.16,film.y));
+            #ifdef CHIN_EYES
+              // Fade the pupil scatter independently of the reflected window.
+              float veil = mix(.0058, .0092, smoothstep(-.21,.16,film.y));
+              float sector = sin(12. * pigment.y + eyeSign + sin(19. * pigment.x));
+              float shade = mix(1.19, .90, cover) + .075 * sector;
+              outgoingLight += vec3(.020,.031,.046) * (1. - cover) * ring;
+              outgoingLight *= mix(1., shade, ring);
+            #else
+              float veil = mix(.022,.032, smoothstep(-.21,.16,film.y));
+            #endif
             outgoingLight += veil * vec3(.81,.838,.915) *
               (1. - smoothstep(.20,.372,iris)) * (1. + .40 * daylight);
           #else

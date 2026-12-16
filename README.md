@@ -16,6 +16,37 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十版 · 下巴、瞳孔和颈毛
+
+[转动实时模型](https://yty25.github.io/cat-companion/?view=face&v=30) · [拖动白线比较口鼻](https://yty25.github.io/cat-companion/studies/chin30/?angle=jaw&version=split&detail=chin#compare) · [比较暖光下的眼睛](https://yty25.github.io/cat-companion/studies/chin30/?angle=lamp&version=split#compare) · [从 23 个机位看脸](https://yty25.github.io/cat-companion/studies/chin30/orbit/)
+
+### 选择工程
+
+- [站姿母版](https://github.com/yty25/cat-companion/releases/download/chin30/companion-chin30.blend)用于继续建模。选中 `Feline skin`，可调整左右眼睑 `Relax.L` 和 `Relax.R`，以及自定义属性里的视线、聚焦与光照。母版保留细分前的网格、蒙皮权重和可单独梳理的毛发。
+- [仰头看灯](https://github.com/yty25/cat-companion/releases/download/chin30/companion-ceiling30.blend)用 30 根试摆骨骼检查下巴、颈肩和仰视时的眼神。两份工程均用 Blender 4.5.17 LTS 复核，可按 F12 渲染。[校验文件](https://github.com/yty25/cat-companion/releases/download/chin30/SHA256SUMS)
+- [轻量模型](https://yty25.github.io/cat-companion/models/companion-chin30.glb)保留了脸型和眼睑形变。浏览器用 36,600 张带透明纹理的毛片近似表现毛发，视线和反光由网站控制。独立打开 GLB 时，眼睛和毛发会与 Blender 渲染有所不同。
+
+### 改了哪些地方
+
+正面看，胡须垫保留了两侧厚度。侧面看，下唇和下巴之间的转折更清楚。调整了 116 个口鼻及下颌控制点，毛根、鼻翼、长须和唇线跟随细分后的脸部移动。重梳 2,579 根唇缘短毛，让细毛略微盖住嘴角。瞳孔中心减少散射，保留窗光和眼睑投下的阴影。
+
+围脖下缘的 23,797 根长毛按不同长度和方向分缕。额外检查歪头、仰头和追视姿势后，又修正了 2,384 根颈肩毛。在 81 个动作采样姿势和 6 个拍摄姿势下，每次检查 87,035 根颈肩毛和 44,096 根口鼻毛。所查点位未发现进入皮肤的自由控制点或相邻自由控制点连线的中点。
+
+这项测试不覆盖埋入皮肤的毛根和第一段、曲线的所有位置、毛发之间的碰撞或姿势之间的连续运动。极端仰视时有毛发几乎贴着皮肤。体型和侧脸深度仍是照片估算。完整闭眼、正式动作骨架和步态尚未制作。
+
+### 在 Blender 中复建第 30 版
+
+从 [第 29 版中性母版](https://github.com/yty25/cat-companion/releases/download/dew29/companion-dew29.blend)开始，在可写的工作副本里运行。构建会核对输入文件的 SHA-256，读取 `source/chin30/excursions.npz` 里的毛发坐标，并将工程和验证用索引保存到脚本旁边。同名输出会被替换。下列命令在仓库根目录执行。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-dew29.blend --python-exit-code 1 -P source/chin30/build.py
+cd source/chin30
+blender -b --factory-startup --disable-autoexec companion-chin30.blend --python-exit-code 1 -P verify_angles.py
+SAVE=1 blender -b --factory-startup --disable-autoexec companion-chin30.blend --python-exit-code 1 -P room.py
+```
+
+`distance30.json` 记录八条转头路线的抽样结果，`angles.json` 记录六个拍摄姿势。`compare.json` 记录同一批 38,062 根口鼻毛在修改前后的附着情况。可用 `fingerprints.py` 分别生成原工程和复建工程的结构摘要，运行前将环境变量 `REPORT` 设为不同的输出文件名。
+
 ## 第二十九版 · 眼里的光与颊边短毛
 
 [滑动对比正脸](https://yty25.github.io/cat-companion/studies/dew29/?angle=front&version=split#compare) · [暖灯下的双眼](https://yty25.github.io/cat-companion/studies/dew29/?angle=lamp&version=split#compare) · [斜侧脸](https://yty25.github.io/cat-companion/studies/dew29/?angle=cheek&version=split#compare)

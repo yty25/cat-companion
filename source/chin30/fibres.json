@@ -1,0 +1,11 @@
+{
+  "face_edit_selection": 44096,
+  "fixed_uv": 509091,
+  "muzzle_combing": 2689,
+  "neck_clearance": 2384,
+  "ruff_combing": 23797,
+  "pigment": 0,
+  "raw_direction_reversals": 0,
+  "evaluated_direction_reversals": 0,
+  "topology_weights_sha256": "0b95ee8419f09bcaeeadaa3fcae3351a2d46a82f9b44d3ed8d4376b459933d18"
+}

@@ -1,0 +1,11 @@
+{
+  "master": "companion-chin30.blend",
+  "master_sha256": "ae980cff352818a2cf0c27943a835704a0173ec1a224fb3ae84ddc46ed939adb",
+  "blender": "4.5.17 LTS",
+  "body_curves": 509091,
+  "all_curves": 546291,
+  "sampled_cards": 36600,
+  "neck_corrected": 2384,
+  "neck_f32_sha256": "beee31756c54fc0b7fd2ad5b9e55fdef0770da32a7a9567513b74bd60bdb08c1",
+  "clarity_values_verified": 21
+}

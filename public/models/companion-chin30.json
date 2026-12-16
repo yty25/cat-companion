@@ -1,0 +1,62 @@
+{
+  "revision": 30,
+  "pose": "neutral standing",
+  "dimensions": "estimated from photographs; not measured",
+  "source": "Chin 30. Reshaped chin, whisker pads, neck and chest groom. Browser hair cards sample the neutral Blender coat.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/chin30/companion-chin30.blend",
+  "cage_vertices": 7722,
+  "cage_quads": 7558,
+  "triangles": 256704,
+  "meshes": 33,
+  "embedded_images": 13,
+  "bytes": 25031944,
+  "sha256": "569ee8aaa3f4d7dbe7bfdf2781466336499d7ece249e7dfbe48f60693ad7acea",
+  "animations": 0,
+  "scene_count": 1,
+  "deformation_check": "source/chin30/deformation-check.json",
+  "limitations": [
+    "Photograph-based proportions and inferred side profile",
+    "Standing pose with partial upper-lid movement. No production rig or action clips.",
+    "Real-time hair cards and viewer shaders approximate the native groom and corneal shading."
+  ],
+  "blender_strands": 546291,
+  "web_hair_cards": 36600,
+  "controls": [
+    "Relax.L",
+    "Relax.R",
+    "Daylight",
+    "GazeX",
+    "GazeZ",
+    "Convergence"
+  ],
+  "daylight_range": [
+    -1,
+    1
+  ],
+  "editable_sha256": "ae980cff352818a2cf0c27943a835704a0173ec1a224fb3ae84ddc46ed939adb",
+  "lid_range": [
+    -0.15,
+    1
+  ],
+  "web_presets": [
+    "level",
+    "alert",
+    "relax",
+    "daylight",
+    "dim"
+  ],
+  "gaze_range": [
+    -1,
+    1
+  ],
+  "web_gaze": [
+    "left",
+    "center",
+    "right",
+    "up"
+  ],
+  "convergence_range": [
+    0,
+    1
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "vertices_changed": 116,
+  "max_cage_move_mm": 2.1803898654882854,
+  "total_fibres": 509091,
+  "sampled": 103567,
+  "transported": 44092,
+  "max_root_residual_mm": 9.998494704043876e-05,
+  "max_root_shift_mm": 1.6155058315118884
+}
