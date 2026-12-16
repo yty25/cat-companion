@@ -1,0 +1,20 @@
+"""Compare stable structural attributes with a reconstruction made from the published scripts."""
+from pathlib import Path
+import numpy as np,hashlib,bpy,json,os
+O=bpy.data.objects
+body=O['Feline skin']; fur=O['Combed undercoat and guard hairs']
+def sig(a):
+ return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
+def attr(geo,key,field,n):
+ f=geo.attributes[key].data
+ p=np.empty((len(f),n),np.float32)
+ f.foreach_get(field,p.ravel());return sig(p)
+def mesh(key):
+ ob=O[key]
+ return sig(np.array([tuple(v.co) for v in ob.data.vertices],np.float32))
+d=dict(mesh=mesh('Feline skin'),cage_faces=len(body.data.polygons),vertices=len(body.data.vertices),skin_weights=hashlib.sha256(str([[(g.group,g.weight) for g in v.groups] for v in body.data.vertices]).encode()).hexdigest(),coat=attr(fur.data,'position','vector',3),tint=attr(fur.data,'root_tint','color',4),pupil_L=mesh('Eye.L'),pupil_R=mesh('Eye.R'),shapes={k.name:sig(np.array([tuple(p.co) for p in k.data],np.float32)) for k in body.data.shape_keys.key_blocks})
+for side in 'LR':
+ n=O['Eye.'+side].data.materials[0].node_tree.nodes
+ d['iris_'+side]=[(k.name,[(v.name,v.links[0].from_node.name if v.links else str(v.default_value) if type(v.default_value) in [float,int] else str(tuple(v.default_value)) if hasattr(v.default_value,'__len__') else None) for v in k.inputs if v.enabled and hasattr(v,'default_value')]) for k in n]
+Path(os.getenv('REPORT')).write_text(json.dumps(d,indent=2)+'\n')
+print('Checked',d['vertices'],d['cage_faces'],len(d['shapes']),len(fur.data.curves),flush=True)

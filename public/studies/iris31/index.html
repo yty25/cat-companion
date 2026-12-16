@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112125">
+<title>鬓毛与蓝灰虹膜 · 第 31 版 Blender 模型预览 · 数字猫咪</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--paper:#fff8ee;--quiet:#bdcdc9;--line:#384d50;--ice:#b2dfd7;--gold:#f7cb9b}
+body{margin:0;background:radial-gradient(ellipse 60% 490px at 16% 160px,#263a39aa,transparent),#112125;color:var(--paper);font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1120px,calc(100% - 44px));margin:auto}
+a,button,label{cursor:pointer;text-decoration:none;color:var(--ice);-webkit-tap-highlight-color:transparent}
+button{font:inherit;background:transparent;border:1px solid #597282;border-radius:8px;padding:0 14px;min-height:44px}
+a:focus-visible,button:focus-visible,input:focus-visible+span,#stage:focus-within{outline:3px solid #ffbf86;outline-offset:4px}
+nav,footer,.row,.bar,dialog div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 18px}
+nav,footer{padding:10px 0;font-size:.93rem}
+nav{border-bottom:1px solid var(--line)}
+nav a,footer a,.row a,dialog a{display:inline-flex;align-items:center;min-height:44px}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1,h2{font-family:"Songti SC",STSong,serif;letter-spacing:.04em;line-height:1.3}
+h1{font-size:clamp(2.1rem,5.5vw,4.5rem);margin:13px 0 18px}
+h2{font-size:clamp(1.45rem,3vw,2rem)}
+p,figcaption{color:var(--quiet)}
+img{display:block;width:100%;height:auto;background:#1b3033}
+.still{display:block;position:relative;overflow:hidden;cursor:zoom-in;border-radius:14px}
+.still::after{content:'↗';position:absolute;bottom:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;background:#112125b8;color:white;border-radius:50%;font:20px system-ui}
+.kicker{color:var(--gold);font-size:.88rem;letter-spacing:.1em;font-weight:600}
+.primary{color:#12312f;background:var(--ice);padding:3px 18px;border-radius:8px;font-weight:600}
+small{font-size:.88rem;color:var(--quiet)}
+section,footer{border-top:1px solid var(--line);padding:28px 0 36px}
+section>p{margin:8px 0 18px}
+.bar{margin:16px 0}
+fieldset{display:flex;gap:4px;border:0;border-radius:10px;min-width:0;background:#1d3439;padding:3px}
+label{flex:1;white-space:nowrap}
+label span{min-height:44px;padding:6px 11px;display:grid;place-items:center;border-radius:8px;color:#d2e2de}
+input[type=radio],legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+input:checked+span,button[aria-pressed=true]{background:var(--ice);color:#12312f;font-weight:600}
+#stage{position:relative;margin:0 auto;overflow:hidden;width:min(100%,var(--max,960px));background:#1b3033;aspect-ratio:var(--ratio,960/740);--position:50%;border-radius:12px;isolation:isolate;user-select:none;-webkit-user-select:none}
+#stage img,#split,.crop{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.crop{clip-path:inset(0 calc(100% - var(--position)) 0 0)}
+.magnified img{transform:scale(var(--scale));transform-origin:var(--origin)}
+.tag{position:absolute;top:12px;background:#112125cf;color:white;border-radius:5px;padding:3px 9px;font-size:.85rem}
+.old{left:12px}.new{right:12px}
+.line{position:absolute;left:var(--position);top:0;bottom:0;width:2px;margin-left:-1px;background:white}
+.handle{position:absolute;left:clamp(24px,var(--position),100% - 24px);transform:translateX(-50%);bottom:8%;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#12312f;background:white;font-size:23px}
+#divider{position:absolute;inset:0 -22px;margin:0;width:calc(100% + 44px);height:100%;appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+#divider::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px}
+#divider::-moz-range-thumb{width:44px;height:44px;border:0}
+
+figcaption{text-align:center;font-size:.94rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.still img{object-fit:contain}
+.gallery figcaption{padding-top:6px}
+.downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.downloads a{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1d3439;border-radius:8px}
+.downloads a::after{content:'↓'}
+dialog{background:#112125;border:1px solid var(--line);border-radius:14px;padding:10px;width:fit-content;max-width:96vw;max-height:96svh}
+dialog::backdrop{background:#050d14e8}
+dialog img{max-height:calc(96svh - 82px);width:auto;max-width:100%;object-fit:contain;border-radius:8px}
+dialog div{padding-top:6px;gap:6px;font-size:.95rem}
+
+#compare,#closeups,#gallery,#downloads{scroll-margin-top:8px}
+.compare-head{margin-bottom:18px}
+.compare-head p{font-size:.94rem;line-height:1.6;margin-top:6px}
+.compare-head a{min-height:44px}
+.angles{width:100%;margin-bottom:16px}
+#compare figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(264px,29%);gap:0 clamp(18px,3vw,40px);align-items:center}
+#frame{display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
+#compare figcaption{text-align:left;display:flex;flex-direction:column;gap:14px;min-width:0}
+h3{font-size:1.32rem;font-weight:600;color:var(--paper)}
+#caption{margin-top:4px;line-height:1.8}
+.modes,.focus{width:100%;font-size:.9rem}
+.modes span,.focus span{padding-inline:3px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions button{padding-inline:3px}
+#detail{border:1px solid var(--line);border-radius:10px;padding:3px}
+#permalink{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.87rem;color:var(--gold)}
+#permalink svg{flex-shrink:0}
+#closeups{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px)}
+#closeups p{margin-top:12px}
+#closeups h2,#downloads h2{margin-bottom:10px}
+#closeups .kicker{margin-bottom:6px}
+#closeups strong{color:var(--paper);font-family:system-ui;font-weight:600}
+.quick{display:flex;gap:4px 20px;flex-wrap:wrap}
+.quick a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:.93rem}
+#gallery .row{margin-bottom:16px}
+.downloads{grid-template-columns:repeat(3,minmax(0,1fr))}
+.downloads a{gap:6px}
+.hash{font-size:.93rem;display:inline-flex;padding:0 1px;align-items:center;min-height:44px}
+#downloads{padding-bottom:16px}
+@media(hover:hover){
+ a:hover{text-decoration:underline;text-underline-offset:.25em}
+ button:hover,label:hover span,.downloads a:hover{background:#34504f;color:white}
+ button[aria-pressed=true]:hover,input:checked+span:hover{color:#102725;background:#c1e7e1}
+}
+@media(max-width:850px){
+ #compare figure{grid-template-columns:minmax(0,1fr);gap:14px}
+ #compare figcaption{gap:10px;text-align:center;width:min(100%,600px);margin:auto}
+ #compare figcaption>div:first-child{order:3}
+ #permalink{order:4;align-self:center}
+ .actions{display:flex;justify-content:center}
+ .actions button{flex:1;max-width:300px}
+ #closeups{grid-template-columns:1fr}
+ #closeups .still{order:2}
+ #closeups p{margin-top:6px}
+}
+@media(max-width:670px){
+ main{width:calc(100% - 28px)}
+ nav,footer{padding:6px 0;gap:2px 8px;font-size:.86rem}
+ h1{font-size:2.1rem;margin:6px 0 8px}
+ section{padding:22px 0 24px}
+ .bar{margin-block:12px;gap:8px}
+ .angles{margin-bottom:12px}
+ label span{padding:4px 4px;font-size:.9rem}
+ .modes,.focus{width:100%}
+ button{padding:0 9px;font-size:.9rem}
+ .gallery{grid-template-columns:1fr;gap:15px}
+ .gallery figcaption{padding-top:5px}
+ .downloads{grid-template-columns:1fr}
+ .compare-head{margin-bottom:12px}
+ #gallery .row{gap:0;margin-bottom:10px}
+ .quick{gap:2px 14px}
+}
+@media(max-width:490px){
+ .angles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ nav,footer,.row a,label span,button,.kicker,.quick a{font-size:.81rem}
+ label span{padding:3px 2px}
+ .primary{padding-inline:12px}
+}
+
+#compare{border:0;padding-top:24px}
+h1{font-size:clamp(2rem,4vw,3.4rem);margin:6px 0 3px}
+#compare .kicker{display:flex;align-items:center;gap:12px}
+#compare .kicker::before{content:'';width:28px;height:1px;background:currentColor}
+.shortcuts{display:flex;gap:8px;flex-wrap:wrap}
+.shortcuts a{padding:5px 14px;border:1px solid #8c7965;border-radius:9px;color:var(--gold)}
+#stage[data-mode="before"] .crop{clip-path:none}
+#stage[data-mode="after"] .crop{clip-path:inset(0 100% 0 0)}
+#swap{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 6px;font-weight:600;
+ background:var(--gold);color:#33261b;border:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#swap:active{background:#ffdebe}
+#swap svg{width:19px;height:19px}
+#swap small{font-size:.8rem;color:#503823;font-weight:400}
+.focus{font-size:.87rem}
+.gallery .still{background:#192e31}
+.gallery img{aspect-ratio:960/740;object-fit:contain}
+.gallery figure:first-child{grid-row:span 2}
+.gallery figure:first-child img{aspect-ratio:4/5}
+.gallery{grid-template-columns:minmax(0,1.47fr) minmax(0,1fr);align-items:center}
+#closeups .still img{aspect-ratio:920/398}
+@media(max-width:850px){
+ .actions button{max-width:none}
+ #compare #frame{min-width:0}
+ #compare figcaption{max-width:100%}
+ .compare-head p{font-size:.9rem}
+ .angles span{padding-inline:4px}
+}
+@media(max-width:670px){
+ #compare{padding-top:14px}
+ .compare-head{gap:9px}
+ .compare-head p{margin:5px 0 0;line-height:1.5}
+ .shortcuts{width:100%}
+ .shortcuts a{flex:1;justify-content:center;white-space:nowrap;padding:2px}
+ #compare figure{gap:9px}
+ #compare figcaption{gap:7px}
+ #compare .angles{margin-bottom:10px}
+ .angles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .gallery{grid-template-columns:minmax(0,1fr)}
+ .tag{font-size:.76rem;top:7px}
+ .old{left:7px}.new{right:7px}
+}
+.downloads{display:flex;flex-wrap:wrap}
+.downloads a::after{content:none}
+#detail.front{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#detail.front label span{font-size:.82rem;padding-inline:1px}
+.shortcuts a[aria-current=true]{color:#221914;background:var(--gold)}
+@media(max-width:380px){h1{font-size:1.8rem}}
+@media(max-width:850px){
+ .angles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ .angles span{font-size:.8rem;padding-inline:1px}
+ nav{gap:2px 4px}
+ nav a{font-size:.77rem}
+}
+#ceiling{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(20px,4vw,48px);align-items:center;scroll-margin-top:8px}
+#ceiling h2{margin:7px 0 12px}
+#ceiling p{margin-bottom:10px}
+#ceiling .still img{aspect-ratio:1694/1540}
+#downloads p{max-width:51em}
+@media(max-width:850px){#ceiling{grid-template-columns:1fr;gap:12px}}
+#ruler{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #000c)}
+#measure{font-size:.9rem}
+#stage[data-compact].magnified .handle{top:4px;bottom:auto;width:26px;height:26px;font-size:16px}
+#stage[data-compact].magnified .tag{top:4px}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="数字猫咪">
+  <a href="../../?view=face&amp;v=30">← 第 30 版简化预览</a>
+  <a href="#downloads">下载 ↓</a>
+</nav>
+<section id="compare" aria-labelledby="compare-title">
+  <div class="compare-head row">
+    <div>
+      <div class="kicker">第 31 版　Blender 模型预览</div>
+      <h1 id="compare-title">鬓毛与蓝灰虹膜</h1>
+      <p>左右拖动白线，或选中白线后用方向键，对比第 30 版和第 31 版。</p>
+    </div>
+    <div class="shortcuts">
+      <a data-jump="front" data-detail="tuftL" href="?angle=front&amp;version=split&amp;detail=tuftL#compare">近看鬓毛</a>
+      <a data-jump="macro" data-detail="left" href="?angle=macro&amp;version=split&amp;detail=left#compare">看虹膜上缘</a>
+    </div>
+  </div>
+  <fieldset class="angles">
+    <legend>观察角度</legend>
+    <label><input type="radio" name="angle" value="front" checked><span>正脸</span></label>
+    <label><input type="radio" name="angle" value="cheek"><span>斜侧</span></label>
+    <label><input type="radio" name="angle" value="side"><span>侧面</span></label>
+    <label><input type="radio" name="angle" value="portrait"><span>半身</span></label>
+    <label><input type="radio" name="angle" value="macro"><span>双眼</span></label>
+    <label><input type="radio" name="angle" value="lamp"><span>暖光</span></label>
+    <label><input type="radio" name="angle" value="standing"><span>站姿</span></label>
+    <label><input type="radio" name="angle" value="ceiling"><span>仰头</span></label>
+  </fieldset>
+  <figure>
+    <div id="frame">
+      <div id="stage" data-mode="split">
+        <img id="photo" src="front.webp" alt="第 31 版正脸" width="960" height="740" draggable="false" fetchpriority="high">
+        <div class="crop"><img id="previous" src="../chin30/front.webp" alt="第 30 版正脸" width="960" height="740" draggable="false" fetchpriority="high"></div>
+        <svg id="ruler" hidden aria-hidden="true" viewBox="0 0 960 740" fill="none" stroke="#ffda9f" stroke-width="2.3">
+          <path d="M103 351H853" stroke-dasharray="7 7"/>
+          <path d="M103 336v30M178 343v16M253 336v30M328 343v16M403 336v30M478 343v16M553 336v30M628 343v16M703 336v30M778 343v16M853 336v30"/>
+          <circle cx="403" cy="351" r="10"/><circle cx="553" cy="351" r="10"/>
+        </svg>
+        <span class="tag old">第 30 版</span><span class="tag new">第 31 版</span>
+        <div id="split">
+          <div aria-hidden="true"><span class="line"></span><span class="handle">↔</span></div>
+          <input id="divider" type="range" min="0" max="100" value="50" aria-label="移动两版之间的分隔线" aria-describedby="caption">
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      <div aria-live="polite"><h3 id="view-name">正脸</h3><p id="caption"></p></div>
+      <button type="button" id="swap" aria-controls="stage" aria-label="切换版本，长按暂看，松开返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8H21L16 3M21 16H3L8 21"/></svg>
+        轻点切换 <small>长按暂看，松开返回</small>
+      </button>
+      <fieldset class="modes">
+        <legend>对比方式</legend>
+        <label><input type="radio" name="version" value="before"><span>第 30 版</span></label>
+        <label><input type="radio" name="version" value="split" checked><span>拖动对比</span></label>
+        <label><input type="radio" name="version" value="after"><span>第 31 版</span></label>
+      </fieldset>
+      <div class="actions">
+        <button type="button" id="zoom" aria-controls="stage detail" aria-pressed="false">局部放大</button>
+        <button type="button" id="large">新版大图</button>
+      </div>
+      <button type="button" id="measure" aria-controls="ruler" aria-pressed="false">显示瞳距尺</button>
+      <fieldset class="focus" id="detail" hidden>
+        <legend>放大位置</legend>
+        <label><input type="radio" name="detail" value="eyes" checked><span>眼神</span></label>
+        <label><input type="radio" name="detail" value="blaze"><span>白纹尖端</span></label>
+        <label><input type="radio" name="detail" value="muzzle"><span>鼻口</span></label>
+        <label><input type="radio" name="detail" value="ruff"><span>颈毛</span></label>
+        <label hidden><input type="radio" name="detail" value="tuft"><span>鬓毛</span></label>
+        <label hidden><input type="radio" name="detail" value="tuftL"><span>画面左鬓毛</span></label>
+        <label hidden><input type="radio" name="detail" value="tuftR"><span>画面右鬓毛</span></label>
+        <label hidden><input type="radio" name="detail" value="left"><span>画面左眼</span></label>
+        <label hidden><input type="radio" name="detail" value="right"><span>画面右眼</span></label>
+      </fieldset>
+      <a id="permalink" href="?angle=front&amp;version=split#compare">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        当前画面的链接
+      </a>
+    </figcaption>
+  </figure>
+</section>
+<section id="closeups" aria-labelledby="closeups-title">
+  <a class="still" href="macro.webp" aria-label="放大双眼特写"><img src="macro.webp" width="920" height="398" alt="第 31 版双眼特写，上眼睑下的蓝灰色虹膜" loading="lazy"></a>
+  <div>
+    <div class="kicker">第 31 版　 /　 双眼特写</div>
+    <h2 id="closeups-title">上眼睑下的一线蓝灰</h2>
+    <p>顺着上眼睑看虹膜的深浅，再换到暖光，留意眼里的亮点和亮点周围的颜色。</p>
+    <div class="quick">
+      <a href="?angle=macro&amp;version=split&amp;detail=left#compare">放大画面左眼 ↗</a>
+      <a href="?angle=lamp&amp;version=split&amp;detail=right#compare">暖光下看右眼 ↗</a>
+    </div>
+  </div>
+</section>
+<section id="ceiling" aria-labelledby="ceiling-title">
+  <div>
+    <div class="kicker">第 31 版　 /　 高机位渲染</div>
+    <h2 id="ceiling-title">仰头看灯</h2>
+    <p>从上方看它抬起下巴，留意眼里的亮点和颈侧铺开的长毛。点图可放大。</p>
+    <div class="quick">
+      <a href="ceiling.webp" target="_blank" rel="noopener">打开原尺寸图 ↗</a>
+      <a href="?angle=ceiling&amp;version=split#compare">对比两版仰头 ↗</a>
+    </div>
+  </div>
+  <a class="still" href="ceiling.webp" aria-label="放大仰头看灯的画面"><img src="ceiling.webp" alt="从上方看第 31 版猫咪仰头望向灯光" width="1694" height="1540" loading="lazy"></a>
+</section>
+<section id="gallery" aria-labelledby="gallery-title">
+  <div class="row">
+    <h2 id="gallery-title">从耳根到肩头</h2>
+    <div class="quick">
+      <a href="?angle=cheek&amp;version=split&amp;detail=tuft#compare">对比鬓毛 ↗</a>
+      <a href="?angle=portrait&amp;version=split&amp;detail=ruff#compare">对比颈毛 ↗</a>
+    </div>
+  </div>
+  <p>从斜侧看鬓毛怎样沿着脸颊向外散开，再看半身像里鬓毛与白色围脖相接的地方。</p>
+  <div class="gallery">
+    <figure><a class="still" href="portrait.webp"><img src="portrait.webp" width="1080" height="1350" loading="lazy" alt="第 31 版猫咪半身像"></a><figcaption>半身像</figcaption></figure>
+    <figure><a class="still" href="cheek.webp"><img src="cheek.webp" width="960" height="740" loading="lazy" alt="第 31 版斜侧脸与脸颊的毛流"></a><figcaption>斜侧脸</figcaption></figure>
+    <figure><a class="still" href="standing.webp"><img src="standing.webp" width="960" height="740" loading="lazy" alt="第 31 版猫咪全身站姿和长尾巴"></a><figcaption>全身站姿</figcaption></figure>
+  </div>
+</section>
+<section id="downloads" aria-labelledby="download-title">
+  <h2 id="download-title">第 31 版 Blender 母版</h2>
+  <p>第 31 版以瞳距为参照，调整两侧鬓毛的宽度和蓝灰虹膜上缘的颜色。面部结构和蒙皮权重与第 30 版相同。</p>
+  <p>下载仅含可编辑的中性站姿 .blend 文件。仰头看灯仅展示第 31 版渲染图。可自由旋转的 3D 模型仍为<a href="../../?view=face&amp;v=30">第 30 版简化预览</a>。</p>
+  <div class="downloads">
+    <a href="https://github.com/yty25/cat-companion/releases/tag/iris31">在 GitHub 下载第 31 版工程 ↗</a>
+  </div>
+</section>
+<footer><a href="../chin30/">← 第 30 版预览</a><a href="../../?view=face&amp;v=30">第 30 版简化预览 ↗</a></footer>
+</main>
+<dialog id="viewer" aria-label="查看大图">
+  <img alt="">
+  <div><a target="_blank" rel="noopener">打开原尺寸图片 ↗</a><button type="button" autofocus>关闭</button></div>
+</dialog>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const selected=name=>$('input[name='+name+']:checked').value;
+const setRadio=(name,value)=>$('input[name='+name+'][value='+value+']').checked=true;
+const angles={
+ front:{width:960,height:740,title:'正脸',hint:'以瞳距为参照，比较两边鬓毛伸出脸颊的宽度。',muzzle:'50% 69%',eyes:'50% 47%',blaze:'50% 28%',tuftL:'1% 50%',tuftR:'99% 50%',ruff:'50% 95%'},
+ cheek:{width:960,height:740,title:'斜侧脸',hint:'从眼尾往耳根看，比较鬓毛向外散开的方向。',muzzle:'35% 76%',eyes:'39% 47%',tuft:'82% 44%',ruff:'58% 95%'},
+ side:{width:960,height:740,title:'侧脸',hint:'沿着耳根往下看，比较鬓毛与颈毛相接的轮廓。',muzzle:'19% 72%',eyes:'28% 43%',tuft:'60% 46%',ruff:'48% 94%'},
+ portrait:{width:1080,height:1350,title:'半身像',hint:'看看歪头时，颈侧的长毛怎样接到肩膀上。',muzzle:'50% 42%',eyes:'46% 18%',tuft:'20% 28%',ruff:'59% 82%'},
+ macro:{width:920,height:398,title:'双眼特写',hint:'从上眼睑往下看，比较蓝灰虹膜的深浅变化。',left:'1% 31%',right:'98% 31%'},
+ lamp:{width:920,height:398,title:'暖光下的双眼',hint:'把白线拖过瞳孔，比较暖光下虹膜上缘的颜色和眼里的倒影。',left:'1% 31%',right:'98% 31%'},
+ standing:{width:960,height:740,title:'全身站姿',hint:'拉远视角，看看脸颊两侧的长毛如何接到肩头。',eyes:'0% 38%',ruff:'12% 58%'},
+ ceiling:{width:1694,height:1540,title:'仰头看灯',hint:'从上方看虹膜上缘和鬓毛的轮廓。两张都是模型渲染图。',eyes:'49% 32%',tuft:'20% 54%',ruff:'62% 95%',muzzle:'55% 51%'}
+};
+const stage=$('#stage'),divider=$('#divider'),photo=$('#photo'),previous=$('#previous');
+const zoom=$('#zoom'),detail=$('#detail'),viewer=$('#viewer'),swap=$('#swap');
+const controls=[...document.querySelectorAll('input[type=radio]')];
+const params=new URLSearchParams(location.search);
+const measure=$('#measure'),ruler=$('#ruler');
+let guide=params.get('ruler')==='1';
+measure.onclick=()=>{guide=!guide;update(true)};
+let held=null;
+for(const input of controls){
+ if(params.get(input.name)===input.value)input.checked=true;
+ input.addEventListener('change',()=>update(true));
+}
+detail.hidden=params.get('detail')!==selected('detail');
+function reveal(){
+ const mode=held?.mode||selected('version');
+ const x=divider.valueAsNumber;
+ stage.dataset.mode=mode;
+ $('#split').hidden=mode!=='split';
+ stage.style.setProperty('--position',x+'%');
+ divider.setAttribute('aria-valuetext',$('.old').textContent+'占 '+x+'%，第 31 版占 '+(100-x)+'%');
+ const minSpace=stage.matches('[data-compact].magnified')?10200:8300;
+ $('.old').hidden=mode==='after'||mode==='split'&&x*stage.clientWidth<minSpace;
+ $('.new').hidden=mode==='before'||mode==='split'&&(100-x)*stage.clientWidth<minSpace;
+ previous.setAttribute('aria-hidden',String(mode==='after'));
+ photo.setAttribute('aria-hidden',String(mode==='before'));
+}
+function update(save=false){
+ held=null;
+ const angle=selected('angle'),version=selected('version'),active=!detail.hidden;
+ const shot=angles[angle],oldLabel='第 30 版';
+ $('.old').textContent=$('input[value=before] + span').textContent=oldLabel;
+ for(const input of detail.querySelectorAll('input')){
+  input.disabled=input.parentElement.hidden=!shot[input.value];
+ }
+ if(!shot[selected('detail')])setRadio('detail',shot.left?'left':'eyes');
+ const target=selected('detail');
+ detail.classList.toggle('front',angle==='front');
+ for(const a of document.querySelectorAll('[data-jump]')){
+  a.setAttribute('aria-current',String(active&&angle===a.dataset.jump&&a.dataset.detail===target));
+ }
+ stage.style.setProperty('--ratio',shot.width+' / '+shot.height);
+ stage.style.setProperty('--max','min('+shot.width+'px, max(290px, '+(shot.width/shot.height*67).toFixed(2)+'svh))');
+ stage.style.setProperty('--origin',shot[target]);
+ const scale=angle==='front'?({eyes:2.8,blaze:3.5,tuftL:2.3,tuftR:2.3})[target]:null;
+ stage.style.setProperty('--scale',scale??(target==='muzzle'?3.2:2));
+ stage.classList.toggle('magnified',active);
+ stage.toggleAttribute('data-compact',!!shot.left);
+ zoom.setAttribute('aria-pressed',String(active));
+ zoom.textContent=active?'恢复原图':'局部放大';
+ for(const image of [photo,previous]){
+  image.width=shot.width;image.height=shot.height;
+  const older=image===previous;
+  const src=(older?'../chin30/':'')+angle+'.webp';
+  if(image.getAttribute('src')!==src)image.src=src;
+  image.alt=(older?oldLabel:'第 31 版')+shot.title;
+ }
+ $('#large').textContent=version==='before'?oldLabel+'大图':'第 31 版大图';
+ const hints={muzzle:'看看嘴角的白毛怎样接到脸颊。',eyes:'沿着上眼睑，比较虹膜上缘的深浅。',blaze:'看额间深色毛发与白毛相接的轮廓。',tuftL:'看画面左边，比较眼尾外侧鬓毛的走向和宽度。',tuftR:'看画面右边，比较眼尾外侧鬓毛的走向和宽度。'};
+ const hint=angle==='front'?hints[target]:null;
+ measure.hidden=angle!=='front'||active;
+ measure.setAttribute('aria-pressed',String(guide));
+ measure.textContent=guide?'收起瞳距尺':'显示瞳距尺';
+ ruler.toggleAttribute('hidden',measure.hidden||!guide);
+ $('#caption').textContent=guide&&!measure.hidden?'两圈标出第 30 版瞳孔中心的大致位置，每格约半个瞳距。看看鬓毛伸到哪一格。':active&&hint?hint:shot.hint;
+ $('#view-name').textContent=shot.title;
+ const search=new URLSearchParams({angle,version});
+ if(active)search.set('detail',target);
+ if(guide&&!measure.hidden)search.set('ruler','1');
+ const link='?'+search+'#compare';
+ $('#permalink').href=link;
+ if(save&&/^https?:$/.test(location.protocol))history.replaceState(null,'',link);
+ reveal();
+}
+const flip=()=>selected('version')==='before'?'after':'before';
+const commit=mode=>{setRadio('version',mode);update(true)};
+swap.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ swap.setPointerCapture(e.pointerId);
+ held={id:e.pointerId,mode:flip(),time:e.timeStamp};
+ reveal();
+};
+swap.onpointerup=e=>{
+ if(held?.id!==e.pointerId)return;
+ const {mode,time}=held;held=null;
+ if(e.timeStamp-time<350)commit(mode);else reveal();
+};
+function cancelHold(){if(held){held=null;reveal()}}
+swap.onlostpointercapture=swap.onpointercancel=cancelHold;
+window.addEventListener('blur',cancelHold);
+swap.oncontextmenu=e=>e.preventDefault();
+swap.onclick=e=>{if(e.detail===0)commit(flip())};
+document.querySelectorAll('[data-jump]').forEach(link=>link.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();setRadio('angle',link.dataset.jump);setRadio('detail',link.dataset.detail);
+ setRadio('version','split');detail.hidden=false;update(true);
+});
+zoom.onclick=()=>{detail.hidden=!detail.hidden;update(true)};
+function enlarge(image){
+  if(!viewer.showModal){location.href=image.src;return}
+  $('#viewer img').src=$('#viewer a').href=image.src;
+  $('#viewer img').alt=image.alt;
+  viewer.showModal();
+}
+document.querySelectorAll('.still').forEach(link=>link.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();enlarge(link.querySelector('img'));
+});
+$('#large').onclick=()=>enlarge(selected('version')==='before'?previous:photo);
+$('#viewer button').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+divider.addEventListener('input',reveal);
+window.addEventListener('resize',reveal);
+window.addEventListener('pageshow',()=>update());
+update();
+if(!location.hash&&params.has('angle'))$('#compare').scrollIntoView();
+</script>
+</body>
+</html>

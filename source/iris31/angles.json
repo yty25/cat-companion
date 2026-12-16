@@ -1,0 +1,389 @@
+{
+  "master": "companion-iris31.blend",
+  "sha256": "67c51e7e9adddd28e0490ff4c05634cb01a712c9c0e84c13270c323ebfe7e57a",
+  "blender": "4.5.17 LTS",
+  "samples": [
+    "p1",
+    "p1-p2 midpoint",
+    "p2",
+    "p2-p3 midpoint",
+    "p3",
+    "p3-p4 midpoint",
+    "p4"
+  ],
+  "definition": "Negative signed nearest-surface normal distance in mm at one or more samples. Counts are per strand. Roots excluded.",
+  "count_per_pose": 139821,
+  "groups": {
+    "neck": 87035,
+    "temples": 12962,
+    "ruff_edited": 23797,
+    "neck_other": 63238,
+    "muzzle_edited": 44096
+  },
+  "poses": {
+    "curious": {
+      "neck": {
+        "count": 87035,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.008007391102182737,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 290737,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "temples": {
+        "count": 12962,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.025173454105242854,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 498445,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "ruff_edited": {
+        "count": 23797,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.2327257761862711,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 398583,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "neck_other": {
+        "count": 63238,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.008007391102182737,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 290737,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "muzzle_edited": {
+        "count": 44096,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.024022217075980734,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 259018,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "lift": {
+      "neck": {
+        "count": 87035,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.053739936902275076,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 241168,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "temples": {
+        "count": 12962,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.03212875492408784,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 125007,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "ruff_edited": {
+        "count": 23797,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.27095336190541275,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 464054,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "neck_other": {
+        "count": 63238,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.053739936902275076,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 241168,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "muzzle_edited": {
+        "count": 44096,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.024010591346268484,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 259018,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "door": {
+      "neck": {
+        "count": 87035,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.03659013020751445,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 340805,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "temples": {
+        "count": 12962,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.02826696288771302,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 125007,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "ruff_edited": {
+        "count": 23797,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.26875135881709866,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 464054,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "neck_other": {
+        "count": 63238,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.03659013020751445,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 340805,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "muzzle_edited": {
+        "count": 44096,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.02402381855404201,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 259018,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "sofa": {
+      "neck": {
+        "count": 87035,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.0021320485643627762,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 388369,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "temples": {
+        "count": 12962,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.025021639672218043,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 26400,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "ruff_edited": {
+        "count": 23797,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.11664153278334588,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 281821,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "neck_other": {
+        "count": 63238,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.0021320485643627762,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 388369,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "muzzle_edited": {
+        "count": 44096,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.024003881171519303,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 259018,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "portrait": {
+      "neck": {
+        "count": 87035,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.04339879149029002,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 217895,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "temples": {
+        "count": 12962,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.031121155611657514,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 230477,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "ruff_edited": {
+        "count": 23797,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.2576905499154236,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 398583,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "neck_other": {
+        "count": 63238,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.04339879149029002,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 217895,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "muzzle_edited": {
+        "count": 44096,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.023998473125175224,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 259018,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "ceiling": {
+      "neck": {
+        "count": 87035,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.00045446437613172463,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 238093,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "temples": {
+        "count": 12962,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.02729692118919047,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 138891,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "ruff_edited": {
+        "count": 23797,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.12016345863230526,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 385125,
+        "closest_sample": "p3",
+        "indices": []
+      },
+      "neck_other": {
+        "count": 63238,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.00045446437613172463,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 238093,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "muzzle_edited": {
+        "count": 44096,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.024032912051552557,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 259018,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    }
+  },
+  "rest_error_mm": 0.0,
+  "summary": {
+    "neck": {
+      "worst_pose": "ceiling",
+      "min_mm": 0.00045446437613172463,
+      "max_penetration_mm": 0.0,
+      "below_pose_strand_pairs": 0,
+      "unique_below": 0,
+      "indices": []
+    },
+    "temples": {
+      "worst_pose": "sofa",
+      "min_mm": 0.025021639672218043,
+      "max_penetration_mm": 0.0,
+      "below_pose_strand_pairs": 0,
+      "unique_below": 0,
+      "indices": []
+    },
+    "ruff_edited": {
+      "worst_pose": "sofa",
+      "min_mm": 0.11664153278334588,
+      "max_penetration_mm": 0.0,
+      "below_pose_strand_pairs": 0,
+      "unique_below": 0,
+      "indices": []
+    },
+    "neck_other": {
+      "worst_pose": "ceiling",
+      "min_mm": 0.00045446437613172463,
+      "max_penetration_mm": 0.0,
+      "below_pose_strand_pairs": 0,
+      "unique_below": 0,
+      "indices": []
+    },
+    "muzzle_edited": {
+      "worst_pose": "portrait",
+      "min_mm": 0.023998473125175224,
+      "max_penetration_mm": 0.0,
+      "below_pose_strand_pairs": 0,
+      "unique_below": 0,
+      "indices": []
+    }
+  },
+  "all_clear": true,
+  "edits_clear": true,
+  "rest_restored": true
+}

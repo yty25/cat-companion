@@ -16,6 +16,23 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十一版 · 虹膜与鬓毛
+
+[八组同机位对照](https://yty25.github.io/cat-companion/studies/iris31/) · [看正脸瞳距尺](https://yty25.github.io/cat-companion/studies/iris31/?angle=front&version=split&ruler=1#compare) · [Blender 站姿母版](https://github.com/yty25/cat-companion/releases/download/iris31/companion-iris31.blend) · [校验文件](https://github.com/yty25/cat-companion/releases/download/iris31/SHA256SUMS)
+
+第 31 版保留了第 30 版的头骨、眼距、形态键和权重。12,962 根鬓毛顺着颧骨向后梳，眼睛高度的两侧外缘各收回约 6 毫米。这个数值取自正面投影中毛发坐标的 0.1% 和 99.9% 分位。虹膜上半圈增加了蓝灰色反光，保留瞳孔中心和角膜材质。实时网页仍显示第 30 版。
+
+[常规动作采样](source/iris31/distance31.json)与[另外六个姿态](source/iris31/angles.json)各检查口鼻、颊侧和颈部的 139,821 根毛发。每根取四个自由控制点和三段连线中点，采样处未发现穿入皮肤。根部第一段、连续曲线和动作间的过渡仍需单独检查。
+
+### 复现第 31 版
+
+使用 Blender 4.5.17 LTS。把第 30 版站姿母版放在项目根目录，从该目录执行下列命令。建议在干净副本中运行，输出会写到 `source/iris31/`。第二行用临时骨架生成仰头看灯的场景。制作动作请保留第一行生成的中立母版。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-chin30.blend --python-exit-code 1 -P source/iris31/build.py
+SAVE=1 blender -b --factory-startup --disable-autoexec source/iris31/companion-iris31.blend --python-exit-code 1 -P source/iris31/room.py
+```
+
 ## 第三十版 · 下巴、瞳孔和颈毛
 
 [转动实时模型](https://yty25.github.io/cat-companion/?view=face&v=30) · [拖动白线比较口鼻](https://yty25.github.io/cat-companion/studies/chin30/?angle=jaw&version=split&detail=chin#compare) · [比较暖光下的眼睛](https://yty25.github.io/cat-companion/studies/chin30/?angle=lamp&version=split#compare) · [从 23 个机位看脸](https://yty25.github.io/cat-companion/studies/chin30/orbit/)
