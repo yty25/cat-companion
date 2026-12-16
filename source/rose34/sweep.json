@@ -1,0 +1,24 @@
+{
+  "nose": {
+    "vertices": 1997,
+    "peak_mm": 0.2749267588474468,
+    "tint_changed": 4753,
+    "max_diff": 0.11032095551490784
+  },
+  "muzzle": {
+    "changed": 6911,
+    "tip_median_mm": 0.9068762570672503,
+    "tip_p95_mm": 2.4699709046382945,
+    "tip_max_mm": 4.58790722079586,
+    "min_length_ratio": 0.8900944173124034,
+    "max_length_ratio": 1.4699242904984333,
+    "min_cos": 0.8431706290822774,
+    "min_original_length_mm": 2.6787681024875987,
+    "max_root_z_mm": 253.2593309879303
+  },
+  "moved": 6911,
+  "recolored": 0,
+  "total_curves": 509091,
+  "mean_tip_shift_mm": 1.0161043610423803,
+  "fixed_except_nose_positions": "3d33c830bb64da163b8ef1bda4dda15de91527614b76ce5fba182ed4d08b0f82"
+}

@@ -1,0 +1,50 @@
+{
+  "sha256": "3af69289bb1a0118188072cc6705882c0770213e49030db49162908eb951f319",
+  "per_pose": 6911,
+  "free_spans": 3,
+  "poses": {
+    "curious": {
+      "Feline skin": [],
+      "Nose leather": [],
+      "Nostril 1": [],
+      "Nostril -1": [],
+      "Philtrum and lip corners": []
+    },
+    "lift": {
+      "Feline skin": [],
+      "Nose leather": [],
+      "Nostril 1": [],
+      "Nostril -1": [],
+      "Philtrum and lip corners": []
+    },
+    "door": {
+      "Feline skin": [],
+      "Nose leather": [],
+      "Nostril 1": [],
+      "Nostril -1": [],
+      "Philtrum and lip corners": []
+    },
+    "sofa": {
+      "Feline skin": [],
+      "Nose leather": [],
+      "Nostril 1": [],
+      "Nostril -1": [],
+      "Philtrum and lip corners": []
+    },
+    "portrait": {
+      "Feline skin": [],
+      "Nose leather": [],
+      "Nostril 1": [],
+      "Nostril -1": [],
+      "Philtrum and lip corners": []
+    },
+    "ceiling": {
+      "Feline skin": [],
+      "Nose leather": [],
+      "Nostril 1": [],
+      "Nostril -1": [],
+      "Philtrum and lip corners": []
+    }
+  },
+  "sample": "Intervals between the four free controls. Excludes the follicle span. Straight chords, no radius. Evaluated surfaces."
+}

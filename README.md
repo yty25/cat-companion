@@ -16,6 +16,27 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十四版 · 鼻尖、胡须垫与放松的眼神
+
+[三组同机位微距对照与三张肖像](https://yty25.github.io/cat-companion/studies/rose34/) · [放松表情大图](https://yty25.github.io/cat-companion/studies/rose34/rest.webp) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/rose34/companion-rose34.blend) · [放松表情工程](https://github.com/yty25/cat-companion/releases/download/rose34/companion-rest34.blend) · [文件校验](source/rose34/SHA256SUMS)
+
+放大看鼻尖中央的浅沟、两侧弧度与白色胡须垫下缘。鼻头有 1,997 个顶点发生移动，最大位移约 0.275 毫米。上唇 6,911 根短毛重新梳理，毛尖位移中位数约 0.91 毫米。[改动记录](source/rose34/sweep.json)
+
+[81 个常规姿态](source/rose34/distance34.json)与[六个特写姿态](source/rose34/angles.json)中，改动短毛的自由控制点与段中点均未检出穿入皮肤。六个特写还逐段检查了与皮肤、鼻头、鼻孔和唇线的[相交情况](source/rose34/through.json)。检查范围不含毛根首段、毛发半径、毛发间碰撞或连续动作。
+
+[放松表情](source/rose34/rest-check.json)单独调整头部倾角、耳朵与眼睑。身体仍为站姿，30 根临时骨骼用于试摆。正式绑定和完整眨眼仍待制作。微距差别请看 Blender 渲染，[可旋转模型](https://yty25.github.io/cat-companion/?view=face&v=33)保留第 33 版。
+
+### 复现第 34 版
+
+把[第 33 版站姿母版](https://github.com/yty25/cat-companion/releases/download/glass33/companion-glass33.blend)放在仓库根目录，用 Blender 4.5.17 LTS 在干净副本中依次运行。两份新工程会保存在 `source/rose34/`。打开后按 F12 渲染完整毛发。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-glass33.blend --python-exit-code 1 -P source/rose34/build.py
+cd source/rose34
+SAVE=1 NO_RENDER=1 blender -b --factory-startup --disable-autoexec companion-rose34.blend --python-exit-code 1 -P rest.py
+blender -b --factory-startup --disable-autoexec companion-rest34.blend --python-exit-code 1 -P rest-check.py
+```
+
 ## 第三十三版 · 仰头时的眼神、眉须与白围脖
 
 [转动看脸](https://yty25.github.io/cat-companion/?view=face&v=33) · [放大仰头的双眼](https://yty25.github.io/cat-companion/studies/glass33/?angle=ceiling&version=split&detail=eyes#compare) · [放大眉须](https://yty25.github.io/cat-companion/studies/glass33/?angle=front&version=split&detail=tuftL#compare) · [八组同机位对照](https://yty25.github.io/cat-companion/studies/glass33/) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/glass33/companion-glass33.blend) · [仰头场景](https://github.com/yty25/cat-companion/releases/download/glass33/companion-ceiling33.blend) · [文件校验](source/glass33/SHA256SUMS)
