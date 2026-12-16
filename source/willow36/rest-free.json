@@ -1,0 +1,18 @@
+{
+  "sha256": "fa552a480398239849b0209ab1fafb6c3518ec8e2826d2821642b31dddeedb1d",
+  "per_pose": 21361,
+  "free_spans": 3,
+  "poses": {
+    "relaxed": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    }
+  },
+  "sample": "Intervals between the four free controls. Excludes the follicle span. Straight chords, no radius. Evaluated surfaces.",
+  "min_mm": 0.008821439337225456,
+  "n": 149527,
+  "below": 0
+}

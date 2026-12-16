@@ -35,3 +35,4 @@ for name in poses:
 set_pose({});lids(initial_lids)
 assert np.max(np.linalg.norm(strands()-neutral,axis=2))<1.e-6
 (here/'through.json').write_text(json.dumps(report,indent=2)+'\n')
+assert not any(v for tests in report['poses'].values() for v in tests.values()), 'unexpected intersection'

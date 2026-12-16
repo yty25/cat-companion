@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131c23">
+<title>眉弓与脸颊 · 第 36 版 Blender 特写与试摆</title>
+<meta name="description" content="同机位对照第 35 与第 36 版猫咪模型的眉弓与脸颊，查看放松表情的 Blender 渲染与站姿工程。">
+<style>
+:root{color-scheme:dark;--ink:#fff7ea;--accent:#efc29b;--muted:#becbd3;--line:#394b58;--well:#202f39}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#131c23;color:var(--ink);font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{display:flow-root;max-width:min(1344px,calc(100% - 64px),max(860px,calc((100svh - 290px)*1.7684)));margin:0 auto;padding:0 0 8px}
+header,.title,.angles,.controls,.modes,.zoom,.foot,button{display:flex;align-items:center}
+header,.controls,.foot{justify-content:space-between;gap:12px}
+header{margin-bottom:20px}
+.title{gap:14px}
+svg{flex:none;width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
+.mark{width:50px;height:50px;color:var(--accent);stroke-width:1.45}
+h1,p,figure{margin:0}
+h1{font:600 clamp(28px,3.1vw,40px)/1.3 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.055em}
+.kicker{font-size:11px;letter-spacing:.17em;color:var(--accent);font-weight:600}
+button{background:transparent;border:0;border-radius:7px;font:inherit;color:var(--muted);cursor:pointer;min-height:44px;min-width:44px;justify-content:center;gap:7px;padding:0 13px;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,summary:focus-visible,#view:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:#475962;color:var(--ink)}
+@media(hover:hover){button:hover:not(:disabled){color:white;background:#334955}}
+.angles{gap:5px}
+.angles button{border-radius:0;border-bottom:2px solid transparent;padding:0 14px}
+.angles i{color:#92abc6;letter-spacing:.04em;font:12px ui-monospace,monospace}
+.angles button[aria-pressed=true]{border-color:var(--accent);background:none}
+.angles button[aria-pressed=true] i{color:var(--accent)}
+#view{border-radius:12px;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;isolation:isolate;background:#253345;aspect-ratio:1344/760;touch-action:pan-y pinch-zoom}
+.pane,.badge,#load{position:absolute}
+.pane{inset:0;overflow:hidden}
+.pane img{display:block;width:100%;height:100%;pointer-events:none;transform:translate(var(--dx),var(--dy)) scale(var(--zoom))}
+#view[data-mode=split] .old{clip-path:inset(0 calc(100% - var(--divider)) 0 0)}
+#view[data-mode=split]{cursor:ew-resize}
+#view[data-mode=pair]{aspect-ratio:2688/760}
+#view[data-mode=pair]:after{content:"";position:absolute;inset:0 auto 0 calc(50% - 2px);width:4px;background:#131c23;pointer-events:none}
+#view[data-mode=pair] .old{right:50%}
+#view[data-mode=pair] .new{left:50%}
+#view[data-mode=old] .new,#view[data-mode=new] .old,#view:not([data-mode=split]) #bar{display:none}
+#view[data-zoomed=true]{cursor:grab;touch-action:none}
+#view.dragging{cursor:grabbing}
+.badge{top:15px;background:#101923e3;color:#fff8ec;border-radius:6px;padding:5px 11px;display:flex;align-items:center;gap:8px;pointer-events:none;font-size:13px;letter-spacing:.02em}
+.badge:before{content:"";width:6px;height:6px;background:#bcd3e0;border-radius:50%}
+.old .badge{left:15px}
+.new .badge{right:15px}
+.new .badge:before{background:var(--accent)}
+#view[data-mode=split][data-edge=left] .old .badge,#view[data-mode=split][data-edge=right] .new .badge{visibility:hidden}
+
+#bar{position:absolute;inset:0 auto 0 var(--divider);width:44px;transform:translateX(-50%);cursor:ew-resize;touch-action:none;display:grid;place-items:center}
+#bar:before{content:"";position:absolute;inset:0 auto 0 21px;width:2px;background:#fffaf0;box-shadow:0 0 5px #0b22275e}
+#bar span{position:absolute;top:77%;transform:translateY(-50%);display:grid;place-items:center;border-radius:50%;background:#fff9ee;color:#243850;width:38px;height:38px;box-shadow:0 2px 10px #06151748}
+#bar:focus-visible{outline:none}
+#bar:focus-visible span{outline:3px solid #203b53;box-shadow:0 0 0 6px var(--accent)}
+#bar svg{width:25px;height:25px}
+#load{inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:var(--well);color:var(--muted)}
+#load button{border:1px solid var(--line)}
+.controls{margin-top:14px;flex-wrap:wrap}
+.modes,.zoom{padding:3px;border-radius:10px;background:var(--well);gap:2px}
+.zoom button{padding:0 10px}
+#reset{font-variant-numeric:tabular-nums;min-width:65px}
+#flip{border:1px solid #6884a1;color:var(--ink)}
+#flip svg{color:var(--accent)}
+.foot{font-size:13px;color:var(--muted);line-height:1.7;margin-top:14px;align-items:baseline}
+summary{cursor:pointer;color:var(--ink);padding:8px 0;text-align:right;white-space:nowrap}
+details{max-width:60%}
+kbd{font:inherit;color:var(--accent)}
+.visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:880px){
+ main{max-width:calc(100% - 32px)}
+ .angles button{padding:0 9px}
+ .modes button{padding:0 10px}
+}
+@media(max-width:712px){
+ main{padding:0 0 8px;max-width:calc(100% - 24px)}
+ header{align-items:stretch;flex-direction:column;gap:12px;margin-bottom:12px}
+ .title{gap:11px;padding-left:4px}
+ .mark{width:42px;height:42px}
+ .angles,.modes{width:100%}
+ .angles{justify-content:space-between;gap:0}
+ .angles button,.modes button{flex:1;padding:0 2px;gap:5px}
+ .angles button{font-size:14px}
+ .badge{font-size:12px;padding:4px 7px;top:8px;gap:5px}
+ .new .badge{right:8px}
+ .old .badge{left:8px}
+ #view{border-radius:8px}
+ #bar span{width:33px;height:33px}
+ .controls{gap:10px 4px}
+ .modes{order:0}
+ #flip{order:2;font-size:14px;padding:0 10px;gap:5px}
+ .zoom{order:1}
+ .foot{display:block;margin-top:12px}
+ summary{text-align:left;padding:12px 0}
+ details{max-width:none}
+ #view[data-mode=pair]{aspect-ratio:1344/1520}
+ #view[data-mode=pair]:after{inset:calc(50% - 2px) 0 auto;width:auto;height:4px}
+ #view[data-mode=pair] .old{inset:0 0 50%}
+ #view[data-mode=pair] .new{inset:50% 0 0}
+ #view[data-mode=pair] .new .badge{right:auto;left:8px}
+}
+@media(max-width:365px){
+ .angles i,#flip svg{display:none}
+ #reset{min-width:54px;padding:0 3px}
+ #flip{padding:0 8px}
+ .modes{font-size:14px}
+ .modes svg{width:17px}
+}
+
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h2{font:600 clamp(26px,2.7vw,35px)/1.3 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.045em;margin:5px 0 0}
+.site,footer,.section-title,.files a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.site,footer{font-size:14px;color:var(--muted)}
+.site{margin:4px 0 17px;border-bottom:1px solid var(--line)}
+.site a,footer a,.release{display:inline-flex;min-height:44px;align-items:center;gap:7px}
+.site a:hover,footer a:hover,.release:hover{color:var(--ink)}
+.site svg,footer svg{color:var(--accent);width:17px}
+.site .jump{display:flex;gap:23px}
+#portrait,#downloads,footer{border-top:1px solid var(--line);margin-top:38px;padding-top:30px}
+.section-title{margin-bottom:20px;align-items:flex-end}
+.section-title>p,.section-title>.release{font-size:14px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:16px}
+.gallery a{position:relative;display:block;overflow:hidden;border-radius:11px;cursor:zoom-in;background:var(--well)}
+.gallery .hero{grid-row:span 2}
+.gallery img{display:block;width:100%;height:auto}
+.gallery span{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:30px 16px 12px;position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#0a1522cf);color:#fffbf5}
+.gallery i{color:#eef0ec;font:12px/1.6 ui-monospace,monospace;white-space:nowrap}
+.gallery b{font:17px system-ui;margin-left:7px;color:var(--accent)}
+.gallery a:hover span{background:linear-gradient(transparent,#0a1522)}
+.note{color:var(--muted);margin-top:16px;line-height:1.85;max-width:48em}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.files a{border-radius:11px;padding:18px 22px;background:var(--well);border:1px solid var(--line);min-width:0}
+.files a:hover{border-color:var(--accent)}
+.files strong{font-size:17px;font-weight:500}
+.files small{display:block;line-height:1.7;font:13px/1.7 ui-monospace,monospace;color:var(--muted);margin-top:4px}
+.files svg,.release svg{color:var(--accent)}
+footer{padding-top:10px;margin-bottom:12px}
+@media(max-width:712px){
+ .site,footer{font-size:13px;gap:5px}
+ .site .jump{gap:14px}
+ .site,header{margin-bottom:13px}
+ .site .jump a:first-child{display:none}
+ #portrait,#downloads,footer{margin-top:26px;padding-top:19px}
+ .section-title{flex-wrap:wrap;align-items:center;gap:7px 12px;margin-bottom:14px}
+ .section-title>p,.note{font-size:14px}
+ .gallery{grid-template-columns:1fr 1fr;gap:8px}
+ .gallery .hero{grid-row:auto;grid-column:span 2}
+ .gallery a,.files a{border-radius:8px}
+ .gallery span{padding:21px 11px 8px;font-size:13px}
+ .gallery a:not(.hero) i{font-size:0}
+ .gallery b{margin:0 0 0 5px;font-size:15px}
+ .files{grid-template-columns:1fr;gap:10px}
+ .files a{padding:14px 17px}
+ .files small{font-size:12px}
+ #downloads .section-title{margin-bottom:11px}
+ footer{padding-top:6px}
+}
+
+.sights button[data-focus=right][aria-pressed=false]{color:var(--accent)}
+.modes button[aria-pressed=true],.sights button[aria-pressed=true]{background:#f2e5d2;color:#21313a}
+.sights{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--well)}
+.sights button{padding:0 9px;font-size:14px}
+#watch{margin:4px 0 8px;font-size:15px;color:var(--ink);line-height:1.7}
+.foot{margin-top:6px}
+#hint{color:var(--muted);font-size:13px}
+#compare{scroll-margin-top:12px}
+@media(max-width:1020px){
+ .controls{gap:10px 6px}
+ .modes button,.sights button{padding:0 7px}
+ .modes svg{display:none}
+ #flip{padding:0 10px}
+}
+@media(max-width:795px){
+ .sights{width:100%;order:4}
+ .sights button{flex:1}
+}
+@media(max-width:712px){
+ .modes svg{display:block}
+ #watch{font-size:14px;margin:13px 0 9px}
+ footer{flex-wrap:wrap;gap:0 10px}
+ .sights button{font-size:14px;min-width:44px}
+}
+@media(max-width:375px){
+ .modes button{padding:0 4px}
+ footer{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main id="top">
+<nav class="site" aria-label="页面导航">
+ <a href="../../?view=face&amp;v=33"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>第 33 版轻量模型</a>
+ <div class="jump"><a href="#portrait">放松表情</a><a href="#downloads">下载工程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+</nav>
+<header>
+ <div class="title">
+  <svg class="mark" viewBox="0 0 56 56" aria-hidden="true">
+   <path d="M5 30C14 15 37 13 51 26 42 44 19 47 5 30Z" stroke-width="2"/>
+   <circle cx="28" cy="30" r="10.8"/><path d="M28 20Q21 30 28 40 35 30 28 20Z" fill="currentColor" stroke="none"/>
+   <path d="M7 21Q20 9 37 12M14 13Q28 4 47 10M28 6Q45 3 52 8M29 47Q42 46 50 37"/>
+   <circle cx="33" cy="24.5" r="2.7" fill="var(--ink)" stroke="none"/>
+  </svg>
+  <div><p class="kicker">BLENDER &nbsp; / &nbsp; 毛发微距</p><h1>眉弓与脸颊</h1></div>
+ </div>
+ <nav class="angles" aria-label="选择机位">
+  <button data-angle="temples" aria-pressed="true"><i>01</i>正面眉弓</button>
+  <button data-angle="cheeks" aria-pressed="false"><i>02</i>斜侧脸颊</button>
+  <button data-angle="warm" aria-pressed="false"><i>03</i>暖灯眉弓</button>
+ </nav>
+</header>
+<figure id="compare" aria-label="第 35 版和第 36 版的同机位 Blender 渲染">
+ <div id="view" data-mode="split" tabindex="0" aria-label="渲染对照，按 B 切换版本，按加减号缩放" aria-describedby="hint" style="--divider:50%;--zoom:1;--dx:0%;--dy:0%">
+  <div class="pane new"><img id="after" src="new-temples.png" width="1344" height="760" draggable="false" alt="第 36 版 · 正面眉弓"><span class="badge">第 36 版</span></div>
+  <div class="pane old"><img id="before" src="old-temples.png" width="1344" height="760" draggable="false" alt="第 35 版 · 正面眉弓"><span class="badge">第 35 版</span></div>
+  <div id="bar" tabindex="0" role="slider" aria-label="第 35 版画面占比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg></span></div>
+  <div id="load" role="status"><p>正在载入两张渲染图…</p><button id="retry" hidden>重新载入</button></div>
+ </div>
+ <figcaption>
+  <div class="controls">
+   <div class="modes" role="group" aria-label="对照方式">
+    <button data-mode="split" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H3v14h5m8 0h5V5h-5M12 2v20"/></svg>滑动</button>
+    <button data-mode="pair" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="8" height="14" rx="1"/><rect x="14" y="5" width="8" height="14" rx="1"/></svg>并排</button>
+    <button data-mode="old" aria-pressed="false">35 版</button>
+    <button data-mode="new" aria-pressed="false">36 版</button>
+   </div>
+   <button id="flip" aria-keyshortcuts="B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4m4 12H4l4 4"/></svg>切换前后</button>
+   <div class="sights" role="group" aria-label="定位细节">
+    <button data-focus="left" aria-pressed="false" aria-keyshortcuts="L">画面左侧</button>
+    <button data-focus="center" aria-pressed="false">中心</button>
+    <button data-focus="right" aria-pressed="false" aria-keyshortcuts="R">眉弓特写</button>
+   </div>
+   <div class="zoom" role="group" aria-label="同步缩放">
+    <button id="minus" aria-label="缩小" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button id="reset" aria-label="恢复原始视野">100%</button>
+    <button id="plus" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+   </div>
+  </div>
+  <div class="foot">
+   <div><p id="watch"></p><p id="hint"></p></div>
+   <details><summary>键盘操作</summary><p><kbd>1 / 2 / 3</kbd> 选择机位，<kbd>L / R</kbd> 放大画面左侧或当前细节，<kbd>B</kbd> 切换前后，<kbd>S</kbd> 滑动，<kbd>D</kbd> 并排。<kbd>＋ / －</kbd> 缩放，<kbd>0</kbd> 复位。焦点在分隔线时用方向键调整，在放大的画面上用方向键平移。</p></details>
+  </div>
+  <p class="visually-hidden" id="status" aria-live="polite"></p>
+ </figcaption>
+</figure>
+<section id="portrait" aria-labelledby="portrait-title">
+ <div class="section-title">
+  <div><p class="kicker">第 36 版 &nbsp; / &nbsp; BLENDER 肖像</p><h2 id="portrait-title">放松表情</h2></div>
+  <p>点击查看原尺寸渲染图</p>
+ </div>
+ <div class="gallery">
+  <a href="rest.webp" class="hero" target="_blank" rel="noopener">
+   <img src="rest.webp" width="1024" height="912" loading="lazy" alt="第 36 版放松表情试摆">
+   <span>放松表情 · 试摆<i>1024 × 912 <b aria-hidden="true">↗</b></i></span>
+  </a>
+  <a href="front.webp" target="_blank" rel="noopener">
+   <img src="front.webp" width="960" height="740" loading="lazy" alt="第 36 版中立表情正面渲染">
+   <span>正面<i>960 × 740 <b aria-hidden="true">↗</b></i></span>
+  </a>
+  <a href="cheek.webp" target="_blank" rel="noopener">
+   <img src="cheek.webp" width="960" height="740" loading="lazy" alt="第 36 版中立表情斜侧渲染">
+   <span>斜侧<i>960 × 740 <b aria-hidden="true">↗</b></i></span>
+  </a>
+ </div>
+ <p class="note">放松表情用 30 根临时骨骼试摆，身体保持站姿。</p>
+</section>
+<section id="downloads" aria-labelledby="files-title">
+ <div class="section-title">
+  <div><p class="kicker">第 36 版 &nbsp; / &nbsp; BLENDER</p><h2 id="files-title">下载工程</h2></div>
+  <a class="release" href="https://github.com/yty25/cat-companion/releases/tag/willow36">版本说明 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+ </div>
+ <div class="files">
+  <a href="https://github.com/yty25/cat-companion/releases/download/willow36/companion-willow36.blend" download>
+   <span><strong>站姿母版</strong><small>companion-willow36.blend</small></span>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+  </a>
+  <a href="https://github.com/yty25/cat-companion/releases/download/willow36/companion-rest36.blend" download>
+   <span><strong>放松表情试摆</strong><small>companion-rest36.blend</small></span>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+  </a>
+ </div>
+</section>
+<footer>
+ <a href="../../?view=face&amp;v=33"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>第 33 版轻量模型</a>
+ <a href="../mist35/">第 35 版特写</a>
+ <a href="#top">返回顶部<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const view=$('#view'),bar=$('#bar'),load=$('#load'),retry=$('#retry');
+const cameras={temples:'正面眉弓',cheeks:'斜侧脸颊',warm:'暖灯眉弓'};
+const modes={split:'滑动',pair:'并排',old:'第 35 版',new:'第 36 版'};
+const levels=[1,1.5,2,3,4];
+const notes={
+ temples:'眉弓的浅色毛束向外散开，毛尖之间露出深色底毛。',
+ cheeks:'沿着眼罩下缘看，深棕色逐渐过渡到脸颊的暖褐色。',
+ warm:'暖灯下，对照眉弓浅毛的走向和眼罩边缘的颜色。'
+};
+const framing={temples:[72,50],cheeks:[63,53],warm:[70,50]};
+let preset='';
+function positionFocus(){
+ const [x,y]=framing[angle];
+ const direction=preset==='left'?1:preset==='right'?-1:0;
+ dx=direction*(x-50)*levels[level];
+ dy=direction?(50-y)*levels[level]:0;
+}
+function target(key){
+ preset=key;level=levels.indexOf(2);
+ positionFocus();
+ divider=32;
+ update();
+}
+document.querySelectorAll('[data-focus]').forEach(button=>button.onclick=()=>target(button.dataset.focus));
+
+let angle='temples',mode='split',divider=50,level=0,dx=0,dy=0,drag=null,ticket=0;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function setDivider(v){
+ divider=clamp(Math.round(v),0,100);
+ view.style.setProperty('--divider',divider+'%');
+ bar.setAttribute('aria-valuenow',divider);
+ bar.setAttribute('aria-valuetext','第 35 版占 '+divider+'%');
+ const w=view.clientWidth;
+ const offset=w<600?11:19;
+ view.dataset.edge=w*divider/100<$('.old .badge').offsetWidth+offset?'left':w*(1-divider/100)<$('.new .badge').offsetWidth+offset?'right':'';
+}
+function pan(x,y){
+ const lim=(levels[level]-1)*50;
+ dx=clamp(x,-lim,lim);dy=clamp(y,-lim,lim);
+ view.style.setProperty('--dx',dx+'%');view.style.setProperty('--dy',dy+'%');
+}
+function update(){
+ view.dataset.mode=mode;
+ $('#watch').textContent=notes[angle];
+ $('[data-focus=right]').textContent=angle==='cheeks'?'脸颊特写':'眉弓特写';
+ document.querySelectorAll('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.focus===preset)));
+ view.dataset.zoomed=String(level>0);
+ document.querySelectorAll('button[data-angle]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.angle===angle)));
+ document.querySelectorAll('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ $('#minus').disabled=!level;$('#plus').disabled=level===levels.length-1;
+ $('#reset').textContent=levels[level]*100+'%';
+ view.style.setProperty('--zoom',levels[level]);
+ setDivider(divider);pan(dx,dy);
+ const hint=level?(mode==='split'?'拖动画面平移，拖动白线对照。':'拖动画面查看局部。'):
+    mode==='split'?'拖动白线对照，放大后可平移。':mode==='pair'?'两张图同步放大和平移。':'切换前后，观察同一位置。';
+ $('#hint').textContent=cameras[angle]+' · '+hint;
+ $('#status').textContent=cameras[angle]+'，'+modes[mode]+'，'+$('#reset').textContent;
+}
+function clearTarget(){
+ preset='';
+ document.querySelectorAll('[data-focus]').forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+function zoom(next){
+ if(next<=0)divider=angle==='cheeks'?40:50;
+ if(next<2)clearTarget();
+ const last=levels[level];level=clamp(next,0,levels.length-1);
+ dx*=levels[level]/last;dy*=levels[level]/last;
+ update();
+}
+function switchMode(next){
+ const focused=bar===document.activeElement;
+ if(next==='split'&&mode==='split')setDivider(preset?32:angle==='cheeks'?40:50);
+ mode=next;update();
+ if(focused&&next!=='split')view.focus({preventScroll:true});
+}
+function flip(){switchMode(mode==='new'?'old':'new')}
+async function show(next){
+ const token=++ticket;
+ if(angle!==next){
+  angle=next;
+  if(preset)positionFocus();
+  else{level=0;dx=dy=0;divider=next==='cheeks'?40:50}
+ }
+ load.hidden=false;retry.hidden=true;$('#load p').textContent='正在载入两张渲染图…';
+ update();
+ try{
+  await Promise.all([['before','old',modes.old],['after','new',modes.new]].map(async ([id,key,name])=>{
+   const img=$('#'+id),src=key+'-'+angle+'.png';
+   img.alt=name+' · '+cameras[angle];
+   if(img.getAttribute('src')!==src||img.complete&&!img.naturalWidth)img.src=src;
+   await img.decode();
+  }));
+  if(token===ticket)load.hidden=true;
+ }catch{
+  if(token===ticket){$('#load p').textContent='未能载入这组渲染图。';retry.hidden=false}
+ }
+}
+retry.onclick=()=>show(angle);
+document.querySelectorAll('button[data-angle]').forEach(b=>b.onclick=()=>show(b.dataset.angle));
+document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
+$('#flip').onclick=flip;$('#plus').onclick=()=>zoom(level+1);
+$('#minus').onclick=()=>zoom(level-1);$('#reset').onclick=()=>zoom(0);
+function move(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ if(drag.line)setDivider((e.clientX-drag.left)/drag.w*100);
+ else pan(drag.dx+(e.clientX-drag.x)/drag.w*100,drag.dy+(e.clientY-drag.y)/drag.h*100);
+}
+view.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||!load.hidden)return;
+ const line=mode==='split'&&(!level||bar.contains(e.target));
+ if(!line&&!level)return;
+ const rect=(line?view:e.target.closest('.pane')||view).getBoundingClientRect();
+ drag={line,id:e.pointerId,x:e.clientX,y:e.clientY,dx,dy,w:rect.width,h:rect.height,left:rect.left};
+ view.setPointerCapture(e.pointerId);
+ (line?bar:view).focus({preventScroll:true});
+ if(!line){clearTarget();view.classList.add('dragging')}
+ move(e);
+});
+view.addEventListener('pointermove',move);
+function endDrag(e){
+ if(drag?.id===e.pointerId){drag=null;view.classList.remove('dragging')}
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(type=>view.addEventListener(type,endDrag));
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||drag)return;
+ const k=e.key.toLowerCase();
+ if(['1','2','3'].includes(k))show(Object.keys(cameras)[Number(k)-1]);
+ else if(k==='b'||(k===' '&&(e.target===bar||e.target===view)))flip();
+ else if(k==='l'||k==='r')target(k==='l'?'left':'right');
+ else if(k==='s'||k==='d')switchMode(k==='s'?'split':'pair');
+ else if(k==='+'||k==='=')zoom(level+1);
+ else if(k==='-')zoom(level-1);
+ else if(k==='0')zoom(0);
+ else if((e.target===bar||e.target===view)&&mode==='split'&&(e.target===bar||!level)){
+  const step=e.shiftKey?10:1;
+  const map={arrowleft:divider-step,arrowdown:divider-step,arrowright:divider+step,arrowup:divider+step,home:0,end:100};
+  if(!Object.hasOwn(map,k))return;
+  setDivider(map[k]);
+ }else if(e.target===view&&level&&k.startsWith('arrow')){
+  clearTarget();pan(dx+(k==='arrowleft'?5:k==='arrowright'?-5:0),dy+(k==='arrowup'?5:k==='arrowdown'?-5:0));
+ }else return;
+ e.preventDefault();
+});
+window.addEventListener('resize',()=>setDivider(divider));
+const params=new URLSearchParams(location.search);
+if(Object.hasOwn(modes,params.get('mode')))mode=params.get('mode');
+if(Object.hasOwn(cameras,params.get('angle')))angle=params.get('angle');
+if(angle==='cheeks')divider=40;
+const focus=params.get('focus');
+if(['main','subject','right','left','center'].includes(focus))target(focus==='subject'||focus==='main'?'right':focus);
+if(levels.includes(Number(params.get('zoom'))))zoom(levels.indexOf(Number(params.get('zoom'))));
+show(angle);
+</script>
+</body>
+</html>

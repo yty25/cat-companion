@@ -16,6 +16,29 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十六版 · 眉弓与脸颊
+
+[同机位对照](https://yty25.github.io/cat-companion/studies/willow36/) · [斜侧脸颊](https://yty25.github.io/cat-companion/studies/willow36/?angle=cheeks&focus=main#compare) · [放松表情](https://yty25.github.io/cat-companion/studies/willow36/rest.webp) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/willow36/companion-willow36.blend) · [放松表情工程](https://github.com/yty25/cat-companion/releases/download/willow36/companion-rest36.blend) · [校验值](source/willow36/SHA256SUMS)
+
+柔光下看眼睛上方的短毛，斜侧看眼尾深色斑块怎样过渡到白色胡须垫。三组微距用相同机位、光线和眼部控制值对比第 35、36 版。可旋转的[轻量模型](https://yty25.github.io/cat-companion/?view=face&v=33)仍为第 33 版。
+
+重新梳理 21,361 根毛，调整了 35,894 根毛的颜色，两组有重叠。毛根与紧邻毛根的控制点、皮肤、权重和形态键都保持原状。眉弓中段选取的 4,174 根毛，在正面投影里从根到尖的上扬角度中位数由约 38° 降到 18°。[梳理记录](source/willow36/sweep.json) · [毛流与染色](source/willow36/willow.py)
+
+[81 个试摆样本](source/willow36/distance36.json)、[六个机位](source/willow36/angles.json)及[独立放松工程](source/willow36/rest-free.json)中，对改变走向的毛检查皮肤距离，并用自由控制点之间的直线段检查皮肤、眼球和角膜。[试摆线段结果](source/willow36/passages.json) · [特写线段结果](source/willow36/through.json)。不涵盖发丝半径、贴近毛根的首段、毛发间碰撞和连续动作。
+
+本次也更新了第 34、35 版的六机位检查工具。脸部各网格随头部一起转动，加入眼球、角膜和口鼻随动检查。用原工程重新测试，六个机位的结果均未发现所测线段相交。放松工程使用站姿和 30 根临时骨骼，仍需正式动作绑定与完整眨眼。
+
+### 复现第 36 版
+
+将[第 35 版母版](https://github.com/yty25/cat-companion/releases/download/mist35/companion-mist35.blend)放在仓库根目录，用 Blender 4.5.17 LTS 运行下面的命令。新工程保存在 `source/willow36/`，打开后按 F12 可渲染毛发。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-mist35.blend --python-exit-code 1 -P source/willow36/build.py
+cd source/willow36
+SAVE=1 NO_RENDER=1 blender -b --factory-startup --disable-autoexec companion-willow36.blend --python-exit-code 1 -P rest.py
+blender -b --factory-startup --disable-autoexec companion-rest36.blend --python-exit-code 1 -P rest-check.py -P rest-free.py
+```
+
 ## 第三十五版 · 眼神和额心白纹
 
 [正面和暖灯下的双眼](https://yty25.github.io/cat-companion/studies/mist35/) · [额心白纹](https://yty25.github.io/cat-companion/studies/mist35/?angle=crest#compare) · [放松表情](https://yty25.github.io/cat-companion/studies/mist35/rest.webp) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/mist35/companion-mist35.blend) · [放松表情工程](https://github.com/yty25/cat-companion/releases/download/mist35/companion-rest35.blend) · [校验值](source/mist35/SHA256SUMS)

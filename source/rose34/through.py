@@ -19,7 +19,11 @@ for name in poses:
  pose(name)
  pts=strands()[ids]
  dg=bpy.context.evaluated_depsgraph_get()
- meshes={nm:BVHTree.FromObject(bpy.data.objects[nm],dg) for nm in ['Feline skin','Nose leather','Nostril 1','Nostril -1','Philtrum and lip corners']}
+ def surface(nm):
+    obj=bpy.data.objects[nm].evaluated_get(dg)
+    relative=coat.matrix_world.inverted()@obj.matrix_world
+    return BVHTree.FromPolygons([relative@v.co for v in obj.data.vertices],[tuple(f.vertices) for f in obj.data.polygons])
+ meshes={nm:surface(nm) for nm in ['Feline skin','Nose leather','Nostril 1','Nostril -1','Philtrum and lip corners']}
  hits={k:[] for k in meshes}
  for cid,line in zip(ids,pts):
     line=[Vector(v) for v in line[1:]]
@@ -31,3 +35,4 @@ for name in poses:
 set_pose({});lids(initial_lids)
 assert np.max(np.linalg.norm(strands()-neutral,axis=2))<1.e-6
 (here/'through.json').write_text(json.dumps(report,indent=2)+'\n')
+assert not any(v for tests in report['poses'].values() for v in tests.values()), 'unexpected intersection'

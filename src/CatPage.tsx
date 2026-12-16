@@ -178,6 +178,8 @@ export default function CatPage() {
     </div>
     <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
     <p className="cat-room-note">
+      <a href={import.meta.env.BASE_URL + 'studies/willow36/'}>第 36 版 · 眉弓与脸颊</a>
+      <br />
       <a href={import.meta.env.BASE_URL + 'studies/mist35/'}>第 35 版 · 看双眼和额心白纹</a>
       <br />
       <a href={import.meta.env.BASE_URL + 'studies/rose34/'}>第 34 版 · 鼻尖、胡须垫与放松的眼神</a>

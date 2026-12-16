@@ -1,0 +1,575 @@
+{
+  "sha256": "48700e2e4ce42a9e4a090983648c8a3a2df9dc18e35849766faeecc762e1a020",
+  "per_pose": 21361,
+  "free_spans": 3,
+  "poses": {
+    "neutral-0": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-1": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-2": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-3": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-4": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-5": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-6": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-7": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-8": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-9": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left-10": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-1": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-2": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-3": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-4": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-5": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-6": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-7": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-8": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-9": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right-10": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-1": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-2": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-3": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-4": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-5": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-6": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-7": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-8": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-9": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "up-10": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-1": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-2": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-3": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-4": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-5": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-6": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-7": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-8": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-9": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "down-10": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-1": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-2": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-3": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-4": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-5": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-6": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-7": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-8": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-9": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_up-10": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-1": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-2": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-3": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-4": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-5": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-6": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-7": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-8": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-9": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_up-10": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-1": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-2": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-3": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-4": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-5": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-6": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-7": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-8": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-9": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "left_down-10": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-1": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-2": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-3": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-4": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-5": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-6": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-7": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-8": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-9": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    },
+    "right_down-10": {
+      "Feline skin": [],
+      "Eye.R": [],
+      "Eye.L": [],
+      "Corneal film.R": [],
+      "Corneal film.L": []
+    }
+  },
+  "sample": "Intervals between the four free controls. Excludes the follicle span. Straight chords, no radius. Evaluated surfaces."
+}

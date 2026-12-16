@@ -1,0 +1,113 @@
+{
+  "master": "companion-willow36.blend",
+  "sha256": "48700e2e4ce42a9e4a090983648c8a3a2df9dc18e35849766faeecc762e1a020",
+  "blender": "4.5.17 LTS",
+  "samples": [
+    "p1",
+    "p1-p2 midpoint",
+    "p2",
+    "p2-p3 midpoint",
+    "p3",
+    "p3-p4 midpoint",
+    "p4"
+  ],
+  "definition": "Negative signed nearest-surface normal distance in mm at one or more samples. Counts are per strand. Roots excluded.",
+  "count_per_pose": 21361,
+  "groups": {
+    "recombed": 21361
+  },
+  "poses": {
+    "curious": {
+      "recombed": {
+        "count": 21361,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.008818428398171818,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 360133,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "lift": {
+      "recombed": {
+        "count": 21361,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.008798118159347723,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 360133,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "door": {
+      "recombed": {
+        "count": 21361,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.008806936719452096,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 360133,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "sofa": {
+      "recombed": {
+        "count": 21361,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.008799308695017771,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 360133,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "portrait": {
+      "recombed": {
+        "count": 21361,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.008807001677269,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 360133,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "ceiling": {
+      "recombed": {
+        "count": 21361,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.008788274328708212,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 360133,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    }
+  },
+  "rest_error_mm": 0.0,
+  "summary": {
+    "recombed": {
+      "worst_pose": "ceiling",
+      "min_mm": 0.008788274328708212,
+      "max_penetration_mm": 0.0,
+      "below_pose_strand_pairs": 0,
+      "unique_below": 0,
+      "indices": []
+    }
+  },
+  "all_clear": true,
+  "edits_clear": true,
+  "rest_restored": true
+}

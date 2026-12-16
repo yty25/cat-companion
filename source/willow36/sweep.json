@@ -1,0 +1,16 @@
+{
+  "temple_count": 4174,
+  "prior_angle_deg": 38.005409240722656,
+  "angle_deg": 17.986600875854492,
+  "tip_median_mm": 0.449532151222229,
+  "max_shift_mm": 5.950014591217041,
+  "min_length_ratio": 0.8266974687576294,
+  "max_length_ratio": 1.1454519033432007,
+  "new_folds": 0,
+  "min_cosine": 0.2116125077009201,
+  "moved": 21361,
+  "recolored": 35894,
+  "total_curves": 509091,
+  "mean_tip_shift_mm": 0.9802861604839563,
+  "static_mesh_and_attachments": "6ec7b03879c95ed6f645d5d4faf57c985fe851ca9dad691627bc37cdcf7fc1d6"
+}

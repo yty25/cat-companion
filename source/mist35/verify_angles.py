@@ -44,7 +44,10 @@ for name,(a,b,p) in bones.items():
     eb=rig_data.edit_bones.new(name);eb.head=a;eb.tail=b
     if p:eb.parent=rig_data.edit_bones[p]
 bpy.ops.object.mode_set(mode='OBJECT')
-for o in (skin,):
+# Use the same full facial deformation as the portrait rigs. A skin-only
+# pose would leave the eye and nose meshes behind when the head rotates.
+face_meshes = [o for o in bpy.data.collections['Feline'].objects if o.type == 'MESH']
+for o in face_meshes:
     assert set(g.name for g in o.vertex_groups)<=set(bones)
     mod=o.modifiers.new('Temporary bend check','ARMATURE');mod.object=rig;mod.use_deform_preserve_volume=True;o.modifiers.move(len(o.modifiers)-1,0)
 def set_pose(rot):
@@ -112,6 +115,18 @@ def lids(values):
     skin.update_tag()
 
 
+def centers():
+    dg=bpy.context.evaluated_depsgraph_get()
+    out={}
+    for label in ('Eye.L','Eye.R','Corneal film.L','Corneal film.R','Nose leather',
+                  'Nostril 1','Nostril -1','Philtrum and lip corners'):
+        mesh=bpy.data.objects[label].evaluated_get(dg)
+        assert any(m.type=='ARMATURE' and m.object==rig for m in bpy.data.objects[label].modifiers),label
+        pts=np.empty((len(mesh.data.vertices),3),np.float32)
+        mesh.data.vertices.foreach_get('co',pts.ravel())
+        out[label]=np.asarray(mesh.matrix_world@Vector(pts.astype(float).mean(0)))
+    return out
+reference_centers=centers()
 def pose(name):
     pitch, roll, yaw, tilt, right, left, l, r = poses[name]
     neck_axis, er, el = (1, 0, 0), (.56, 1, 0), (-.58, 1, 0)
@@ -137,6 +152,13 @@ def pose(name):
     else:
         h.rotation_quaternion = q.inverted() @ a @ b @ c @ q
     bpy.context.view_layer.update()
+    current=centers()
+    for part,center in current.items():
+        assert np.linalg.norm(center-reference_centers[part])>1e-4, (name,part,'unposed')
+    for side in ('L','R'):
+        key,film='Eye.'+side,'Corneal film.'+side
+        before=np.linalg.norm(reference_centers[key]-reference_centers[film])
+        assert abs(np.linalg.norm(current[key]-current[film])-before)<1e-5
 
 
 def distances(points):
