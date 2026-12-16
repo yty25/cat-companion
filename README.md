@@ -16,6 +16,21 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第二十五版 · 门后的一眼
+
+[看六组新旧渲染，局部放大眼神、额纹和围脖](https://yty25.github.io/cat-companion/studies/opal25/) · [旋转查看第二十三版轻量模型](https://yty25.github.io/cat-companion/?view=face&v=23)
+
+门边和柜边的两张探头照都用 Blender 搭了室内场景。打开工程可以移动相机、挪动光源，或调整头部和耳朵的角度。页面只展示模型渲染。
+
+- [站姿母版](https://github.com/yty25/cat-companion/releases/download/opal25/companion-opal25.blend)保留可编辑的皮肤网格、毛发和蒙皮权重，适合继续建模和绑定。
+- [门后探头](https://github.com/yty25/cat-companion/releases/download/opal25/companion-maple25.blend)在木地板、门板和圆凳之间观察歪头时的眼神。
+- [柜边暖光](https://github.com/yty25/cat-companion/releases/download/opal25/companion-linen25.blend)可查看帘边暖光下的瞳孔、眉毛和胸前长毛。
+- [SHA256SUMS](https://github.com/yty25/cat-companion/releases/download/opal25/SHA256SUMS) 可核对三份工程。
+
+在 Blender 4.5 中打开工程，按 F12 渲染。选中 `Feline skin`，自定义属性 `Dusk` 从 0 到 1 逐渐降低虹膜对比并偏向暖灰。`Daylight` 单独控制瞳孔收放和虹膜亮度。`GazeX`、`GazeZ` 控制视线，`Convergence` 调整近处对焦。形态键 `Relax.L`、`Relax.R` 可单独调节左右眼睑。主灯移动或变色，角膜上的窗光会跟着变。
+
+额头白纹的尖端收窄，眉毛和脸颊的颜色过渡更柔和。调整了 8,283 根脸部毛发和 49,488 根胸前长毛的走向。身体的 509,091 个毛根和原有表面坐标保持不变。八条头颈运动路径的 81 个采样姿势和另外 28 个大角度试姿均未检出基础皮肤及细分表面自交。颈侧局部拉伸仍明显。测试未覆盖连续动作和所有毛发碰撞。两个室内场景使用试摆骨架，完整闭眼和行走动作还未完成。
+
 ## 第二十四版 · 柜边探头
 
 [看柜边暖光与多角度对照](https://yty25.github.io/cat-companion/studies/willow24/) · [打开第二十三版互动模型](https://yty25.github.io/cat-companion/?view=face&v=23)
