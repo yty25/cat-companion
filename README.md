@@ -16,6 +16,19 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第十八版 · 额头白斑与鼻口
+
+[互动看脸](https://yty25.github.io/cat-companion/?view=face&v=18) · [正脸对照](https://yty25.github.io/cat-companion/studies/blaze18/) · [仰头近看](https://yty25.github.io/cat-companion/studies/blaze18/?angle=ceiling&version=split) · [鼻口特写](https://yty25.github.io/cat-companion/studies/blaze18/?angle=muzzle&version=split)
+
+拖动正脸对照图的分隔线，可以看到额头白毛在眉心展开、往上收短，顶端有一小束偏向画面右侧。鼻翼下缘稍低，唇线在两侧以不同弧度收进颊毛。室内仰头场景调整了左右耳朵、灯带、色温和机位。正脸与鼻口两组沿用上一版的相机和灯光，便于单独判断形状变化。
+
+- [站姿工程](https://github.com/yty25/cat-companion/releases/download/blaze18/companion-blaze18.blend)保留 546,291 根毛发曲线和蒙皮权重。选中 Feline skin，在自定义属性中用 GazeX、GazeZ 调整视线，用 Convergence 调整远近，用 Daylight 调整瞳孔。形态键 Relax.L 和 Relax.R 分别控制左右上眼睑。
+- [仰头工程](https://github.com/yty25/cat-companion/releases/download/blaze18/companion-ceiling18.blend)保留室内灯光、相机和 30 根测试骨骼。两个工程都可在 Blender 4.5 LTS 中独立打开，按 F12 渲染。
+
+本版调整了 6,994 根主毛发曲线。与第十七版逐项核对后，35 个网格的拓扑和蒙皮权重、509,091 根主毛发的原始根部位置均保持不变。
+
+体型和侧脸按照片估算。网页版简化了毛发，近距视线由虹膜和瞳孔位移模拟。完整闭眼、目标追踪和行走动画尚未制作。
+
 ## 第十七版 · 眼睑、视线与领毛
 
 [互动看脸](https://yty25.github.io/cat-companion/?view=face&v=17) · [双眼对比](https://yty25.github.io/cat-companion/studies/iris17/) · [切换远近](https://yty25.github.io/cat-companion/studies/iris17/#focus-distance) · [室内仰头](https://yty25.github.io/cat-companion/studies/iris17/?angle=ceiling&version=split)

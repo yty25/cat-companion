@@ -1,0 +1,15 @@
+{
+  "baseline": "iris17",
+  "revision": "blaze18",
+  "same_mesh_topology_and_weights": 35,
+  "adjusted_mesh_vertices_in": [
+    "Nose leather",
+    "Nostril -1",
+    "Nostril 1",
+    "Philtrum and lip corners"
+  ],
+  "body_curve_roots_unchanged": 509091,
+  "max_evaluated_root_offset_mm": 2.98e-05,
+  "body_curves_changed": 6994,
+  "body_tints_changed": 5474
+}

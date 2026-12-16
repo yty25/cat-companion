@@ -1,20 +1,20 @@
 {
-  "revision": 17,
+  "revision": 18,
   "pose": "neutral standing",
   "weight_kg": 4.5,
   "dimensions": "estimated from photographs; not measured",
-  "source": "Neutral standing cat with detailed irises, adjustable gaze, near-focus convergence, upper lids and pupil size. Native Blender hairs and a separate web groom.",
-  "editable_source": "https://github.com/yty25/cat-companion/releases/download/iris17/companion-iris17.blend",
+  "source": "Neutral standing cat with a tapered white forehead blaze, revised nostrils and lips, detailed irises, adjustable gaze, near-focus convergence, upper lids and pupil size. Native Blender hairs and a separate web groom.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/blaze18/companion-blaze18.blend",
   "cage_vertices": 7722,
   "cage_quads": 7558,
   "triangles": 256704,
   "meshes": 33,
   "embedded_images": 13,
-  "bytes": 25108476,
-  "sha256": "8845ef746e09f913a0693e077e30263e09f533e464caeadeb53090bab7bf48d3",
+  "bytes": 25109644,
+  "sha256": "7f33a3cfb5e98fb40b350602151a97018db62ad4a2d2128e70b45b237782ec6e",
   "animations": 0,
   "scene_count": 1,
-  "deformation_check": "source/iris17/deformation-check.json",
+  "deformation_check": "source/blaze18/deformation-check.json",
   "limitations": [
     "Photograph-based proportions and inferred side profile",
     "Standing pose. Partial lid closure, no production rig or action clips.",
@@ -34,7 +34,7 @@
     -1,
     1
   ],
-  "editable_sha256": "b61a399e1537400714400913071cd1cc6ea3c4e5b235f846841203c70e9412e5",
+  "editable_sha256": "a19f63d79398bb196069c09a514321028762220a116e49894b313ce92d57cb5a",
   "lid_range": [
     -0.15,
     1
