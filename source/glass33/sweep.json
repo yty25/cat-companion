@@ -1,0 +1,27 @@
+{
+  "brows": {
+    "brow_guards": 67,
+    "brow_color": 9233,
+    "brow_min_turn_cos": 0.6731428191368831,
+    "brow_core_linear_fade": 0.27915011851486304,
+    "brow_tip_mm": 10.186297318984174,
+    "brow_min_length_mm": 10.944667659021512,
+    "brow_max_length_mm": 43.46133375718408
+  },
+  "chest": {
+    "changed": 33569,
+    "tip_median_mm": 4.312944403609859,
+    "tip_p95_mm": 10.38397636377184,
+    "tip_max_mm": 19.142589714941174,
+    "min_length_ratio": 0.9203478520864439,
+    "max_length_ratio": 1.1619574101099932,
+    "min_cos": 0.35398057937716504,
+    "min_original_length_mm": 27.3821479301838,
+    "max_root_z_mm": 226.90510749816895
+  },
+  "moved": 33636,
+  "recolored": 9233,
+  "total_curves": 509091,
+  "mean_tip_shift_mm": 4.709097556769848,
+  "fixed_head_weights_uv_and_shapes": "9aa5a782a1f99b41a9d31d81fd7a6ff4acd855775fea696f5bd6eba9ab9ecc49"
+}

@@ -1,0 +1,19 @@
+{
+  "master": "companion-glass33.blend",
+  "master_sha256": "050122927706794c68abef3813111953948984789df078c65ad6747665b8d3b7",
+  "blender": "4.5.17 LTS",
+  "body_curves": 509091,
+  "all_curves": 546291,
+  "sampled_cards": 36600,
+  "neck_checked": 2384,
+  "neck_f32_sha256": "e1095a6b2b37df7696584685318a8ddbbe1c9f212bbece0d080b3ee89636567e",
+  "clarity_values_verified": 44,
+  "moved": 33636,
+  "brow_guards": 67,
+  "chest": 33569,
+  "recolored": 9233,
+  "stable_root_and_first_control": true,
+  "replaced_short_cards": 17,
+  "retained_slots": 36583,
+  "max_root_offset_mm": 3.541
+}

@@ -16,6 +16,31 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十三版 · 仰头时的眼神、眉须与白围脖
+
+[转动看脸](https://yty25.github.io/cat-companion/?view=face&v=33) · [放大仰头的双眼](https://yty25.github.io/cat-companion/studies/glass33/?angle=ceiling&version=split&detail=eyes#compare) · [放大眉须](https://yty25.github.io/cat-companion/studies/glass33/?angle=front&version=split&detail=tuftL#compare) · [八组同机位对照](https://yty25.github.io/cat-companion/studies/glass33/) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/glass33/companion-glass33.blend) · [仰头场景](https://github.com/yty25/cat-companion/releases/download/glass33/companion-ceiling33.blend) · [文件校验](source/glass33/SHA256SUMS)
+
+这次重点看仰头时两眼的明暗差。蓝灰色虹膜的外缘渐深，纹理跟随视线，灯影随光源移动。固定相机和视线，将主灯从左向右移动 36 厘米，两眼高光中心在 920 像素宽的渲染图中分别移动约 3.64 和 3.76 像素。[光源试验记录](source/glass33/light-travel.json)
+
+[眉须和胸毛](source/glass33/sweep.json)沿用第 32 版毛根。67 根眉须分束向外弯，9,233 根眉弓短绒变浅。胸前 33,569 根长毛的末端分成不等长的细束，其中三根单独调整了靠近前腿的弯度。脸部网格、形态键和权重保持不变。[网页模型](source/glass33/web33/README.md)用轻量毛片和实时眼部材质近似 Blender 渲染。可在网址末尾加 `?view=face&v=32` 打开上一版。
+
+对改变走向的 33,636 根毛发各取七个点，覆盖[81 个常规姿态](source/glass33/distance33.json)和[六个特写姿态](source/glass33/angles.json)。采样点没有进入皮肤，最小间距约 0.081 毫米。测试不覆盖毛根第一段、全部连续曲线和毛发间碰撞。仰头工程的 30 根临时骨骼用于试摆。正式绑定、连续动作和完整眨眼仍待制作。
+
+### 复现第 33 版
+
+将[第 32 版站姿母版](https://github.com/yty25/cat-companion/releases/download/lace32/companion-lace32.blend)放到仓库根目录，在干净副本中用 Blender 4.5.17 LTS 运行。生成的工程及检查数据写入 `source/glass33/`。在 Blender 中按 F12 查看完整毛发。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-lace32.blend --python-exit-code 1 -P source/glass33/build.py
+cd source/glass33
+SAVE=1 blender -b --factory-startup --disable-autoexec companion-glass33.blend --python-exit-code 1 -P room.py
+blender -b --factory-startup --disable-autoexec companion-glass33.blend --python-exit-code 1 -P verify_angles.py
+for part in 0 1 2 3; do
+  PART=$part blender -b --factory-startup --disable-autoexec companion-glass33.blend --python-exit-code 1 -P validate.py >"final-$part.log"
+done
+python3 collect.py
+```
+
 ## 第三十二版 · 眉毛、白纹和耳根
 
 [转动看脸](https://yty25.github.io/cat-companion/?view=face&v=32) · [同机位放大眉心](https://yty25.github.io/cat-companion/studies/lace32/?angle=front&version=split&detail=blaze#compare) · [八组渲染对照](https://yty25.github.io/cat-companion/studies/lace32/) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/lace32/companion-lace32.blend) · [校验文件](https://github.com/yty25/cat-companion/releases/download/lace32/SHA256SUMS)

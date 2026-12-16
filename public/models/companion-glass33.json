@@ -1,0 +1,62 @@
+{
+  "revision": 33,
+  "pose": "neutral standing",
+  "dimensions": "estimated from photographs; not measured",
+  "source": "Glass 33. Recombed brow and chest hair with 18 sampled brow guards. Iris filaments and reflections use Blender shaders. Browser hair cards sample the neutral Blender coat.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/glass33/companion-glass33.blend",
+  "cage_vertices": 7722,
+  "cage_quads": 7558,
+  "triangles": 256704,
+  "meshes": 33,
+  "embedded_images": 13,
+  "bytes": 25031948,
+  "sha256": "882702a683692dfeb008f04b47204cbe133358c7ade1ef4d0fd0ce18cbf13feb",
+  "animations": 0,
+  "scene_count": 1,
+  "deformation_check": "source/glass33/deformation-check.json",
+  "limitations": [
+    "Photograph-based proportions and inferred side profile",
+    "Standing pose with partial upper-lid movement. No production rig or action clips.",
+    "Real-time hair cards and viewer shaders approximate the native groom and corneal shading."
+  ],
+  "blender_strands": 546291,
+  "web_hair_cards": 36600,
+  "controls": [
+    "Relax.L",
+    "Relax.R",
+    "Daylight",
+    "GazeX",
+    "GazeZ",
+    "Convergence"
+  ],
+  "daylight_range": [
+    -1,
+    1
+  ],
+  "editable_sha256": "050122927706794c68abef3813111953948984789df078c65ad6747665b8d3b7",
+  "lid_range": [
+    -0.15,
+    1
+  ],
+  "web_presets": [
+    "level",
+    "alert",
+    "relax",
+    "daylight",
+    "dim"
+  ],
+  "gaze_range": [
+    -1,
+    1
+  ],
+  "web_gaze": [
+    "left",
+    "center",
+    "right",
+    "up"
+  ],
+  "convergence_range": [
+    0,
+    1
+  ]
+}

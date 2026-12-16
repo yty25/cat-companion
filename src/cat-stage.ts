@@ -10,8 +10,9 @@ const fieldOfView = 24
 const revision = new URLSearchParams(window.location.search).get('v')
 export const legacyModel = revision === '23'
 const cedarModel = revision === '26'
-export const studyFolder = legacyModel ? 'veil23' : cedarModel ? 'cedar26' : revision === '27' ? 'silk27' : revision === '30' || revision === '31' ? 'chin30' : 'lace32'
-const fullCoat = studyFolder === 'chin30' || studyFolder === 'lace32'
+export const studyFolder = legacyModel ? 'veil23' : cedarModel ? 'cedar26' : revision === '27' ? 'silk27' : revision === '30' || revision === '31' ? 'chin30' : revision === '32' ? 'lace32' : 'glass33'
+const glassEyes = studyFolder === 'glass33'
+const fullCoat = studyFolder === 'chin30' || studyFolder === 'lace32' || glassEyes
 const modelUrl = import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : `models/companion-${studyFolder}.glb`)
 
 // Each lock consists of two quads, each exported as a pair of triangles.
@@ -125,7 +126,8 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
     if (!legacyModel) shader.defines = { ...shader.defines, CEDAR_EYES: 1 }
     if (!legacyModel && !cedarModel) shader.defines = { ...shader.defines, SILK_EYES: 1 }
     if (fullCoat) shader.defines = { ...shader.defines, CHIN_EYES: 1 }
-    if (studyFolder === 'lace32') shader.defines = { ...shader.defines, LACE_EYES: 1 }
+    if (studyFolder === 'lace32' || glassEyes) shader.defines = { ...shader.defines, LACE_EYES: 1 }
+    if (glassEyes) shader.defines = { ...shader.defines, GLASS_EYES: 1 }
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
     shader.uniforms.daylight = daylight
     shader.uniforms.gaze = gaze
@@ -212,7 +214,13 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
         #ifdef CEDAR_EYES
           // The window divider lives in reflected light space, not on the iris texture.
           float frame = smoothstep(.035, .182, abs(bright.x + .14 * bright.y + .48));
-          room *= mix(.05, 1., frame);
+          #ifdef GLASS_EYES
+            // Reflected panels move with the camera. Keep the broad corner dim.
+            float haze = 1. / (1. + dot(bright,bright) * 1.4);
+            room = mix(room, vec3(.098,.121,.146) * haze, .16) * mix(.33,1.,frame);
+          #else
+            room *= mix(.05, 1., frame);
+          #endif
           vec2 pigment = irisUv(vMapUv) - vec2(.5);
           float iris = length(pigment);
           float ring = smoothstep(.247,.309,iris) * (1. - smoothstep(.34,.46,iris));
@@ -239,6 +247,21 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
                 float upper = (1. - cover) * smoothstep(.25,.32,iris) * (1. - smoothstep(.336,.418,iris));
                 float returnLight = (.76 + .24 * glimmer) * (.83 + .17 * daylight);
                 outgoingLight += vec3(.022,.034,.049) * upper * returnLight;
+                #ifdef GLASS_EYES
+                  // Sample the iris in the moving pigment plane. Its fine ridges
+                  // lose contrast below pixel scale and cannot move the glint.
+                  vec2 radial = pigment / max(.001, iris);
+                  float ridges = sin(dot(radial,vec2(23.,11.)) + eyeSign + 2. * sector)
+                             + .64 * sin(dot(radial,vec2(-29.,43.)) - 1.6 * eyeSign);
+                  ridges *= 1. - smoothstep(.025,.115,length(fwidth(radial)));
+                  float socket = smoothstep(-.24,.242,pigment.y - .48 * pigment.x * eyeSign);
+                  float scatter = 1. - smoothstep(-.32,.21,pigment.x * eyeSign);
+                  float limbus = smoothstep(.183,.307,iris) * smoothstep(.312,.412,iris);
+                  float gain = .055 * ridges + .205 * socket * scatter;
+                  outgoingLight *= 1. + (.24 * ring + limbus) * (gain - .24);
+                  outgoingLight += vec3(.004,.006,.008) * socket * transition;
+                  veil *= .92;
+                #endif
               #endif
             #else
               float veil = mix(.022,.032, smoothstep(-.21,.16,film.y));

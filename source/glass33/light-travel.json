@@ -1,0 +1,45 @@
+{
+  "dx_m": [
+    -0.18,
+    0,
+    0.18
+  ],
+  "centroids_px": [
+    [
+      [
+        223.341,
+        179.875
+      ],
+      [
+        665.549,
+        180.415
+      ]
+    ],
+    [
+      [
+        225.307,
+        179.807
+      ],
+      [
+        667.512,
+        180.378
+      ]
+    ],
+    [
+      [
+        226.978,
+        179.63
+      ],
+      [
+        669.308,
+        180.256
+      ]
+    ]
+  ],
+  "shift_px": [
+    3.637,
+    3.759
+  ],
+  "width_px": 920,
+  "scope": "Camera, gaze and corneal geometry fixed. Main light shifted along local x. Mean RGB above 190 on the visible eye surface."
+}

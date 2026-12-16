@@ -1,0 +1,124 @@
+{
+  "sha256": "882702a683692dfeb008f04b47204cbe133358c7ade1ef4d0fd0ce18cbf13feb",
+  "reference_sha256": "394212ae86650e29c719fcbe095a7f9d92319318ab154a1d580d397e16f1ec79",
+  "identical_packed_images": 13,
+  "identical_eye_uv_and_centres": true,
+  "identical_hair_uv_draw_order": true,
+  "matching_node_material_morph_names": true,
+  "changed_vertices_over_1um": {
+    "Feline skin": 0,
+    "Nose leather": 0,
+    "Nostril -1": 0,
+    "Nostril 1": 0,
+    "Philtrum and lip corners": 0,
+    "Mystacial and brow whiskers": 0
+  },
+  "bytes_vs_lace": -224,
+  "unchanged_other_mesh_positions": true,
+  "unchanged_skin_and_whisker_morphs": true,
+  "same_strand_indices": 36583,
+  "matched_ear_cards": 3521,
+  "unchanged_curve_geometry": 32674,
+  "cards_changed_over_1um": 3926,
+  "cards_changed_tint": 333,
+  "unchanged_cards": 32359,
+  "replaced_short_cards": 17,
+  "replaced_brow_slots": [
+    [
+      34183,
+      247035,
+      376159
+    ],
+    [
+      15339,
+      261721,
+      206464
+    ],
+    [
+      19491,
+      205002,
+      209254
+    ],
+    [
+      17451,
+      441324,
+      311816
+    ],
+    [
+      6012,
+      339779,
+      175245
+    ],
+    [
+      31558,
+      93511,
+      137960
+    ],
+    [
+      14635,
+      192430,
+      81062
+    ],
+    [
+      20825,
+      443941,
+      146029
+    ],
+    [
+      4445,
+      289501,
+      475522
+    ],
+    [
+      24190,
+      97054,
+      245037
+    ],
+    [
+      1659,
+      414629,
+      117827
+    ],
+    [
+      21233,
+      47868,
+      355831
+    ],
+    [
+      21568,
+      201124,
+      409051
+    ],
+    [
+      32170,
+      37206,
+      195089
+    ],
+    [
+      27431,
+      259327,
+      256804
+    ],
+    [
+      10729,
+      89632,
+      211719
+    ],
+    [
+      32324,
+      176819,
+      31932
+    ]
+  ],
+  "replacement_tint_changes": 17,
+  "encoded_changes_same_strand": 316,
+  "replacement_mid_width_mm": [
+    0.47,
+    0.77
+  ],
+  "changed_brow_cards": 18,
+  "changed_chest_cards": 3908,
+  "sampled_recolored_brow_cards": 355,
+  "changed_brow_colors_encoded": 333,
+  "matching_materials_and_nodes": true
+}

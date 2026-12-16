@@ -1,0 +1,67 @@
+{
+  "file": "companion-glass33.glb",
+  "sha256": "882702a683692dfeb008f04b47204cbe133358c7ade1ef4d0fd0ce18cbf13feb",
+  "bytes": 25031948,
+  "triangles": 256704,
+  "relax_peak_mm": {
+    "Feline skin": 3.687687,
+    "Mystacial and brow whiskers": 0.70822,
+    "Web coat": 4.029973
+  },
+  "embedded_dimensions": {
+    "portrait-mask.png": [
+      1024,
+      920
+    ],
+    "saddle-fit.png": [
+      2048,
+      1024
+    ],
+    "fore-left.jpg": [
+      768,
+      512
+    ],
+    "stockings.jpg": [
+      768,
+      512
+    ],
+    "hind-left.jpg": [
+      768,
+      512
+    ],
+    "fore-right.jpg": [
+      768,
+      512
+    ],
+    "hind-right.jpg": [
+      768,
+      512
+    ],
+    "brush.jpg": [
+      768,
+      512
+    ],
+    "eye-R.png": [
+      768,
+      768
+    ],
+    "pinna-right.png": [
+      340,
+      360
+    ],
+    "eye-L.png": [
+      768,
+      768
+    ],
+    "pinna-left.png": [
+      340,
+      360
+    ],
+    "strand.png": [
+      128,
+      256
+    ]
+  },
+  "exact_packed_images": 13,
+  "external_uris": 0
+}
