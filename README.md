@@ -16,9 +16,19 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第九版眼神与毛流
+
+[互动模型正脸](https://yty25.github.io/cat-companion/?view=face&v=9) · [双眼放大对照](https://yty25.github.io/cat-companion/studies/expression/?angle=eyes&version=split) · [胸毛对照与转台视频](https://yty25.github.io/cat-companion/studies/expression/?angle=ruff&version=split) · [Blender 工程](source/companion-expression.blend)
+
+第九版分别调整了两侧眼睑的弧线、内眼角的小块深色毛和虹膜下缘的明暗。眼睛里的窗光会随视角移动。耳根、颊毛与白色胸毛分层梳理，肩颈两侧收窄，胸前中间的毛束长一些。对照页采用相同机位的两版 Blender 渲染，可以拖动分隔线，也可以单独放大一只眼睛。
+
+Blender 母版包含 504,051 根毛发曲线。互动版用 36,600 张带透明纹理的面片近似毛发，并按视角调整绘制顺序。体型和侧脸深度由照片估算。原始照片和含有原照的对比图仅保存在本地。
+
+[眼部检查](source/expression-eyes.json)分别沿 240 个方向检查虹膜和角膜的可见范围。[口鼻贴合记录](source/expression-distances.json)测量鼻翼、唇线和胡须根部与皮肤的距离。[临时骨架测试](source/check_expression.py)检查抬腿、转头、摆尾和耳朵转动时的[形变](source/expression-check.json)。工程保留自然站姿和权重，尚未制作正式动作骨架和眨眼控制。
+
 ## 第八版口鼻与颊毛
 
-[互动模型正脸](https://yty25.github.io/cat-companion/?view=face&v=8) · [口鼻特写对比](https://yty25.github.io/cat-companion/studies/muzzle/?angle=muzzle&version=split) · [正脸、斜侧与视频](https://yty25.github.io/cat-companion/studies/muzzle/) · [下载 Blender 工程](source/companion-muzzle.blend)
+[口鼻特写对比](https://yty25.github.io/cat-companion/studies/muzzle/?angle=muzzle&version=split) · [正脸、斜侧与视频](https://yty25.github.io/cat-companion/studies/muzzle/) · [下载 Blender 工程](source/companion-muzzle.blend)
 
 本版沿用第七版的眼睛和拍摄机位，重新雕刻了鼻翼、鼻下沟、两侧须垫和下巴。口鼻特写采用相同的镜头和灯光。放大后可切换鼻翼、唇线两个区域。深色面罩下缘按平视照的位置重新梳理，另补了耳根和额头的绒毛。侧脸隐藏了地面远端的边线，保留地面反光。
 

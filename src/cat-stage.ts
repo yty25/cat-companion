@@ -1,5 +1,5 @@
 import {
-  AgXToneMapping, Box3, Color, DirectionalLight, FrontSide, Group,
+  AgXToneMapping, Box3, Color, DirectionalLight, DynamicDrawUsage, FrontSide, Group,
   HemisphereLight, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry,
   Scene, Texture, TextureLoader, Vector3, WebGLRenderer, type Material, type Object3D,
 } from 'three'
@@ -7,32 +7,93 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=8'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=9'
+
+// Each lock consists of two quads, each exported as a pair of triangles.
+// Keep the overlapping translucent locks in depth order as the camera moves.
+function layerCoat(mesh: Mesh) {
+  const { material, geometry } = mesh
+  if (Array.isArray(material) || material.name !== 'Web pigment and fibres') return
+  const index = geometry.index
+  if (!index || index.count % 12 !== 0) return
+  material.forceSinglePass = true
+  index.setUsage(DynamicDrawUsage)
+  const points = geometry.getAttribute('position')
+  const original = index.array.slice()
+  const count = original.length / 12
+  const centres = new Float32Array(count * 3)
+  for (let i = 0; i < count; ++i) {
+    for (let j = 0; j < 12; ++j) {
+      const k = original[12 * i + j]
+      centres[3 * i] += points.getX(k) / 12
+      centres[3 * i + 1] += points.getY(k) / 12
+      centres[3 * i + 2] += points.getZ(k) / 12
+    }
+  }
+  const buckets = new Uint32Array(1024)
+  const depth = new Uint16Array(count)
+  const view = new Vector3()
+  const previous = new Vector3()
+  geometry.computeBoundingSphere()
+  const { center, radius } = geometry.boundingSphere!
+  mesh.onBeforeRender = (_, _scene, camera) => {
+    // The standing mesh uses unrotated world axes. Ignore the tiny change
+    // in height from breathing so a stationary view needs no index uploads.
+    view.setFromMatrixColumn(camera.matrixWorld, 2)
+    if (view.dot(previous) > .99985) return
+    previous.copy(view)
+    const scale = (buckets.length - 1) / (2 * radius)
+    const offset = radius - view.dot(center)
+    buckets.fill(0)
+    for (let i = 0; i < count; ++i) {
+      const distance = centres[3 * i] * view.x + centres[3 * i + 1] * view.y + centres[3 * i + 2] * view.z
+      depth[i] = (distance + offset) * scale
+      buckets[depth[i]] += 12
+    }
+    let start = 0
+    for (let i = 0; i < buckets.length; ++i) {
+      const length = buckets[i]
+      buckets[i] = start
+      start += length
+    }
+    for (let i = 0; i < count; ++i) {
+      const cursor = buckets[depth[i]]
+      for (let j = 0; j < 12; ++j) index.array[cursor + j] = original[12 * i + j]
+      buckets[depth[i]] += 12
+    }
+    index.needsUpdate = true
+  }
+}
 
 function addCornealReflection(material: Material) {
   if (!['Iris from portrait L', 'Iris from portrait R'].includes(material.name)) return
   material.onBeforeCompile = shader => {
-    // The eye UVs span 17.85 mm. Reconstruct a smooth corneal dome above
-    // the recessed iris. The contact line with the skin stays in the mesh.
+    shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
+    shader.fragmentShader = 'uniform float eyeSign;\n' + shader.fragmentShader
+    // Undo the offset of the pigment within each 18.63 × 18.25 mm UV map.
+    // The corneal dome still has its origin at the centre of the eyeball.
     shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
       #ifdef USE_MAP
-        vec2 dome = (vMapUv - 0.5) * vec2(1.785, -1.785);
+        vec2 dome = (vMapUv - 0.5) * vec2(1.863, -1.825)
+                  + vec2(-0.024 * eyeSign - 0.026, -0.012 + 0.006 * eyeSign);
         vec3 cornea = normalize(vec3(dome, sqrt(max(0.04, 1.016064 - dot(dome, dome)))));
         vec3 sight = normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz);
         vec3 reflected = reflect(-sight, cornea);
-        vec3 pane = normalize(vec3(-0.182, 0.214, 1.0));
+        vec3 pane = normalize(vec3(-0.206, 0.241, 1.0));
         vec3 rightward = normalize(cross(vec3(0.0, 1.0, 0.0), pane));
         vec2 offset = vec2(dot(reflected, rightward), dot(reflected, cross(pane, rightward)));
         float visible = smoothstep(0.60, 0.94, dot(reflected, pane))
                       * smoothstep(0.15, 0.72, dot(sight, cornea));
-        vec2 halfSize = vec2(0.111, 0.055);
+        vec2 halfSize = vec2(0.114, 0.056);
         vec2 blur = vec2(0.021) + 0.47 * fwidth(offset);
         vec2 edge = 1.0 - smoothstep(halfSize - blur, halfSize + blur, abs(offset));
         vec2 halo = offset / vec2(0.46, 0.22);
-        vec2 spark = (offset + vec2(0.206, 0.013)) / (vec2(0.033, 0.037) + 0.28 * fwidth(offset));
-        float glint = 2.1 * edge.x * edge.y + 1.05 * exp(-dot(spark, spark));
-        float sky = 0.009 * smoothstep(-0.11, 0.66, reflected.y);
-        outgoingLight += vec3(0.88, 0.95, 1.0) * (visible * (glint + 0.026 * exp(-dot(halo, halo))) + sky);
+        vec2 spark = (offset + vec2(0.174, 0.015)) / (vec2(0.033, 0.037) + 0.28 * fwidth(offset));
+        float glint = 2.38 * edge.x * edge.y + 0.84 * exp(-dot(spark, spark));
+        vec2 bar = (offset - vec2(0.245, 0.073)) / vec2(0.029, 0.158);
+        glint += 0.041 * exp(-dot(bar, bar));
+        float sky = 0.006 * smoothstep(-0.11, 0.66, reflected.y);
+        outgoingLight += vec3(0.88, 0.95, 1.0) * (visible * (glint + 0.016 * exp(-dot(halo, halo))) + sky);
       #endif
       #include <opaque_fragment>
     `)
@@ -90,7 +151,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const fill = new DirectionalLight('#e8f1ff', .78)
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=8', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=9', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
@@ -166,6 +227,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       const materials = Array.isArray(object.material) ? object.material : [object.material]
       materials.forEach(addCornealReflection)
       materials.forEach(softenWhiskers)
+      layerCoat(object)
     })
     const size = bounds.getSize(new Vector3())
     const center = bounds.getCenter(new Vector3())
