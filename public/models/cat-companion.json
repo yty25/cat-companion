@@ -1,20 +1,20 @@
 {
-  "revision": 18,
+  "revision": 19,
   "pose": "neutral standing",
   "weight_kg": 4.5,
   "dimensions": "estimated from photographs; not measured",
-  "source": "Neutral standing cat with a tapered white forehead blaze, revised nostrils and lips, detailed irises, adjustable gaze, near-focus convergence, upper lids and pupil size. Native Blender hairs and a separate web groom.",
-  "editable_source": "https://github.com/yty25/cat-companion/releases/download/blaze18/companion-blaze18.blend",
+  "source": "Neutral standing cat with a wider white nose bridge, brushed cheek tufts, grey-blue irises with asymmetric crypts and lamp-driven corneal highlights, adjustable gaze, near-focus convergence, upper lids and pupil size. Native Blender hairs and a separate web groom.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/bridge19/companion-bridge19.blend",
   "cage_vertices": 7722,
   "cage_quads": 7558,
   "triangles": 256704,
   "meshes": 33,
   "embedded_images": 13,
-  "bytes": 25109644,
-  "sha256": "7f33a3cfb5e98fb40b350602151a97018db62ad4a2d2128e70b45b237782ec6e",
+  "bytes": 25029832,
+  "sha256": "96895218f83f35f4221f794410e44ca1ecf37b3ac98de330b448608b188fc9e5",
   "animations": 0,
   "scene_count": 1,
-  "deformation_check": "source/blaze18/deformation-check.json",
+  "deformation_check": "source/bridge19/deformation-check.json",
   "limitations": [
     "Photograph-based proportions and inferred side profile",
     "Standing pose. Partial lid closure, no production rig or action clips.",
@@ -34,7 +34,7 @@
     -1,
     1
   ],
-  "editable_sha256": "a19f63d79398bb196069c09a514321028762220a116e49894b313ce92d57cb5a",
+  "editable_sha256": "90aa2704803f16597a305f92daa04f38ee9131f799278166f9636fcf2927b361",
   "lid_range": [
     -0.15,
     1

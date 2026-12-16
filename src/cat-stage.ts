@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=18'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=19'
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -153,24 +153,24 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
         origin.z += .001 * domeLift * taper;
         float visible = smoothstep(.13,.36,ray.z) * smoothstep(.12,.68,dot(sight,film));
         vec3 travel = ray / max(.12,ray.z);
-        vec2 key = origin.xy + travel.xy * (.858-origin.z) - vec2(-.149,.482);
-        vec2 second = origin.xy + travel.xy * (.867-origin.z) - vec2(-.261,.507);
+        vec2 key = origin.xy + travel.xy * (.858-origin.z) - vec2(-.173,.511);
+        vec2 second = origin.xy + travel.xy * (.867-origin.z) - vec2(-.285,.536);
         vec2 lamp = origin.xy + travel.xy * (.808-origin.z) - vec2(.132,.373);
         vec2 side = origin.xy + travel.xy * (.961-origin.z) - vec2(.501,.397);
-        vec2 pane = origin.xy + travel.xy * (.953-origin.z) - vec2(-.150,.631);
+        vec2 pane = origin.xy + travel.xy * (.953-origin.z) - vec2(-.126,.602);
         // Smooth these tiny reflections at phone resolutions. The falloff
         // models the convex, moist surface outside the flatter central iris.
         vec2 blur = .36 * fwidth(key);
-        vec2 bright = key / (vec2(.060,.022) + blur);
+        vec2 bright = key / (vec2(.073,.038) + blur);
         vec2 reveal = second / (vec2(.014,.022) + blur);
-        vec2 warm = lamp / (vec2(.024,.015) + blur);
+        vec2 warm = lamp / (vec2(.020,.015) + blur);
         vec2 right = side / (vec2(.025,.038) + blur);
         vec2 sky = 1.0 - smoothstep(vec2(.236,.137), vec2(.334,.207), abs(pane));
-        float direct = 1.71 / (1.0 + pow(length(bright),5.0));
-        direct += .27 / (1.0 + pow(length(reveal),5.0));
-        float bounce = .30 / (1.0 + pow(length(warm),5.0));
-        float other = .151 * exp(-dot(right,right));
-        vec3 room = vec3(1.,.95,.89) * (direct + .008 * sky.x * sky.y);
+        float direct = 2.33 / (1.0 + pow(length(bright),6.7));
+        direct += .043 / (1.0 + pow(length(reveal),5.0));
+        float bounce = .019 / (1.0 + pow(length(warm),5.0));
+        float other = .044 * exp(-dot(right,right));
+        vec3 room = vec3(.888,.934,1.) * (direct + .0016 * sky.x * sky.y);
         room += vec3(1.,.878,.749) * bounce + vec3(.9,.96,1.) * other;
         outgoingLight += visible * room + vec3(.0026,.0031,.0034) * smoothstep(-.16,.51,ray.y);
       #endif
@@ -234,7 +234,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const convergence = { value: 0 }
   const gaze = { value: new Vector2() }
   const upperLids: { weights: number[], index: number }[] = []
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=18', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=19', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({

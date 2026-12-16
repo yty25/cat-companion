@@ -1,0 +1,10 @@
+{
+  "baseline": "blaze18",
+  "revision": "bridge19",
+  "same_mesh_topology_and_weights": 35,
+  "adjusted_mesh_vertices_in": [],
+  "body_curve_roots_unchanged": 509091,
+  "max_evaluated_root_offset_mm": 0.0,
+  "body_curves_changed": 99632,
+  "body_tints_changed": 31093
+}

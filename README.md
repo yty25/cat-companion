@@ -16,6 +16,20 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第十九版 · 鼻梁白毛与蓝灰色虹膜
+
+[正脸对照](https://yty25.github.io/cat-companion/studies/bridge19/) · [窗边光线](https://yty25.github.io/cat-companion/studies/bridge19/#window) · [单眼特写](https://yty25.github.io/cat-companion/studies/bridge19/?angle=macro&version=split) · [互动看脸](https://yty25.github.io/cat-companion/?view=face&v=19)
+
+拖动分隔线，看两眼之间的白毛如何沿着眼角收边。眉上较长的浅毛向后梳，鬓角和白色围脖交界处的毛束交错垂落。蓝灰色虹膜增加了不规则的纤维和小凹纹，瞳孔里的主反光随灯位移动。对照页左、右两图分别取自第十八版和第十九版的 Blender 渲染。
+
+- [站姿工程](https://github.com/yty25/cat-companion/releases/download/bridge19/companion-bridge19.blend)保留 546,291 根毛发曲线。选中 Feline skin，在自定义属性中用 GazeX、GazeZ 调整视线，用 Convergence 调整远近，用 Daylight 调整瞳孔。形态键 Relax.L 和 Relax.R 分别控制左右上眼睑。
+- [窗光工程](https://github.com/yty25/cat-companion/releases/download/bridge19/companion-window19.blend)使用稍低的机位，眼睑微微抬起。四块反射板只在光泽反射中可见。
+- [仰头工程](https://github.com/yty25/cat-companion/releases/download/bridge19/companion-ceiling19.blend)保存了室内灯带和仰头测试姿势。打开后按 F12 可重渲对应视角。
+
+本版调整了 99,632 根主体毛发曲线。与第十八版逐项比较，35 个网格的顶点、拓扑和蒙皮权重均未改变，509,091 根主体毛发的根部位置一致。可在 [发布页](https://github.com/yty25/cat-companion/releases/tag/bridge19)下载校验文件。
+
+体型与侧脸按照片估算。网页使用简化毛发，视线由虹膜和瞳孔位移模拟。当前只有变形测试用骨架，尚无完整闭眼、目标追踪或行走动画。
+
 ## 第十八版 · 额头白斑与鼻口
 
 [互动看脸](https://yty25.github.io/cat-companion/?view=face&v=18) · [正脸对照](https://yty25.github.io/cat-companion/studies/blaze18/) · [仰头近看](https://yty25.github.io/cat-companion/studies/blaze18/?angle=ceiling&version=split) · [鼻口特写](https://yty25.github.io/cat-companion/studies/blaze18/?angle=muzzle&version=split)

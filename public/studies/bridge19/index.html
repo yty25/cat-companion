@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d27">
+<link rel="icon" href="../../favicon.svg">
+<title>鼻梁白毛与眼中窗光 · 第十八版与第十九版 · 数字猫咪</title>
+<style>
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: #101d27;
+  color: #f1f6f8;
+  font: 16px/1.6 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+main { width: min(calc(100% - 28px), 1080px, max(820px, 100svh + 136px)); margin: auto; padding: 10px 0 44px }
+a { color: #b0dfed; text-underline-offset: .23em }
+a:hover { text-decoration: underline }
+nav, footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px }
+nav { padding-bottom: 8px; border-bottom: 1px solid #344c5b }
+nav a, footer a, button {
+  display: inline-flex; gap: 6px; align-items: center; min-height: 44px;
+  text-decoration: none; font-size: .95rem;
+}
+h1, figure { margin: 0 }
+h1 { font: bold clamp(1.3rem, 3vw, 2rem)/1.35 "Songti SC", "STSong", serif; letter-spacing: .035em }
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 22px 0 18px }
+button {
+  justify-self: end; font-family: inherit; padding: 0 12px; border: 1px solid #496371;
+  border-radius: 9px; cursor: pointer; background: #1e3545; color: #d9eaf0;
+}
+button[aria-pressed=true] .vertical { display: none }
+fieldset { display: flex; gap: 3px; padding: 0; margin: 0; min-width: 0; border: 0 }
+legend, input[type=radio] { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+label { display: flex; cursor: pointer; min-width: 0 }
+label span {
+  flex: 1; min-width: 0; display: flex; gap: 6px; justify-content: center; align-items: center;
+  min-height: 44px; padding: 5px 16px; border-radius: 7px; color: #c8dce3;
+}
+.modes, .focus { background: #1b303e; padding: 3px; border-radius: 10px }
+@media (hover: hover) { button:hover, label:hover span { background: #304c5e } }
+input:checked + span { color: #102735; background: #b0dfed; font-weight: 600 }
+a:focus-visible, button:focus-visible, input:focus-visible + span, .stage:focus-within {
+  outline: 3px solid #ffbf86; outline-offset: 3px;
+}
+figure { display: grid; grid-template-columns: minmax(0, 1fr) 180px; grid-template-rows: auto 1fr; gap: 12px 20px; align-items: start }
+.angles { grid-column: 2; grid-row: 1 / 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px }
+.angles span {
+  flex-direction: column; justify-content: center; gap: 3px; padding: 3px; font-size: .87rem; line-height: 1.35;
+  border: 1px solid #344c5b; border-radius: 10px;
+}
+.angles img { display: block; width: 100%; height: clamp(40px, 5svh, 52px); border-radius: 6px; object-fit: cover }
+.angles label:first-of-type { grid-column: span 2 }
+.angles b, .angles small { font: inherit }
+.angles input[value=front] + span img { object-position: 50% 38% }
+.angles input[value=eyes] + span img { object-position: 18% 50% }
+.angles input[value=standing] + span img { object-fit: contain }
+.angles input:checked + span { background: #243e4e; color: #e5f8ff; border-color: #a6dded }
+.viewer { grid-column: 1; grid-row: 1; min-width: 0 }
+.stage {
+  position: relative; overflow: hidden; background: #263944; border-radius: 12px; isolation: isolate;
+  aspect-ratio: var(--ratio, 960 / 740); --position: 50%; user-select: none; -webkit-user-select: none;
+}
+#photo, #previous { display: block; width: 100%; height: 100%; object-fit: contain }
+#previous, #split, .crop { position: absolute; inset: 0; width: 100%; height: 100% }
+.crop { clip-path: inset(0 calc(100% - var(--position)) 0 0) }
+.magnified img { transform: scale(2); transform-origin: var(--origin) }
+.tag {
+  position: absolute; top: 10px; padding: 3px 9px; border-radius: 5px;
+  background: #101d27da; color: white; font-size: .84rem;
+}
+.old { left: 10px }
+.new { right: 10px }
+.line {
+  position: absolute; top: 0; bottom: 0; left: var(--position);
+  width: 2px; margin-left: -1px; background: white; box-shadow: 0 0 3px #0007;
+}
+.handle {
+  position: absolute; bottom: 5%; left: clamp(24px, var(--position), 100% - 24px);
+  transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: #192f3a; box-shadow: 0 2px 8px #0004;
+}
+#divider {
+  position: absolute; inset: 0 -22px; margin: 0; width: calc(100% + 44px); height: 100%;
+  opacity: 0; appearance: none; -webkit-appearance: none; touch-action: pan-y pinch-zoom; cursor: ew-resize;
+}
+#divider::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px }
+#divider::-moz-range-thumb { width: 44px; height: 44px; border: 0 }
+.focus { width: fit-content; max-width: 100%; margin: 10px auto 0; font-size: .92rem }
+.focus span { padding: 4px 12px }
+figcaption { grid-column: 1; grid-row: 2; font-size: .94rem; color: #bbd0da }
+figcaption a { display: inline-block; margin-top: 4px; text-underline-offset: .22em }
+footer { margin-top: 22px; border-top: 1px solid #344c5b; padding-top: 12px }
+@media (max-width: 819px) {
+  main { max-width: 680px; padding-top: 5px }
+  nav { padding-bottom: 4px }
+  nav a, footer a { font-size: .88rem; gap: 4px }
+  header { grid-template-columns: 1fr auto; margin: 12px 0; gap: 10px }
+  .modes { grid-row: 2; grid-column: 1 / -1 }
+  label { flex: 1 }
+  label span { padding-inline: 4px; font-size: .92rem }
+  figure { display: flex; flex-direction: column; align-items: stretch }
+  .angles { grid-template-columns: repeat(7, minmax(0, 1fr)) }
+  .angles span { font-size: .85rem }
+  .angles img { height: clamp(36px, 9vw, 54px); object-position: 50% 42% }
+  .focus { width: 100% }
+}
+@media (max-width: 520px) {
+  .angles { gap: 4px }
+  .angles small { display: none }
+  footer { margin-top: 14px; padding-top: 6px; gap: 0 10px }
+}
+@media (max-width: 385px) {
+  nav, footer { gap: 0 6px }
+  nav a, footer a { font-size: .81rem; gap: 1px }
+  header { gap: 7px }
+  button { padding-inline: 8px }
+  h1 { font-size: 1.17rem }
+}
+@media (max-width: 360px) {
+  .focus span, .modes span { padding-inline: 2px; font-size: .84rem }
+  .modes svg { display: none }
+  .modes span { font-size: .79rem }
+}
+@media (max-width: 359px) {
+  .angles { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+  .angles label.wide { grid-column: span 2 }
+}
+#lift { padding-top: 20px; margin-top: 24px; border-top: 1px solid #344c5b; scroll-margin-top: 12px }
+#lift h2 { font-size: 1.26rem; margin: 0 }
+#lift p { color: #bbd0da; margin: 5px 0 14px; font-size: .94rem }
+#lift .shots { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(8px, 2vw, 18px) }
+.shots a { text-align: center; font-size: .94rem; text-decoration: none }
+.shots img { width: 100%; height: auto; display: block; border-radius: 10px; margin-bottom: 6px; background: #263944 }
+.sequence { padding-top: 20px; margin: 24px auto 0; border-top: 1px solid #344c5b; scroll-margin-top: 10px }
+.sequence h2 { font-size: 1.26rem; margin: 0 }
+.sequence p { color: #bbd0da; margin: 5px 0 14px; font-size: .94rem }
+.sequence fieldset { display: flex; width: min(100%, 700px); margin: 10px auto 0; padding: 3px; border-radius: 10px; background: #1b303e }
+.sequence label { flex: 1 }
+.sequence label span { padding-inline: 5px }
+.sequence img { width: min(100%, 700px); height: auto; display: block; margin: auto; background: #263944; border-radius: 10px }
+.sequence img[hidden] { display: none }
+.sequence .study-download { margin: 12px 0; text-align: center; line-height: 1.75 }
+.sequence a { text-underline-offset: .18em }
+.sequence p { line-height: 1.65 }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="数字猫咪项目">
+    <a href="../../?view=face&amp;v=19">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+      互动模型
+    </a>
+    <a href="https://github.com/yty25/cat-companion/releases/download/bridge19/companion-bridge19.blend">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+      下载第十九版 Blender 工程
+    </a>
+  </nav>
+  <header>
+    <h1>鼻梁白毛与眼中窗光</h1>
+    <fieldset class="modes">
+      <legend>建模版本</legend>
+      <label><input type="radio" name="version" value="before"><span>第十八版</span></label>
+      <label><input type="radio" name="version" value="split" checked><span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
+        拖动对比
+      </span></label>
+      <label><input type="radio" name="version" value="after"><span>第十九版</span></label>
+    </fieldset>
+    <button type="button" id="zoom" aria-pressed="false" aria-controls="stage focus">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6.5 10h7"/><path class="vertical" d="M10 6.5v7"/>
+      </svg>
+      <span>局部放大</span>
+    </button>
+  </header>
+  <figure>
+    <fieldset class="angles">
+      <legend>观察角度</legend>
+      <label><input type="radio" name="angle" value="front" checked><span><img src="after-front.webp" alt="">正脸</span></label>
+      <label><input type="radio" name="angle" value="eyes" aria-label="双眼特写"><span><img src="after-eyes.webp" alt=""><b>双眼<small>特写</small></b></span></label>
+      <label><input type="radio" name="angle" value="cheek"><span><img src="after-cheek.webp" alt="">斜侧</span></label>
+      <label><input type="radio" name="angle" value="macro" aria-label="单眼近景"><span><img src="after-macro.webp" alt=""><b>单眼<small>近景</small></b></span></label>
+      <label><input type="radio" name="angle" value="dim"><span><img src="after-dim.webp" alt="">暗光</span></label>
+      <label class="wide"><input type="radio" name="angle" value="ceiling" aria-label="62 度仰头"><span><img src="after-ceiling.webp" alt=""><b>62°<small>仰头</small></b></span></label>
+      <label><input type="radio" name="angle" value="muzzle" aria-label="鼻口特写"><span><img src="after-muzzle.webp" alt=""><b>鼻口<small>特写</small></b></span></label>
+      <label><input type="radio" name="angle" value="side"><span><img src="after-side.webp" alt="">侧脸</span></label>
+      <label><input type="radio" name="angle" value="upward"><span><img src="after-upward.webp" alt="">仰头</span></label>
+      <label><input type="radio" name="angle" value="ear"><span><img src="after-ear.webp" alt="">耳廓</span></label>
+      <label><input type="radio" name="angle" value="lift"><span><img src="after-lift.webp" alt="">抬头</span></label>
+      <label><input type="radio" name="angle" value="ruff"><span><img src="after-ruff.webp" alt="">领毛</span></label>
+      <label><input type="radio" name="angle" value="standing" aria-label="全身站姿"><span><img src="after-standing.webp" alt=""><b>全身<small>站姿</small></b></span></label>
+    </fieldset>
+    <div class="viewer">
+      <div class="stage" id="stage">
+        <img id="photo" src="after-front.webp" alt="第十九版正脸" width="960" height="740" draggable="false">
+        <div id="split" hidden>
+          <div class="crop"><img id="previous" src="before-front.webp" alt="第十八版正脸" width="960" height="740" draggable="false"></div>
+          <div aria-hidden="true">
+            <span class="tag old">第十八版</span>
+            <span class="tag new">第十九版</span>
+            <span class="line"></span>
+            <span class="handle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg>
+            </span>
+          </div>
+          <input id="divider" type="range" min="0" max="100" value="50" aria-label="左右移动分隔线" aria-describedby="caption">
+        </div>
+      </div>
+      <fieldset class="focus" id="focus" hidden>
+        <legend>放大区域</legend>
+        <label><input type="radio" name="detail" value="0" checked><span></span></label>
+        <label><input type="radio" name="detail" value="1"><span></span></label>
+      </fieldset>
+    </div>
+    <figcaption>
+      <span id="caption" aria-live="polite">左右拖动分隔线，或用方向键调节。以两侧内眼角为参照，比较鼻梁上白毛的宽度，再看脸颊上的毛束怎样向外散开。</span>
+      <a href="#window">看窗光下的正脸 ↓</a>
+    </figcaption>
+  </figure>
+  <section class="sequence" id="window" aria-labelledby="window-title">
+    <h2 id="window-title">窗光下的正脸</h2>
+    <p>点开大图，观察窗户在双眼里映出的形状，以及颊毛受光后显出的层次。</p>
+    <a href="window.webp" aria-label="查看第十九版窗光场景大图"><img loading="lazy" width="960" height="740" alt="第十九版窗光下的正脸，双眼映出窗光，鼻梁白毛延伸至两眼之间" src="window.webp"></a>
+    <p class="study-download"><a href="https://github.com/yty25/cat-companion/releases/download/bridge19/companion-window19.blend">下载窗光场景</a></p>
+  </section>
+  <section class="sequence" id="ceiling" aria-labelledby="ceiling-title">
+    <h2 id="ceiling-title">暖光下的 62° 仰头</h2>
+    <p>沿着鼻梁看向双眼，留意仰头时眼里的反光。点开大图查看细节，或<a href="?angle=ceiling&amp;version=split">拖动对比两个版本</a>。</p>
+    <a href="after-ceiling.webp" aria-label="查看仰头渲染大图"><img loading="lazy" width="1694" height="1540" alt="暖光下，从斜上方看长毛猫仰头时的双耳和额间白斑" src="after-ceiling.webp"></a>
+    <p class="study-download"><a href="https://github.com/yty25/cat-companion/releases/download/bridge19/companion-ceiling19.blend">下载仰头场景</a> · 含测试骨架、灯光与相机</p>
+  </section>
+  <section class="sequence" id="focus-distance" aria-labelledby="distance-title">
+    <h2 id="distance-title">看远处，还是看近处？</h2>
+    <p>切换同一机位下的两张双眼特写。以眼角为参照，看瞳孔相对鼻梁的位置和两侧虹膜露出的宽度。</p>
+    <div id="fixation" aria-live="polite">
+      <img loading="lazy" src="far.webp" width="960" height="480" data-distance="far" alt="第十九版注视远处时的双眼">
+      <img loading="lazy" hidden src="near.webp" width="960" height="480" data-distance="near" alt="第十九版注视近处时的双眼">
+    </div>
+    <fieldset>
+      <legend>注视距离</legend>
+      <label><input type="radio" name="distance" value="far" checked><span>看远处</span></label>
+      <label><input type="radio" name="distance" value="near"><span>看近处</span></label>
+    </fieldset>
+  </section>
+  <section id="gaze" class="sequence" aria-labelledby="gaze-title">
+    <h2 id="gaze-title">视线看向哪里？</h2>
+    <p>切换第十九版的三张双眼特写，观察瞳孔相对眼角的位置和上眼睑下露出的虹膜。</p>
+    <div id="directions" aria-live="polite">
+      <img loading="lazy" hidden src="gaze-left.webp" width="960" height="480" data-gaze="left" alt="看向左侧的双眼">
+      <img loading="lazy" src="gaze-up.webp" width="960" height="480" data-gaze="up" alt="看向上方的双眼">
+      <img loading="lazy" hidden src="gaze-right.webp" width="960" height="480" data-gaze="right" alt="看向右侧的双眼">
+    </div>
+    <fieldset class="gazes">
+      <legend>视线方向</legend>
+      <label><input type="radio" name="gaze" value="left"><span>向左看</span></label>
+      <label><input type="radio" name="gaze" value="up" checked><span>向上看</span></label>
+      <label><input type="radio" name="gaze" value="right"><span>向右看</span></label>
+    </fieldset>
+  </section>
+  <section id="light" class="sequence" aria-labelledby="light-title">
+    <h2 id="light-title">同一双眼睛，三种灯位</h2>
+    <p>切换主灯位置，看眼里的窗光移到哪里。三张图的机位、头部姿态、瞳孔和曝光都相同。</p>
+    <div id="highlights" aria-live="polite">
+      <img loading="lazy" hidden src="west.webp" width="700" height="310" data-light="west" alt="主灯在左前方时的双眼">
+      <img loading="lazy" src="north.webp" width="700" height="310" data-light="north" alt="主灯居中时的双眼">
+      <img loading="lazy" hidden src="east.webp" width="700" height="310" data-light="east" alt="主灯在右前方时的双眼">
+    </div>
+    <fieldset class="lamps">
+      <legend>主灯位置</legend>
+      <label><input type="radio" name="lamp" value="west"><span>左前方</span></label>
+      <label><input type="radio" name="lamp" value="north" checked><span>居中</span></label>
+      <label><input type="radio" name="lamp" value="east"><span>右前方</span></label>
+    </fieldset>
+  </section>
+  <section id="lift" aria-labelledby="lift-title">
+    <h2 id="lift-title">第十九版 · 姿势与光线</h2>
+    <p>歪头时看眼里的反光，侧光下看脸颊上长短交叠的毛束。<a href="portrait.webp">室内暖光近照</a> · <a href="after-dim.webp">暗光瞳孔特写</a></p>
+    <div class="shots">
+      <a href="curious.webp"><img src="curious.webp" width="880" height="800" loading="lazy" alt="歪头看向上方的镜头">歪头</a>
+      <a href="lift.webp"><img src="lift.webp" width="880" height="800" loading="lazy" alt="正面抬头，两耳向上转动">抬头</a>
+      <a href="door.webp"><img src="door.webp" width="880" height="800" loading="lazy" alt="柔和的侧光下，眼睑稍稍放松">侧光 · 放松</a>
+      <a href="sofa.webp"><img src="sofa.webp" width="880" height="800" loading="lazy" alt="暗暖灯光下，头向另一侧歪，瞳孔放大">暖光 · 瞳孔放大</a>
+    </div>
+  </section>
+  <footer aria-label="往期对照">
+    <a href="../blaze18/">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+      第十八版对比
+    </a>
+    <a href="../iris17/">第十七版对比</a>
+    <a href="../blaze18/#lift">第十八版姿势与光线</a>
+  </footer>
+</main>
+<script>
+const angles = {
+  macro: {
+    name: '单眼近景', width: 780, height: 525,
+    hint: '放大角膜上的倒影，比较亮点的边缘和瞳孔上方的阴影。',
+    details: [['虹膜细纹', '63% 71%'], ['角膜倒影', '45% 35%']]
+  },
+  ceiling: {
+    name: '62° 仰头', width: 1694, height: 1540,
+    hint: '从斜上方看双眼里的灯光倒影，再看额间白毛怎样过渡到鼻梁。',
+    details: [['双耳与额头', '50% 24%'], ['鼻口与下巴', '50% 68%']]
+  },
+  upward: {
+    name: '仰头', width: 1320, height: 1200,
+    hint: '从上方俯看，留意猫咪仰头时的视线，再比较鼻尖两侧须垫的宽度。',
+    details: [['眼神', '50% 37%'], ['鼻尖与须垫', '50% 63%']]
+  },
+  lift: {
+    name: '抬头', width: 880, height: 800,
+    hint: '抬头时，比较下唇到下巴的距离和颌下短绒的轮廓。',
+    details: [['颌下短绒', '49% 76%'], ['须垫与胡须', '84% 48%']]
+  },
+  muzzle: {
+    name: '鼻口特写', height: 600,
+    hint: '先看鼻翼外缘的弧线，再沿鼻下的唇沟往下看，比较上下唇在嘴角的贴合。',
+    details: [['鼻翼与唇沟', '50% 28%'], ['唇线与下巴', '50% 80%']]
+  },
+  front: {
+    name: '正脸', height: 740,
+    hint: '以两侧内眼角为参照，比较鼻梁上白毛的宽度，再看脸颊上的毛束怎样向外散开。',
+    details: [['内眼角与鼻梁', '50% 46%'], ['脸颊毛束', '79% 58%']]
+  },
+  eyes: {
+    name: '双眼特写', height: 480,
+    hint: '看白毛在两个内眼角之间占了多宽，再看双眼里反光的位置和形状。',
+    details: [['画面左侧', '3% 50%'], ['画面右侧', '97% 50%']]
+  },
+  dim: {
+    name: '暗光', height: 740,
+    hint: '暗光下，留意瞳孔里的亮点和内眼角旁深浅毛色的分界。',
+    details: [['画面左眼', '33% 46%'], ['画面右眼', '66% 46%']]
+  },
+  ear: {
+    name: '耳廓', width: 720, height: 540,
+    hint: '从耳缘看向耳窝，比较逐渐加深的阴影和斜向生长的浅色绒毛。',
+    details: [['耳缘', '50% 18%'], ['耳窝', '50% 71%']]
+  },
+  cheek: {
+    name: '斜侧', height: 740,
+    hint: '从外眼角向脸颊看，比较深色毛束的走向和它们交叠处的阴影。',
+    details: [['颊毛', '86% 58%'], ['鼻尖', '20% 73%']]
+  },
+  side: {
+    name: '侧脸', height: 740,
+    hint: '沿鼻梁看到鼻尖，比较轮廓的弧度，再看颌下短绒怎样接上领毛。',
+    details: [['鼻尖', '10% 54%'], ['颌下', '15% 82%']]
+  },
+  ruff: {
+    name: '领毛', height: 840,
+    hint: '从下巴往下看，比较颈侧领毛的蓬松程度和胸前毛束的走向。',
+    details: [['颈侧', '72% 48%'], ['胸前', '50% 92%']]
+  },
+  standing: {
+    name: '全身站姿', height: 740,
+    hint: '沿着肩胛看到尾根，比较背线的起伏，再看领毛怎样垂向前腿。',
+    details: [['背线', '47% 19%'], ['前胸', '9% 65%']]
+  }
+};
+const stage = document.getElementById('stage');
+const photo = document.getElementById('photo');
+const previous = document.getElementById('previous');
+const split = document.getElementById('split');
+const divider = document.getElementById('divider');
+const caption = document.getElementById('caption');
+const zoom = document.getElementById('zoom');
+const focusGroup = document.getElementById('focus');
+const chosen = name => document.querySelector('input[name=' + name + ']:checked').value;
+
+function reveal() {
+  const amount = divider.valueAsNumber;
+  stage.style.setProperty('--position', amount + '%');
+  divider.setAttribute('aria-valuetext', '第十八版占 ' + amount + '%，第十九版占 ' + (100 - amount) + '%');
+  const min = 100 * 102 / stage.clientWidth;
+  split.querySelector('.old').hidden = amount < min;
+  split.querySelector('.new').hidden = 100 - amount < min;
+}
+
+function updateFocus() {
+  const details = angles[chosen('angle')].details;
+  stage.style.setProperty('--origin', details[chosen('detail')][1]);
+  focusGroup.querySelectorAll('span').forEach((span, i) => { span.textContent = details[i][0] });
+}
+
+function update() {
+  const version = chosen('version');
+  const angle = chosen('angle');
+  const { name, hint, width = 960, height } = angles[angle];
+  if (stage.dataset.angle !== angle) focusGroup.querySelector('input').checked = true;
+  stage.dataset.angle = angle;
+  stage.style.setProperty('--ratio', width + ' / ' + height);
+  photo.width = previous.width = width;
+  photo.height = previous.height = height;
+  photo.src = (version === 'before' ? 'before-' : 'after-') + angle + '.webp';
+  photo.alt = (version === 'before' ? '第十八版' : '第十九版') + name;
+  split.hidden = version !== 'split';
+  if (!split.hidden) {
+    previous.src = 'before-' + angle + '.webp';
+    previous.alt = '第十八版' + name;
+    reveal();
+  }
+  caption.textContent = split.hidden ? hint : '左右拖动分隔线，或用方向键调节。' + hint;
+  updateFocus();
+}
+
+const query = new URLSearchParams(location.search);
+for (const input of document.querySelectorAll('input[name=angle], input[name=version]')) {
+  if (query.get(input.name) === input.value) input.checked = true;
+  input.addEventListener('change', update);
+}
+zoom.addEventListener('click', () => {
+  const magnified = stage.classList.toggle('magnified');
+  zoom.setAttribute('aria-pressed', String(magnified));
+  zoom.querySelector('span').textContent = magnified ? '恢复原图' : '局部放大';
+  focusGroup.hidden = !magnified;
+});
+focusGroup.addEventListener('change', updateFocus);
+divider.addEventListener('input', reveal);
+window.addEventListener('resize', reveal);
+function bindSequence(section, name, key) {
+  const group = document.getElementById(section);
+  const frames = group.querySelectorAll('img');
+  function showSelected() {
+    const value = chosen(name);
+    for (const frame of frames) {
+      frame.hidden = frame.dataset[key] !== value;
+      if (!frame.hidden) frame.loading = 'eager';
+    }
+  }
+  group.querySelector('fieldset').addEventListener('change', showSelected);
+  window.addEventListener('pageshow', showSelected);
+}
+bindSequence('focus-distance', 'distance', 'distance');
+bindSequence('gaze', 'gaze', 'gaze');
+bindSequence('light', 'lamp', 'light');
+window.addEventListener('pageshow', update);
+update();
+</script>
+</body>
+</html>
