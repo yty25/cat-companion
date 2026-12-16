@@ -7,32 +7,32 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=6'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=7'
 
 function addCornealReflection(material: Material) {
   if (!['Iris from portrait L', 'Iris from portrait R'].includes(material.name)) return
   material.onBeforeCompile = shader => {
-    // The eye UVs span 17.85 mm. Reconstruct a smooth corneal dome independently
-    // of the flattened lid-contact vertices, then reflect a fixed studio window.
+    // The eye UVs span 17.85 mm. Reconstruct a smooth corneal dome above
+    // the recessed iris. The contact line with the skin stays in the mesh.
     shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
       #ifdef USE_MAP
         vec2 dome = (vMapUv - 0.5) * vec2(1.785, -1.785);
-        vec3 cornea = normalize(vec3(dome, sqrt(max(0.04, 1.0 - dot(dome, dome)))));
+        vec3 cornea = normalize(vec3(dome, sqrt(max(0.04, 1.016064 - dot(dome, dome)))));
         vec3 sight = normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz);
         vec3 reflected = reflect(-sight, cornea);
-        vec3 pane = normalize(vec3(-0.30, 0.24, 1.0));
+        vec3 pane = normalize(vec3(-0.182, 0.214, 1.0));
         vec3 rightward = normalize(cross(vec3(0.0, 1.0, 0.0), pane));
         vec2 offset = vec2(dot(reflected, rightward), dot(reflected, cross(pane, rightward)));
         float visible = smoothstep(0.60, 0.94, dot(reflected, pane))
                       * smoothstep(0.15, 0.72, dot(sight, cornea));
-        vec2 halfSize = vec2(0.164, 0.079);
-        vec2 blur = vec2(0.05) + 0.46 * fwidth(offset);
+        vec2 halfSize = vec2(0.111, 0.055);
+        vec2 blur = vec2(0.021) + 0.47 * fwidth(offset);
         vec2 edge = 1.0 - smoothstep(halfSize - blur, halfSize + blur, abs(offset));
         vec2 halo = offset / vec2(0.46, 0.22);
-        vec2 spark = (offset + vec2(0.235, 0.018)) / vec2(0.046, 0.054);
-        float glint = 1.08 * edge.x * edge.y + 0.38 * exp(-dot(spark, spark));
-        float sky = 0.028 * smoothstep(-0.11, 0.66, reflected.y);
-        outgoingLight += vec3(0.88, 0.95, 1.0) * (visible * (glint + 0.053 * exp(-dot(halo, halo))) + sky);
+        vec2 spark = (offset + vec2(0.206, 0.013)) / (vec2(0.033, 0.037) + 0.28 * fwidth(offset));
+        float glint = 2.1 * edge.x * edge.y + 1.05 * exp(-dot(spark, spark));
+        float sky = 0.009 * smoothstep(-0.11, 0.66, reflected.y);
+        outgoingLight += vec3(0.88, 0.95, 1.0) * (visible * (glint + 0.026 * exp(-dot(halo, halo))) + sky);
       #endif
       #include <opaque_fragment>
     `)
@@ -71,7 +71,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const fill = new DirectionalLight('#e8f1ff', .78)
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=6', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=7', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({

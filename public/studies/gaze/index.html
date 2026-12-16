@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d27">
+<link rel="icon" href="../../favicon.svg">
+<title>眼神与耳廓 · 第六版与第七版 · 数字猫咪</title>
+<style>
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: #101d27;
+  color: #f1f6f8;
+  font: 16px/1.6 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+main { width: min(calc(100% - 28px), 1080px, max(820px, 100svh + 136px)); margin: auto; padding: 10px 0 44px }
+a { color: #b0dfed; text-underline-offset: .23em }
+a:hover { text-decoration: underline }
+nav, footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px }
+nav { padding-bottom: 8px; border-bottom: 1px solid #344c5b }
+nav a, footer a, button {
+  display: inline-flex; gap: 6px; align-items: center; min-height: 44px;
+  text-decoration: none; font-size: .95rem;
+}
+h1, h2, figure, p { margin: 0 }
+h1, h2 { font-family: "Songti SC", "STSong", serif; line-height: 1.35; letter-spacing: .035em }
+h1 { font-size: clamp(1.55rem, 3.5vw, 2.15rem) }
+h2 { font-size: 1.5rem }
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 22px 0 18px }
+button {
+  justify-self: end; font-family: inherit; padding: 0 12px; border: 1px solid #496371;
+  border-radius: 9px; cursor: pointer; background: #1e3545; color: #d9eaf0;
+}
+button[aria-pressed=true] .vertical { display: none }
+fieldset { display: flex; gap: 3px; padding: 0; margin: 0; min-width: 0; border: 0 }
+legend, input[type=radio] { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+label { display: flex; cursor: pointer; min-width: 0 }
+label span {
+  flex: 1; min-width: 0; display: flex; gap: 6px; justify-content: center; align-items: center;
+  min-height: 44px; padding: 5px 16px; border-radius: 7px; color: #c8dce3;
+}
+.modes, .focus { background: #1b303e; padding: 3px; border-radius: 10px }
+@media (hover: hover) { button:hover, label:hover span { background: #304c5e } }
+input:checked + span { color: #102735; background: #b0dfed; font-weight: 600 }
+a:focus-visible, button:focus-visible, input:focus-visible + span, video:focus-visible, .stage:focus-within {
+  outline: 3px solid #ffbf86; outline-offset: 3px;
+}
+figure { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 12px 20px; align-items: start }
+.angles { grid-column: 2; grid-row: 1; flex-direction: column; gap: 10px }
+.angles span {
+  justify-content: start; gap: 12px; padding: 5px; font-size: .93rem;
+  border: 1px solid #344c5b; border-radius: 10px;
+}
+.angles img { display: block; width: 80px; height: 62px; border-radius: 6px; object-fit: cover }
+.angles input:checked + span { background: #243e4e; color: #e5f8ff; border-color: #a6dded }
+.viewer { grid-column: 1; grid-row: 1; min-width: 0 }
+.stage, video { position: relative; overflow: hidden; background: #263944; border-radius: 12px; isolation: isolate }
+.stage { --position: 50%; user-select: none; -webkit-user-select: none }
+#photo, video { display: block; width: 100%; height: auto }
+#previous, #split, .crop { position: absolute; inset: 0; width: 100%; height: 100% }
+.crop { clip-path: inset(0 calc(100% - var(--position)) 0 0) }
+.magnified img { transform: scale(2); transform-origin: var(--origin) }
+.tag {
+  position: absolute; top: 10px; padding: 3px 9px; border-radius: 5px;
+  background: #101d27da; color: white; font-size: .84rem;
+}
+.old { left: 10px }
+.new { right: 10px }
+.line {
+  position: absolute; top: 0; bottom: 0; left: var(--position);
+  width: 2px; margin-left: -1px; background: white; box-shadow: 0 0 3px #0007;
+}
+.handle {
+  position: absolute; bottom: 5%; left: clamp(24px, var(--position), 100% - 24px);
+  transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: #192f3a; box-shadow: 0 2px 8px #0004;
+}
+#divider {
+  position: absolute; inset: 0 -22px; margin: 0; width: calc(100% + 44px); height: 100%;
+  opacity: 0; appearance: none; -webkit-appearance: none; touch-action: pan-y pinch-zoom; cursor: ew-resize;
+}
+#divider::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px }
+#divider::-moz-range-thumb { width: 44px; height: 44px; border: 0 }
+.focus { width: fit-content; max-width: 100%; margin: 10px auto 0; font-size: .92rem }
+.focus span { padding: 4px 12px }
+figcaption { grid-column: 1 / -1 }
+figcaption, section p { color: #bbd0da; font-size: .94rem }
+section, footer { border-top: 1px solid #344c5b; margin-top: 26px; padding-top: 22px }
+section { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: 24px }
+section p { margin-top: 12px }
+video { grid-area: 1 / 1; max-height: 76svh }
+@media (max-width: 819px) {
+  main { max-width: 680px; padding-top: 5px }
+  nav { padding-bottom: 4px }
+  nav a, footer a { font-size: .88rem; gap: 4px }
+  header { grid-template-columns: 1fr auto; margin: 12px 0; gap: 10px }
+  .modes { grid-row: 2; grid-column: 1 / -1 }
+  label { flex: 1 }
+  label span { padding-inline: 4px; font-size: .92rem }
+  figure { display: flex; flex-direction: column; align-items: stretch }
+  .angles { flex-direction: row; gap: 6px }
+  .angles span { flex-direction: column; justify-content: center; padding: 3px; gap: 3px; font-size: .85rem }
+  .angles img { width: 100%; height: clamp(40px, 12vw, 68px); object-position: 50% 42% }
+  .focus { width: 100% }
+  section { display: flex; flex-direction: column; gap: 12px }
+  section p { margin-top: 6px }
+  footer { padding-top: 10px }
+}
+@media (max-width: 360px) {
+  .focus span, .modes span { padding-inline: 2px; font-size: .84rem }
+  .modes svg { display: none }
+}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="数字猫咪项目">
+    <a href="../../?view=face&amp;v=7">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+      互动模型
+    </a>
+    <a href="https://github.com/yty25/cat-companion/raw/refs/heads/main/source/companion-gaze.blend">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+      下载第七版 Blender 工程
+    </a>
+  </nav>
+  <header>
+    <h1>眼神与耳廓</h1>
+    <fieldset class="modes">
+      <legend>建模版本</legend>
+      <label><input type="radio" name="version" value="before"><span>第六版</span></label>
+      <label><input type="radio" name="version" value="split"><span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
+        拖动对比
+      </span></label>
+      <label><input type="radio" name="version" value="after" checked><span>第七版</span></label>
+    </fieldset>
+    <button type="button" id="zoom" aria-pressed="false" aria-controls="stage focus">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6.5 10h7"/><path class="vertical" d="M10 6.5v7"/>
+      </svg>
+      <span>局部放大</span>
+    </button>
+  </header>
+  <figure>
+    <fieldset class="angles">
+      <legend>观察角度</legend>
+      <label><input type="radio" name="angle" value="front" checked><span><img src="after-front.webp" alt="">正脸</span></label>
+      <label><input type="radio" name="angle" value="eyes"><span><img src="after-eyes.webp" alt="">眼部特写</span></label>
+      <label><input type="radio" name="angle" value="cheek"><span><img src="after-cheek.webp" alt="">斜侧</span></label>
+      <label><input type="radio" name="angle" value="side"><span><img src="after-side.webp" alt="">侧脸</span></label>
+    </fieldset>
+    <div class="viewer">
+      <div class="stage" id="stage">
+        <img id="photo" src="after-front.webp" alt="第七版正脸" width="960" height="740" draggable="false">
+        <div id="split" hidden>
+          <div class="crop"><img id="previous" alt="第六版正脸" width="960" height="740" draggable="false"></div>
+          <div aria-hidden="true">
+            <span class="tag old">第六版</span>
+            <span class="tag new">第七版</span>
+            <span class="line"></span>
+            <span class="handle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg>
+            </span>
+          </div>
+          <input id="divider" type="range" min="0" max="100" value="50" aria-label="左右移动分隔线" aria-describedby="caption">
+        </div>
+      </div>
+      <fieldset class="focus" id="focus" hidden>
+        <legend>放大区域</legend>
+        <label><input type="radio" name="detail" value="0" checked><span></span></label>
+        <label><input type="radio" name="detail" value="1"><span></span></label>
+      </fieldset>
+    </div>
+    <figcaption id="caption" aria-live="polite">观察两只眼睛的开合和耳尖的弧度。</figcaption>
+  </figure>
+  <section>
+    <div>
+      <h2>第七版 · 转到侧面</h2>
+      <p>留意角膜上移动的高光，和耳廓边缘细细的绒毛。</p>
+      <p>这里展示的是 Blender 渲染。互动模型简化了毛发，方便在手机上旋转查看。</p>
+    </div>
+    <video controls playsinline loop preload="none" poster="after-cheek.webp" width="672" height="520" aria-label="第七版猫咪面部多角度渲染">
+      <source src="turntable.mp4" type="video/mp4">
+      <a href="turntable.mp4">打开近景视频</a>
+    </video>
+  </section>
+  <footer>
+    <a href="../portrait/">第五版与第六版</a>
+    <a href="../face/">第四版与第五版</a>
+    <a href="../form/">第三版与第四版</a>
+  </footer>
+</main>
+<script>
+const angles = {
+  front: {
+    name: '正脸', hint: '观察两只眼睛的开合和耳尖的弧度。',
+    details: [['眼睛', '50% 49%'], ['双耳', '50% 0%']]
+  },
+  eyes: {
+    name: '眼部特写', hint: '对照上眼睑投下的阴影，以及瞳孔边缘的虹膜纹理。',
+    details: [['画面左侧', '3% 50%'], ['画面右侧', '97% 50%']]
+  },
+  cheek: {
+    name: '斜侧', hint: '看近处的眼角，再沿着耳廓往下看耳根的绒毛。',
+    details: [['眼角', '36% 48%'], ['耳廓', '91% 0%']]
+  },
+  side: {
+    name: '侧脸', hint: '比较耳尖的倾角，看看耳根的短毛怎样过渡到脸颊的长毛。',
+    details: [['耳根', '68% 1%'], ['眉骨', '22% 40%']]
+  }
+};
+const stage = document.getElementById('stage');
+const photo = document.getElementById('photo');
+const previous = document.getElementById('previous');
+const split = document.getElementById('split');
+const divider = document.getElementById('divider');
+const caption = document.getElementById('caption');
+const zoom = document.getElementById('zoom');
+const focusGroup = document.getElementById('focus');
+const chosen = name => document.querySelector('input[name=' + name + ']:checked').value;
+
+function reveal() {
+  const amount = divider.valueAsNumber;
+  stage.style.setProperty('--position', amount + '%');
+  divider.setAttribute('aria-valuetext', '第六版占 ' + amount + '%，第七版占 ' + (100 - amount) + '%');
+  const min = 100 * 76 / stage.clientWidth;
+  split.querySelector('.old').hidden = amount < min;
+  split.querySelector('.new').hidden = 100 - amount < min;
+}
+
+function updateFocus() {
+  const details = angles[chosen('angle')].details;
+  stage.style.setProperty('--origin', details[chosen('detail')][1]);
+  focusGroup.querySelectorAll('span').forEach((span, i) => { span.textContent = details[i][0] });
+}
+
+function update() {
+  const version = chosen('version');
+  const angle = chosen('angle');
+  const { name, hint } = angles[angle];
+  if (stage.dataset.angle !== angle) focusGroup.querySelector('input').checked = true;
+  stage.dataset.angle = angle;
+  photo.height = previous.height = angle === 'eyes' ? 480 : 740;
+  photo.src = (version === 'before' ? 'before-' : 'after-') + angle + '.webp';
+  photo.alt = (version === 'before' ? '第六版' : '第七版') + name;
+  split.hidden = version !== 'split';
+  if (!split.hidden) {
+    previous.src = 'before-' + angle + '.webp';
+    previous.alt = '第六版' + name;
+    reveal();
+  }
+  caption.textContent = split.hidden ? hint : '左右拖动分隔线，或用方向键调节。' + hint;
+  updateFocus();
+}
+
+const query = new URLSearchParams(location.search);
+for (const input of document.querySelectorAll('input[name=angle], input[name=version]')) {
+  if (query.get(input.name) === input.value) input.checked = true;
+  input.addEventListener('change', update);
+}
+zoom.addEventListener('click', () => {
+  const magnified = stage.classList.toggle('magnified');
+  zoom.setAttribute('aria-pressed', String(magnified));
+  zoom.querySelector('span').textContent = magnified ? '恢复原图' : '局部放大';
+  focusGroup.hidden = !magnified;
+});
+focusGroup.addEventListener('change', updateFocus);
+divider.addEventListener('input', reveal);
+window.addEventListener('resize', reveal);
+window.addEventListener('pageshow', update);
+update();
+</script>
+</body>
+</html>
