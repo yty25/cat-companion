@@ -1,20 +1,20 @@
 {
-  "revision": 19,
+  "revision": 20,
   "pose": "neutral standing",
   "weight_kg": 4.5,
   "dimensions": "estimated from photographs; not measured",
-  "source": "Neutral standing cat with a wider white nose bridge, brushed cheek tufts, grey-blue irises with asymmetric crypts and lamp-driven corneal highlights, adjustable gaze, near-focus convergence, upper lids and pupil size. Native Blender hairs and a separate web groom.",
-  "editable_source": "https://github.com/yty25/cat-companion/releases/download/bridge19/companion-bridge19.blend",
+  "source": "Neutral standing cat with tapered pink nose, soft whisker pads, ear tufts, layered saddle and haunch fur, grey-blue irises and lamp-driven highlights, adjustable gaze, near-focus convergence, upper lids and pupil size. Native Blender hairs and a separate web groom.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/velvet20/companion-velvet20.blend",
   "cage_vertices": 7722,
   "cage_quads": 7558,
   "triangles": 256704,
   "meshes": 33,
   "embedded_images": 13,
-  "bytes": 25029832,
-  "sha256": "96895218f83f35f4221f794410e44ca1ecf37b3ac98de330b448608b188fc9e5",
+  "bytes": 25028200,
+  "sha256": "5b7b3304d058e0e7bb4eb4a90a4e8e8ba1148bccfc9065caa7b6b1b420aa2397",
   "animations": 0,
   "scene_count": 1,
-  "deformation_check": "source/bridge19/deformation-check.json",
+  "deformation_check": "source/velvet20/deformation-check.json",
   "limitations": [
     "Photograph-based proportions and inferred side profile",
     "Standing pose. Partial lid closure, no production rig or action clips.",
@@ -34,7 +34,7 @@
     -1,
     1
   ],
-  "editable_sha256": "90aa2704803f16597a305f92daa04f38ee9131f799278166f9636fcf2927b361",
+  "editable_sha256": "c9ea138e71baf5b12c263af1d5ad1e429f1a7fdfdf10ebade0359cd72fc8958c",
   "lid_range": [
     -0.15,
     1

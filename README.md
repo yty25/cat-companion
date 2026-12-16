@@ -16,6 +16,20 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第二十版 · 鼻口、耳绒与长毛
+
+[鼻口近景](https://yty25.github.io/cat-companion/studies/velvet20/?angle=muzzle&version=split) · [正脸对照](https://yty25.github.io/cat-companion/studies/velvet20/) · [全身侧面](https://yty25.github.io/cat-companion/studies/velvet20/?angle=flank&version=split) · [互动看脸](https://yty25.github.io/cat-companion/?view=face&v=20)
+
+在同一机位下拖动分隔线，左侧是第十九版，右侧是第二十版。鼻翼略微抬高，鼻尖向唇沟收窄，须垫上的白毛顺着嘴角向外散开。耳窝的细绒更柔和，耳缘保留了深色的短毛。全身侧面可以放大看背部到后腿的毛束。
+
+- [站姿工程](https://github.com/yty25/cat-companion/releases/download/velvet20/companion-velvet20.blend)保留 546,291 根毛发曲线。选中 Feline skin，使用 GazeX 和 GazeZ 调整视线，Convergence 控制远近，Daylight 改变瞳孔大小。形态键 Relax.L 和 Relax.R 分别调整两侧的上眼睑。
+- [窗光正脸](https://github.com/yty25/cat-companion/releases/download/velvet20/companion-window20.blend)使用略低的机位和较柔和的光线，适合观察鼻头轮廓、眼睑和短毛。
+- [仰头工程](https://github.com/yty25/cat-companion/releases/download/velvet20/companion-ceiling20.blend)保存了仰头时的测试姿势与室内灯光。用 Blender 4.5 打开后按 F12 可重渲。
+
+本版修改了鼻头、两侧鼻孔和唇沟的曲面，调整了 117,097 根主体毛发、7,743 根耳部绒毛的走向。与第十九版逐项比对，35 个网格的拓扑、蒙皮权重及全部毛根位置保持一致。[发布页](https://github.com/yty25/cat-companion/releases/tag/velvet20)附有三个工程的 SHA-256 校验文件。
+
+体型和侧脸由照片估算。互动网页用简化毛发，视线通过虹膜与瞳孔位移模拟。仰头工程中的骨架用于检查变形，目前没有完整闭眼、目标追踪或行走动画。
+
 ## 第十九版 · 鼻梁白毛与蓝灰色虹膜
 
 [正脸对照](https://yty25.github.io/cat-companion/studies/bridge19/) · [窗边光线](https://yty25.github.io/cat-companion/studies/bridge19/#window) · [单眼特写](https://yty25.github.io/cat-companion/studies/bridge19/?angle=macro&version=split) · [互动看脸](https://yty25.github.io/cat-companion/?view=face&v=19)
