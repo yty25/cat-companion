@@ -178,6 +178,8 @@ export default function CatPage() {
     </div>
     <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
     <p className="cat-room-note">
+      <a href={import.meta.env.BASE_URL + 'studies/dew29/'}>第 29 版 Blender 对照 · 眼神与颊毛</a>
+      <br />
       <a href={import.meta.env.BASE_URL + 'studies/silk27/'}>第 27 版预览 · 眼神与眉间白纹</a>
       <br />
       <a href={import.meta.env.BASE_URL + 'studies/veil23/?angle=nook&version=split'}>低头近照</a>

@@ -1,0 +1,16 @@
+{
+  "curious": {
+    "head_roll": -20,
+    "head_pitch": -14,
+    "neck_pitch": -9,
+    "cage_intersections": 0,
+    "smooth_intersections": 0
+  },
+  "lift": {
+    "head_roll": 1.5,
+    "head_pitch": -14,
+    "neck_pitch": -8,
+    "cage_intersections": 0,
+    "smooth_intersections": 0
+  }
+}

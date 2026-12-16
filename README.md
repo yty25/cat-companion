@@ -16,6 +16,22 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第二十九版 · 眼里的光与颊边短毛
+
+[滑动对比正脸](https://yty25.github.io/cat-companion/studies/dew29/?angle=front&version=split#compare) · [暖灯下的双眼](https://yty25.github.io/cat-companion/studies/dew29/?angle=lamp&version=split#compare) · [斜侧脸](https://yty25.github.io/cat-companion/studies/dew29/?angle=cheek&version=split#compare)
+
+用 Blender 4.5.17 LTS 打开，按 F12 可渲染。只想继续编辑猫咪时，下载站姿母版即可。
+
+- [第 29 版站姿母版](https://github.com/yty25/cat-companion/releases/download/dew29/companion-dew29.blend)保存了眼睛材质、可梳理的毛发、脸部形态键和蒙皮权重。选中 `Feline skin`，在自定义属性里调节 `GazeX`、`GazeZ`、`Convergence`、`Daylight` 和 `Dusk`。两侧眼睑可分别调节 `Relax.L` 和 `Relax.R`。
+- [第 29 版仰头场景](https://github.com/yty25/cat-companion/releases/download/dew29/companion-ceiling29.blend)包含 30 根试摆骨骼和室内反光灯板。正式动作骨架、完整闭眼和步态仍待制作。
+- [第 28 版修正版](https://github.com/yty25/cat-companion/releases/download/dew29/companion-drift28b.blend)保留重梳颈肩毛后的状态，便于比较和复建。[下载校验文件](https://github.com/yty25/cat-companion/releases/download/dew29/SHA256SUMS)
+
+瞳孔中央和边缘对环境光的响应分开处理，两只眼睛的虹膜纹理深浅各有变化。重梳两侧鬓毛 11,836 根、胡须垫周围短毛 6,955 根，保留原来的毛根和颈肩毛。第 28 版已调整 6,272 根颈肩毛，并对 13 个附着点做了微调。
+
+八条头颈运动路径合计取 81 个不同姿势。每个姿势检查 87,035 根颈肩毛和上述 18,791 根脸部短毛，每根取 4 个自由控制点及它们之间的 3 个直线中点。所查位置均未进入皮肤。检查没有覆盖有意埋入皮肤的毛根、曲线上其他位置、采样姿势之间的动作或毛发互相碰撞。
+
+[建模过程与检查记录](https://github.com/yty25/cat-companion/tree/main/source/dew29)中，先用第 28 版修正版运行 `build.py` 可复建站姿。打开复建的站姿母版，设置环境变量 `SAVE=1` 后运行 `room.py` 即可创建仰头场景。网页提供两版 Blender 实际渲染的滑动对比，[可旋转的实时模型](https://yty25.github.io/cat-companion/?view=face&v=27)仍为第 27 版。
+
 ## 第二十七版 · 眼神与眉间白纹
 
 [旋转模型](https://yty25.github.io/cat-companion/?view=face&v=27) · [放大比较两版的眼睛](https://yty25.github.io/cat-companion/studies/silk27/?angle=front&version=split&detail=eyes#compare) · [仰头时的反光](https://yty25.github.io/cat-companion/studies/silk27/?angle=ceiling&version=split&detail=eyes#compare)
