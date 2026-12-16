@@ -1,0 +1,67 @@
+{
+  "baseline": "plume22",
+  "revision": "veil23",
+  "relax_targets": {
+    "Relax.L": {
+      "vertices": 32,
+      "max_movement_mm": 0.89931,
+      "peak_0.507": [
+        1.47972,
+        1.22594
+      ],
+      "peak_0.975": [
+        1.92514,
+        1.43489
+      ],
+      "peak_1.0": [
+        1.94897,
+        1.44613
+      ]
+    },
+    "Relax.R": {
+      "vertices": 32,
+      "max_movement_mm": 1.354956,
+      "peak_0.507": [
+        1.55664,
+        1.22578
+      ],
+      "peak_0.975": [
+        2.08567,
+        1.43674
+      ],
+      "peak_1.0": [
+        2.11411,
+        1.44831
+      ]
+    }
+  },
+  "unchanged_mesh_topology_and_weights": 35,
+  "rest_geometry_edits": [
+    "Nose leather",
+    "Philtrum and lip corners"
+  ],
+  "turnbacks": [
+    314,
+    0
+  ],
+  "body_curve_roots_unchanged": 509091,
+  "max_evaluated_root_offset_mm": 1.71e-05,
+  "body_curves_changed": 69125,
+  "body_tints_changed": 15631,
+  "pinnae": {
+    "L": {
+      "fixed_roots": 18600,
+      "max_evaluated_root_offset_mm": 0.0,
+      "unchanged_uv": true,
+      "reshaped": 0,
+      "radius_changes": 0
+    },
+    "R": {
+      "fixed_roots": 18600,
+      "max_evaluated_root_offset_mm": 0.0,
+      "unchanged_uv": true,
+      "reshaped": 0,
+      "radius_changes": 0
+    }
+  }
+}

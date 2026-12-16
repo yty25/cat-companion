@@ -4,7 +4,7 @@ import { createCatStage } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
-const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/plume22/after-front.webp?v=22' : 'models/cat-companion.png?v=22')
+const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/veil23/after-front.webp?v=23' : 'models/cat-companion.png?v=23')
 const looks = [
   { name: 'left', label: '看左' },
   { name: 'center', label: '正前' },
@@ -121,7 +121,7 @@ export default function CatPage() {
     <header className="cat-room-title">
       <span className="cat-room-icon" aria-hidden="true"><Cat size={25} strokeWidth={1.65} /></span>
       <h1 id="cat-title">数字猫咪</h1>
-      <a className="cat-room-study" href={import.meta.env.BASE_URL + 'studies/plume22/'}>面部对比 ↗</a>
+      <a className="cat-room-study" href={import.meta.env.BASE_URL + 'studies/veil23/'}>面部对比 ↗</a>
     </header>
     <div className="cat-room-viewer" data-ready={ready}>
       {!ready && <img className="cat-room-poster" src={posterUrl} alt="数字猫咪的静态预览" />}
@@ -176,21 +176,21 @@ export default function CatPage() {
     </div>
     <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
     <p className="cat-room-note">
-      <a href={import.meta.env.BASE_URL + 'studies/plume22/?angle=nook&version=split'}>低头近照</a>
+      <a href={import.meta.env.BASE_URL + 'studies/veil23/?angle=nook&version=split'}>低头近照</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/plume22/#focus-distance'}>远近对照</a>
+      <a href={import.meta.env.BASE_URL + 'studies/veil23/#focus-distance'}>远近对照</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/plume22/#light'}>换灯看眼神</a>
+      <a href={import.meta.env.BASE_URL + 'studies/veil23/#light'}>换灯看眼神</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/plume22/#lift'}>歪头和抬头</a>
+      <a href={import.meta.env.BASE_URL + 'studies/veil23/#lift'}>歪头和抬头</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/plume22/?angle=upward&version=split'}>仰头对比</a>
+      <a href={import.meta.env.BASE_URL + 'studies/veil23/?angle=upward&version=split'}>仰头对比</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/plume22/#gaze'}>视线特写</a>
+      <a href={import.meta.env.BASE_URL + 'studies/veil23/#gaze'}>视线特写</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/plume22/#ceiling'}>室内仰头</a>
+      <a href={import.meta.env.BASE_URL + 'studies/veil23/#ceiling'}>室内仰头</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/plume22/#window'}>窗光正脸</a>
+      <a href={import.meta.env.BASE_URL + 'studies/veil23/#window'}>窗光正脸</a>
       <br />体型按照片估算，互动版简化了毛发。
     </p>
   </section>

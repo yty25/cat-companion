@@ -1,20 +1,20 @@
 {
-  "revision": 22,
+  "revision": 23,
   "pose": "neutral standing",
   "weight_kg": 4.5,
   "dimensions": "estimated from photographs; not measured",
   "source": "Neutral standing cat with asymmetric eyelid arcs, a softened pink nose, long swept whiskers, blended brow and muzzle fur, grey-blue irises and lamp-driven highlights, adjustable gaze, near-focus convergence, upper lids and pupil size. Native Blender hairs and a separate web groom.",
-  "editable_source": "https://github.com/yty25/cat-companion/releases/download/plume22/companion-plume22.blend",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/veil23/companion-veil23.blend",
   "cage_vertices": 7722,
   "cage_quads": 7558,
   "triangles": 256704,
   "meshes": 33,
   "embedded_images": 13,
-  "bytes": 25029576,
-  "sha256": "7a80ede9de561ae9f41bf51af95f8e69c2d255c396748e0017837f720d31ce6e",
+  "bytes": 25093700,
+  "sha256": "39d4fb42c2b99c07758648e19087b973ee17fd4075e0a11d168fa1d87893c486",
   "animations": 0,
   "scene_count": 1,
-  "deformation_check": "source/plume22/deformation-check.json",
+  "deformation_check": "source/veil23/deformation-check.json",
   "limitations": [
     "Photograph-based proportions and inferred side profile",
     "Standing pose. Partial lid closure, no production rig or action clips.",
@@ -34,7 +34,7 @@
     -1,
     1
   ],
-  "editable_sha256": "bf0169821b14ec4da87cdb3aca67f52d343520da671b6fb93cbe84b7edad6913",
+  "editable_sha256": "cbbaf37e407bbe80f6f80d22702c3d2bcce9fed9bc549df2dceb6896a389b20d",
   "lid_range": [
     -0.15,
     1

@@ -16,6 +16,27 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第二十三版 · 眼里的窗光与嘴角
+
+[看正脸](https://yty25.github.io/cat-companion/?view=face&v=23) · [低头换光](https://yty25.github.io/cat-companion/studies/veil23/?angle=nook&version=after&light=seat) · [两版嘴角](https://yty25.github.io/cat-companion/studies/veil23/?angle=muzzle&version=split) · [侧身与尾尖](https://yty25.github.io/cat-companion/studies/veil23/?angle=flank&version=split)
+
+低头近照可以在标准灯和窗光之间切换。两张图用了同一姿势和机位，可以看眼睛里的反射怎样随光源移动。选「拖动对比」可在标准灯下对照第二十二版和第二十三版。再放大嘴角，沿着鼻尖往下看唇沟、须垫和下巴短毛。
+
+这次调整了蓝灰色虹膜和角膜的反射，收圆鼻尖，改变了嘴角弧线。胸腹、脸部和尾部等区域合计有 69,125 根毛的形状发生变化。尾巴下端的长毛顺着尾芯分束垂下。身体和耳朵合计保留 546,291 根毛发曲线，毛根位置保持不变。
+
+两侧上眼睑各重新分配了 32 个控制点的位移。分别把左右 Relax 调到 1，皮肤网格边长相对静置状态的最大倍数从 1.95 和 2.11 降到 1.45 和 1.45。低头近照中，两眼可见角膜的投影面积变化均小于 0.1%。测量按 900 × 1200 像素计算，未计毛发和景深。
+
+### 用 Blender 4.5 打开工程
+
+- [站姿母版](https://github.com/yty25/cat-companion/releases/download/veil23/companion-veil23.blend)可在 Feline skin 的形态键里单独调节 Relax.L 和 Relax.R。
+- [低头标准灯](https://github.com/yty25/cat-companion/releases/download/veil23/companion-nook23.blend)和[低头窗光](https://github.com/yty25/cat-companion/releases/download/veil23/companion-seat23.blend)保留近摄镜头、姿势和景深。按 F12 可重渲。
+- [窗光正脸](https://github.com/yty25/cat-companion/releases/download/veil23/companion-window23.blend)可查看鼻翼两侧的阴影和眼中反光。
+- [室内仰头](https://github.com/yty25/cat-companion/releases/download/veil23/companion-ceiling23.blend)包含检查头颈形变的测试骨架。
+
+[下载校验文件](https://github.com/yty25/cat-companion/releases/download/veil23/SHA256SUMS) · [查看动作抽检记录](https://github.com/yty25/cat-companion/blob/veil23/source/veil23/motion-final.json)
+
+8 条头颈运动路径共抽检 81 个姿态，皮肤基础网格和细分表面均未检出自交，复位误差为零。抽检没有覆盖帧间、毛发和眼球碰撞。斜向抬头时前腿上方仍有局部拉伸，完整闭眼和行走尚未完成。侧脸深度与体型比例按照片估算。互动模型简化了毛发，细节以 Blender 渲染为准。
+
 ## 第二十二版 · 低头时的眼睑与额间白毛
 
 [看正脸](https://yty25.github.io/cat-companion/?view=face&v=22) · [低头近照](https://yty25.github.io/cat-companion/studies/plume22/?angle=nook&version=split) · [放大额间白斑](https://yty25.github.io/cat-companion/studies/plume22/?angle=front&version=split) · [颈胸长毛](https://yty25.github.io/cat-companion/studies/plume22/?angle=ruff&version=split)

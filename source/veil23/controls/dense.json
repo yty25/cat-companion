@@ -1,0 +1,104 @@
+{
+  "L1.00_R1.00": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 4.057,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 1.75,
+        "upper_centre_mm": 1.75,
+        "lower_centre_mm": 7.15
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 1.45,
+        "upper_centre_mm": 1.45,
+        "lower_centre_mm": 7.05
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 4.6678,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 1.7,
+        "upper_centre_mm": 1.7,
+        "lower_centre_mm": 7.35
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 1.45,
+        "upper_centre_mm": 1.45,
+        "lower_centre_mm": 7.25
+      }
+    }
+  },
+  "L0.95_R0.95": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 3.8543,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 1.9,
+        "upper_centre_mm": 1.95,
+        "lower_centre_mm": 7.15
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 1.65,
+        "upper_centre_mm": 1.65,
+        "lower_centre_mm": 7.05
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 4.4346,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 1.95,
+        "upper_centre_mm": 1.95,
+        "lower_centre_mm": 7.35
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 1.65,
+        "upper_centre_mm": 1.65,
+        "lower_centre_mm": 7.25
+      }
+    }
+  },
+  "L0.85_R0.85": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 3.4487,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 2.3,
+        "upper_centre_mm": 2.35,
+        "lower_centre_mm": 7.15
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 2.0,
+        "upper_centre_mm": 2.0,
+        "lower_centre_mm": 7.05
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 3.9682,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 2.35,
+        "upper_centre_mm": 2.4,
+        "lower_centre_mm": 7.35
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 2.0,
+        "upper_centre_mm": 2.05,
+        "lower_centre_mm": 7.25
+      }
+    }
+  }
+}
