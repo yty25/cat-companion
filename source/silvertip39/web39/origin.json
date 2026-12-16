@@ -1,0 +1,21 @@
+{
+  "master": "companion-silvertip39.blend",
+  "master_sha256": "bbbfa86de20863a1673c3ffdd378c962fe13579e0771f772cac8afb202a0d85f",
+  "blender": "4.5.17 LTS",
+  "body_curves": 509091,
+  "all_curves": 546291,
+  "sampled_cards": 36600,
+  "neck_checked": 2384,
+  "neck_f32_sha256": "fe3967b797020eef39fcfb61f58524bc9ffb3c4d284fcfb44fdbd39316591490",
+  "iris_nodes_verified": 383,
+  "source_signature": "3ea66f88ba8e6a4345b6d8c7894485b6d54fb6d55d94654feb80c6249801d383",
+  "reference_version": 38,
+  "stable_first_segments": true,
+  "moved_body_strands": 50748,
+  "tinted_body_strands": 0,
+  "stable_body_roots": true,
+  "source_tear_drivers": 8,
+  "replaced_short_cards": 17,
+  "retained_slots": 36583,
+  "max_root_offset_mm": 3.541
+}

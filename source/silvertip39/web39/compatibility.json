@@ -1,0 +1,48 @@
+{
+  "sha256": "2d75785b034c194e22f1848e3cebbe6d47bdef2fd10d366cc3d492aad305be01",
+  "reference_sha256": "e1dbfc7e6d3a464c6301ac930ac14ec5734030837ab00aa882106d1d9769a175",
+  "identical_nodes": true,
+  "identical_materials": true,
+  "identical_packed_images": 13,
+  "identical_non_coat_meshes": 32,
+  "identical_relax_position_channels": 5,
+  "retained_brow_substitutions": 17,
+  "peak_relax_normal_residual_on_recombed_cards": 8.029155287658796e-05,
+  "identical_hair_draw_uvs": true,
+  "identical_hair_tints": true,
+  "hair_ids_sha256": "e4d8854ca1b309a6dfee4f3e2da54725d43208e28f638e94c35fc22722cef558",
+  "changed_only_on_listed_strands": true,
+  "vertex_pigment": {
+    "Nose leather": {
+      "vertices": 4753,
+      "max_linear_error": 0.0
+    },
+    "Philtrum and lip corners": {
+      "vertices": 1008,
+      "max_linear_error": 0.0
+    }
+  },
+  "tear_morphs": {
+    "Tear meniscus.L": {
+      "vertices": 1250,
+      "max_delta_error_mm": 0.0
+    },
+    "Tear meniscus.R": {
+      "vertices": 1250,
+      "max_delta_error_mm": 0.0
+    }
+  },
+  "body_cards": {
+    "total": 33079,
+    "moved": 5061,
+    "moved_over_1um": 5061,
+    "max_mm": 29.093878
+  },
+  "ear_cards": {
+    "total": 3521,
+    "moved": 0,
+    "moved_over_1um": 0,
+    "max_mm": 0.0
+  },
+  "bytes_vs_helix38": 340
+}

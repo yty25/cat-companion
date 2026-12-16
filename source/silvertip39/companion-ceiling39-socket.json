@@ -1,0 +1,17 @@
+{
+  "sha256": "f78c319dba2a99f175dd3bb65a1cd3f67eda02c1ff60861791a7475d1c435cc2",
+  "sides": {
+    "L": {
+      "inside": 681,
+      "outside": 1601,
+      "max_depth_mm": 23.520655930042267,
+      "max_relief_mm": 27.992908377200365
+    },
+    "R": {
+      "inside": 636,
+      "outside": 1646,
+      "max_depth_mm": 20.09493508376181,
+      "max_relief_mm": 29.16398085653782
+    }
+  }
+}

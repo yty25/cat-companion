@@ -7,11 +7,15 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const revision = new URLSearchParams(window.location.search).get('v')
-export const legacyModel = revision === '23'
-const cedarModel = revision === '26'
-const helixEyes = !revision || revision === '38'
-export const studyFolder = helixEyes ? 'helix38' : legacyModel ? 'veil23' : cedarModel ? 'cedar26' : revision === '27' ? 'silk27' : revision === '30' || revision === '31' ? 'chin30' : revision === '32' ? 'lace32' : 'glass33'
+const revision = new URLSearchParams(window.location.search).get('v') || '39'
+const studyFolders = new Map([
+  ['39', 'silvertip39'], ['38', 'helix38'], ['33', 'glass33'], ['32', 'lace32'],
+  ['31', 'chin30'], ['30', 'chin30'], ['27', 'silk27'], ['26', 'cedar26'], ['23', 'veil23'],
+])
+export const studyFolder = studyFolders.get(revision) ?? 'glass33'
+export const legacyModel = studyFolder === 'veil23'
+const cedarModel = studyFolder === 'cedar26'
+const helixEyes = studyFolder === 'silvertip39' || studyFolder === 'helix38'
 const glassEyes = helixEyes || studyFolder === 'glass33'
 const fullCoat = studyFolder === 'chin30' || studyFolder === 'lace32' || glassEyes
 const modelUrl = import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : `models/companion-${studyFolder}.glb`)

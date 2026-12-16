@@ -1,0 +1,18 @@
+{
+  "moved": 50748,
+  "coat_strands": 509091,
+  "skin_and_mesh_signature": "2cb151f4c179022a67767b49f0068843faaa88fda0c7757fb5de5e233ec3fadf",
+  "primary_position_sha256": "49fe0629532b7a323173a2946e2c4a3b6b8c8eb6e3cdadb2bb6d5f2677dc196f",
+  "fixed_roots_and_tangents": true,
+  "unchanged_color": true,
+  "tip_displacement_mm_p10_p50_p95_max": [
+    0.7875554740428925,
+    4.935554027557373,
+    16.837334156036373,
+    32.86326599121094
+  ],
+  "edge_ratios": [
+    0.6301108598709106,
+    1.3799506425857544
+  ]
+}

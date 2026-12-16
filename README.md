@@ -16,6 +16,27 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十九版 · 脸颊与围脖
+
+[拖动对照第 38、39 版](https://yty25.github.io/cat-companion/studies/silvertip39/) · [下巴特写](https://yty25.github.io/cat-companion/studies/silvertip39/?angle=ruff&focus=chin#compare) · [旋转看脸](https://yty25.github.io/cat-companion/?view=face&v=39) · [下载 Blender 工程](https://github.com/yty25/cat-companion/releases/tag/silvertip39) · [文件校验值](source/silvertip39/SHA256SUMS)
+
+第 39 版让颊毛顺着下颌向两侧分开，收短部分胸毛，露出更多棕色肩毛。正面、围脖和放松表情都能在相同的机位和光线下与第 38 版对照。两份工程都保留站姿，放松表情工程含 30 根试摆骨骼。[可旋转版本](source/silvertip39/web39/README.md)用 36,600 张透明毛片，近看细毛请以 Blender 渲染为准。
+
+- [重新梳理](source/silvertip39/gather.py)涉及主毛层 509,091 根毛中的 50,748 根。毛尖位移的中位数为 4.94 毫米。根部和第二个控制点都没移动，毛色、皮肤和权重保持原样。
+- [头颈试摆](source/silvertip39/distance39.json)在 81 个姿势中检查改动毛束及 667 根眼角短毛与皮肤的距离，并检查主毛层的自由段与眼部表面。[放松](source/silvertip39/companion-rest39-groom.json)与[仰头](source/silvertip39/companion-ceiling39-groom.json)场景也单独检测改动毛束。取样不含毛根至第二个控制点的首段、毛发半径和连续运动。
+- 母版还没有全身动画绑定。眼睑支持部分放松，完整眨眼尚待制作。
+
+### 重建第 39 版
+
+将[第 38 版中性母版](https://github.com/yty25/cat-companion/releases/download/helix38/companion-helix38.blend)放到仓库根目录。以下命令适用于 Blender 4.5.17 LTS，生成的两份工程位于 `source/silvertip39/`。打开后按 F12 可看完整毛发。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-helix38.blend --python-exit-code 1 -P source/silvertip39/build.py
+cd source/silvertip39
+SAVE=1 NO_RENDER=1 blender -b --factory-startup --disable-autoexec companion-silvertip39.blend --python-exit-code 1 -P rest.py
+blender -b --factory-startup --disable-autoexec companion-rest39.blend --python-exit-code 1 -P rest-check.py -P guards.py
+```
+
 ## 第三十八版 · 耳廓与脸纹
 
 [旋转看脸](https://yty25.github.io/cat-companion/?view=face&v=38) · [与第 37 版同机位对照](https://yty25.github.io/cat-companion/studies/helix38/) · [放松表情](https://yty25.github.io/cat-companion/studies/helix38/?angle=rest#compare) · [Blender 工程](https://github.com/yty25/cat-companion/releases/tag/helix38) · [文件校验值](source/helix38/SHA256SUMS)

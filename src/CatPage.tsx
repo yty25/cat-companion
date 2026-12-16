@@ -6,8 +6,8 @@ import './cat.css'
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
 const posterUrl = import.meta.env.BASE_URL + (legacyModel
   ? (openPortrait ? 'studies/veil23/after-front.webp?v=23' : 'models/cat-companion.png?v=23')
-  : studyFolder === 'helix38'
-    ? (openPortrait ? 'studies/helix38/new-front.webp' : 'models/companion-helix38.webp')
+  : studyFolder === 'silvertip39' || studyFolder === 'helix38'
+    ? (openPortrait ? `studies/${studyFolder}/new-front.webp` : `models/companion-${studyFolder}.webp`)
     : `studies/${studyFolder}/${openPortrait ? 'front' : 'standing'}.webp`)
 const looks = [
   { name: 'left', label: '看左' },
@@ -180,6 +180,8 @@ export default function CatPage() {
     </div>
     <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
     <p className="cat-room-note">
+      <a href={import.meta.env.BASE_URL + 'studies/silvertip39/'}>第 39 版 · 脸颊与围脖</a>
+      <br />
       <a href={import.meta.env.BASE_URL + 'studies/helix38/'}>第 38 版 · 耳廓与脸纹</a>
       <br />
       <a href={import.meta.env.BASE_URL + 'studies/glint37/'}>第 37 版 · 泪线与虹膜</a>
