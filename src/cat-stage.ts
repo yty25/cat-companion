@@ -1,5 +1,5 @@
 import {
-  AgXToneMapping, Box3, Color, DirectionalLight, DynamicDrawUsage, FrontSide, Group,
+  AgXToneMapping, Box3, ClampToEdgeWrapping, Color, DirectionalLight, DynamicDrawUsage, FrontSide, Group,
   HemisphereLight, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry,
   Scene, Texture, TextureLoader, Vector3, WebGLRenderer, type Material, type Object3D,
 } from 'three'
@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=13'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=14'
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -17,6 +17,27 @@ function layerCoat(mesh: Mesh) {
   const index = geometry.index
   if (!index || index.count % 12 !== 0) return
   material.forceSinglePass = true
+  // At grazing angles a minified hair ribbon can sample both its root
+  // and its tip. Preserve lengthwise detail and taper the edges in UVs.
+  if ("map" in material && material.map instanceof Texture) {
+    material.map.anisotropy = 4
+    material.map.wrapS = material.map.wrapT = ClampToEdgeWrapping
+    material.map.needsUpdate = true
+  }
+
+  material.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <alphatest_fragment>', `
+      #ifdef USE_MAP
+        float edgeWidth = 0.17 + 0.14 * vMapUv.y;
+        float edgeDist = min(vMapUv.x, 1.0 - vMapUv.x);
+        float width = smoothstep(0., edgeWidth, edgeDist);
+        float root = smoothstep(0., .14, vMapUv.y);
+        float taper = 1. - smoothstep(.53, 1., vMapUv.y);
+        diffuseColor.a = min(1., diffuseColor.a * (1.23 * width * root * taper));
+      #endif
+      #include <alphatest_fragment>
+    `)
+  }
   index.setUsage(DynamicDrawUsage)
   const points = geometry.getAttribute('position')
   const original = index.array.slice()
@@ -104,25 +125,33 @@ function addCornealReflection(material: Material, daylight: { value: number }) {
                   + vec2(-0.069 * eyeSign - 0.014, -0.012 + 0.006 * eyeSign);
         vec3 cornea = normalize(vec3(dome, sqrt(max(0.04, 1.016064 - dot(dome, dome)))));
         vec3 sight = normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz);
-        vec3 reflected = normalize(reflect(-sight, cornea) + vec3(0.03435 * eyeSign, 0.0, 0.0));
-        vec3 pane = normalize(vec3(-0.206, 0.241, 1.0));
-        vec3 rightward = normalize(cross(vec3(0.0, 1.0, 0.0), pane));
-        vec2 offset = vec2(dot(reflected, rightward), dot(reflected, cross(pane, rightward)));
-        float visible = smoothstep(0.60, 0.94, dot(reflected, pane))
-                      * smoothstep(0.15, 0.72, dot(sight, cornea));
-        vec2 halfSize = vec2(0.089, 0.049);
-        vec2 blur = vec2(0.021) + 0.47 * fwidth(offset);
-        vec2 edge = 1.0 - smoothstep(halfSize - blur, halfSize + blur, abs(offset));
-        vec2 halo = offset / vec2(0.46, 0.22);
-        vec2 spark = (offset + vec2(0.196, 0.028)) / (vec2(0.033, 0.037) + 0.28 * fwidth(offset));
-        float glint = 2.65 * edge.x * edge.y + 1.14 * exp(-dot(spark, spark));
-        vec2 bar = (offset - vec2(0.245, 0.073)) / vec2(0.029, 0.158);
-        glint += 0.026 * exp(-dot(bar, bar));
-        vec2 distant = (offset - vec2(0.739, -0.189)) / (vec2(0.045, 0.042) + 0.26 * fwidth(offset));
-        vec2 upright = (offset - vec2(-0.225, 0.174)) / vec2(0.032, 0.185);
-        glint += 0.196 * exp(-dot(distant,distant)) + 0.059 * exp(-dot(upright,upright));
-        float sky = 0.005 * smoothstep(-0.11, 0.66, reflected.y);
-        outgoingLight += vec3(0.88, 0.95, 1.0) * (visible * (glint + 0.008 * exp(-dot(halo, halo))) + sky);
+        // Trace the view reflection to the three nearby panels. Blender's
+        // (x,y,z) becomes glTF (x,z,-y). Use eye-relative positions to
+        // avoid the offset applied when the model is fitted to the canvas.
+        vec3 ray = reflect(-sight, cornea);
+        vec3 origin = vec3(.0193 * eyeSign, .2758, .2361) + .01008 * cornea;
+        float visible = smoothstep(.13,.36,ray.z) * smoothstep(.12,.68,dot(sight,cornea));
+        vec3 travel = ray / max(.12,ray.z);
+        vec2 key = origin.xy + travel.xy * (.858-origin.z) - vec2(-.149,.482);
+        vec2 second = origin.xy + travel.xy * (.867-origin.z) - vec2(-.261,.507);
+        vec2 lamp = origin.xy + travel.xy * (.808-origin.z) - vec2(.075,.459);
+        vec2 side = origin.xy + travel.xy * (.961-origin.z) - vec2(.501,.397);
+        vec2 pane = origin.xy + travel.xy * (.953-origin.z) - vec2(-.126,.602);
+        // Smooth these tiny reflections at phone resolutions. The falloff
+        // models the convex, moist surface outside the flatter central iris.
+        vec2 blur = .36 * fwidth(key);
+        vec2 bright = key / (vec2(.044,.030) + blur);
+        vec2 reveal = second / (vec2(.021,.023) + blur);
+        vec2 warm = lamp / (vec2(.022,.019) + blur);
+        vec2 right = side / (vec2(.025,.038) + blur);
+        vec2 sky = 1.0 - smoothstep(vec2(.236,.137), vec2(.334,.207), abs(pane));
+        float direct = 2.64 / (1.0 + pow(length(bright),5.0));
+        direct += .98 / (1.0 + pow(length(reveal),5.0));
+        float bounce = .66 / (1.0 + pow(length(warm),5.0));
+        float other = .151 * exp(-dot(right,right));
+        vec3 room = vec3(1.,.95,.89) * (direct + .019 * sky.x * sky.y);
+        room += vec3(1.,.878,.749) * bounce + vec3(.9,.96,1.) * other;
+        outgoingLight += visible * room + vec3(.0026,.0031,.0034) * smoothstep(-.16,.51,ray.y);
       #endif
       #include <opaque_fragment>
     `)
@@ -135,7 +164,7 @@ function addCornealReflection(material: Material, daylight: { value: number }) {
 function softenWhiskers(material: Material) {
   if (material.name !== 'vibrissae') return
   material.transparent = true
-  material.opacity = .65
+  material.opacity = .59
   material.side = FrontSide
   material.depthWrite = false
   material.onBeforeCompile = shader => {
@@ -143,7 +172,7 @@ function softenWhiskers(material: Material) {
       #include <begin_vertex>
       float distanceToHair = -(modelViewMatrix * vec4(position, 1.0)).z;
       float span = distanceToHair / projectionMatrix[1][1];
-      transformed += objectNormal * min(0.00016, 0.00126 * span);
+      transformed += objectNormal * min(0.000135, 0.00106 * span);
     `)
   }
 }
@@ -182,7 +211,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const cat = new Group()
   const daylight = { value: 0 }
   const upperLids: { weights: number[], index: number }[] = []
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=13', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=14', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({

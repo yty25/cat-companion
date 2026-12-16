@@ -1,0 +1,34 @@
+{
+  "curious": {
+    "head_roll": -20,
+    "head_pitch": -14,
+    "neck_pitch": -9,
+    "cage_intersections": 0,
+    "smooth_intersections": 0
+  },
+  "lift": {
+    "head_roll": 1.5,
+    "head_pitch": -14,
+    "neck_pitch": -8,
+    "cage_intersections": 0,
+    "smooth_intersections": 0
+  },
+  "door": {
+    "head_roll": 15.7,
+    "head_pitch": -15.5,
+    "head_yaw": 2.0,
+    "neck_pitch": -8.5,
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "daylight": 0.324
+  },
+  "sofa": {
+    "head_roll": 25.7,
+    "head_pitch": -14.3,
+    "head_yaw": -4.4,
+    "neck_pitch": -8.0,
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "daylight": -0.69
+  }
+}

@@ -16,6 +16,18 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第十四版眼神与毛流
+
+[转动模型](https://yty25.github.io/cat-companion/?view=face&v=14) · [第十三、十四版双眼对照](https://yty25.github.io/cat-companion/studies/gaze14/?angle=eyes&version=split) · [换灯观察](https://yty25.github.io/cat-companion/studies/gaze14/#light) · [歪头和抬头](https://yty25.github.io/cat-companion/studies/gaze14/#lift) · [下载 Blender 工程](https://github.com/yty25/cat-companion/raw/refs/heads/main/source/companion-gaze14.blend)
+
+上眼睑稍微落下，两眼露出的蓝灰色虹膜宽度不同。下巴中央更圆，眉须和胡须弧度各异，耳根、额头白斑和颈毛分成了长短不同的毛束。对照页可切换九个角度和局部。三张换灯特写使用同一机位、曝光、姿态和瞳孔，只移动场景主灯。
+
+用 Blender 4.5 LTS 打开工程，按 F12 查看 Cycles 渲染。选中 Feline skin，分别调整形态键 Relax.L、Relax.R 放松眼睑。同侧的眉须会跟着移动。自定义属性 Daylight 控制瞳孔大小，−1 为暗光，0 为平视，1 为日光。这个属性独立于场景灯。角膜反射由灯光带动的反射面和按视线计算的小光源高光共同形成。
+
+网页端使用 36,600 张毛发面片，并把眼睑与眉须的变化合并为一组。Blender 母版有 546,291 根毛发曲线。站姿和侧面尺寸按照片估计，皮肤保留骨骼权重。已检查小幅屈伸和头部姿态，测试骨架未保存在工程中。尚未完成整套骨架、完整眨眼和动作。
+
+[灯位联动](source/gaze14-reflection.json) · [七组眼睑动作](source/gaze14-lids.json) · [鼻口与须根](source/gaze14-distances.json) · [眼球与角膜](source/gaze14-eyes.json) · [抬头和歪头](source/gaze14-poses.json) · [身体与耳朵](source/gaze14-check.json)
+
 ## 第十三版下巴与须垫
 
 [互动近景](https://yty25.github.io/cat-companion/?view=face&v=13) · [抬头对照](https://yty25.github.io/cat-companion/studies/jaw13/?angle=lift&version=split) · [暖光肖像](https://yty25.github.io/cat-companion/studies/jaw13/portrait.webp) · [Blender 工程](source/companion-jaw13.blend)

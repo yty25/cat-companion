@@ -4,7 +4,7 @@ import { createCatStage } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
-const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/jaw13/after-front.webp?v=13' : 'models/cat-companion.png?v=13')
+const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/gaze14/after-front.webp?v=14' : 'models/cat-companion.png?v=14')
 const expressions = [
   { name: 'level', label: '平视' },
   { name: 'relax', label: '放松' },
@@ -137,9 +137,9 @@ export default function CatPage() {
     </div>
     <p id={instructions} className="cat-room-hint">日光和暗光调节瞳孔。拖动旋转，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
     <p className="cat-room-note">
-      <a href={import.meta.env.BASE_URL + 'studies/jaw13/'}>第十三版下巴对照</a>
+      <a href={import.meta.env.BASE_URL + 'studies/gaze14/'}>第十四版眼神对照</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/jaw13/#lift'}>歪头和抬头</a>
+      <a href={import.meta.env.BASE_URL + 'studies/gaze14/#lift'}>歪头和抬头</a>
       <br />体型按照片估算，互动版简化了毛发。
     </p>
   </section>
