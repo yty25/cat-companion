@@ -1,0 +1,40 @@
+{
+  "R": {
+    "iris_depth_mm": 1.459,
+    "dome": {
+      "sampled_rays": 240,
+      "multiple_openings_deg": [],
+      "radius_mm": [
+        5.6,
+        9.0
+      ]
+    },
+    "iris": {
+      "sampled_rays": 240,
+      "multiple_openings_deg": [],
+      "radius_mm": [
+        5.4,
+        8.9
+      ]
+    }
+  },
+  "L": {
+    "iris_depth_mm": 1.488,
+    "dome": {
+      "sampled_rays": 240,
+      "multiple_openings_deg": [],
+      "radius_mm": [
+        5.3,
+        8.7
+      ]
+    },
+    "iris": {
+      "sampled_rays": 240,
+      "multiple_openings_deg": [],
+      "radius_mm": [
+        5.2,
+        8.5
+      ]
+    }
+  }
+}

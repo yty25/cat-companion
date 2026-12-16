@@ -1,0 +1,66 @@
+{
+  "sha256": "e1dbfc7e6d3a464c6301ac930ac14ec5734030837ab00aa882106d1d9769a175",
+  "reference_sha256": "882702a683692dfeb008f04b47204cbe133358c7ade1ef4d0fd0ce18cbf13feb",
+  "identical_nodes": true,
+  "identical_eye_uv_and_centres": true,
+  "identical_packed_images": 13,
+  "identical_skin_and_whisker_morphs": true,
+  "retained_brow_substitutions": 17,
+  "identical_hair_draw_uvs": true,
+  "hair_ids_sha256": "e4d8854ca1b309a6dfee4f3e2da54725d43208e28f638e94c35fc22722cef558",
+  "changed_meshes": {
+    "Pinna.R": {
+      "count_over_1um": 2505,
+      "peak_mm": 4.996858
+    },
+    "Pinna.L": {
+      "count_over_1um": 2426,
+      "peak_mm": 3.617734
+    },
+    "Nose leather": {
+      "count_over_1um": 1438,
+      "peak_mm": 0.274924
+    },
+    "Tear meniscus.L": {
+      "count_over_1um": 1240,
+      "peak_mm": 0.189135
+    },
+    "Tear meniscus.R": {
+      "count_over_1um": 1240,
+      "peak_mm": 0.23682
+    }
+  },
+  "vertex_pigment": {
+    "Nose leather": {
+      "vertices": 4753,
+      "max_linear_error": 0.0
+    },
+    "Philtrum and lip corners": {
+      "vertices": 1008,
+      "max_linear_error": 0.0
+    }
+  },
+  "tear_morphs": {
+    "Tear meniscus.L": {
+      "vertices": 1250,
+      "max_delta_error_mm": 0.0
+    },
+    "Tear meniscus.R": {
+      "vertices": 1250,
+      "max_delta_error_mm": 0.0
+    }
+  },
+  "cards": {
+    "total": 33079,
+    "tinted": 1409,
+    "moved_over_1um": 1460,
+    "max_mm": 5.98659
+  },
+  "ear_cards": {
+    "total": 3521,
+    "tinted": 0,
+    "moved_over_1um": 2552,
+    "max_mm": 5.291836
+  },
+  "bytes_vs_glass33": 60276
+}

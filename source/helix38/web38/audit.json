@@ -1,0 +1,69 @@
+{
+  "file": "companion-helix38.glb",
+  "sha256": "e1dbfc7e6d3a464c6301ac930ac14ec5734030837ab00aa882106d1d9769a175",
+  "bytes": 25092224,
+  "triangles": 256704,
+  "relax_peak_mm": {
+    "Feline skin": 3.687687,
+    "Mystacial and brow whiskers": 0.70822,
+    "Tear meniscus.L": 0.176356,
+    "Tear meniscus.R": 0.149211,
+    "Web coat": 4.105588
+  },
+  "embedded_dimensions": {
+    "portrait-mask.png": [
+      1024,
+      920
+    ],
+    "saddle-fit.png": [
+      2048,
+      1024
+    ],
+    "fore-left.jpg": [
+      768,
+      512
+    ],
+    "stockings.jpg": [
+      768,
+      512
+    ],
+    "hind-left.jpg": [
+      768,
+      512
+    ],
+    "fore-right.jpg": [
+      768,
+      512
+    ],
+    "hind-right.jpg": [
+      768,
+      512
+    ],
+    "brush.jpg": [
+      768,
+      512
+    ],
+    "eye-R.png": [
+      768,
+      768
+    ],
+    "pinna-right.png": [
+      340,
+      360
+    ],
+    "eye-L.png": [
+      768,
+      768
+    ],
+    "pinna-left.png": [
+      340,
+      360
+    ],
+    "strand.png": [
+      128,
+      256
+    ]
+  },
+  "exact_packed_images": 13,
+  "external_uris": 0
+}

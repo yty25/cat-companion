@@ -1,0 +1,18 @@
+{
+  "tinted": 8197,
+  "coat_strands": 509091,
+  "skin_and_mesh_signature": "da40be2251db930edb91e39ecfd28770571ee5e42981923215cbfa3131a59338",
+  "primary_position_sha256": "01acfdb603a0e220606e1974a0237a4e1b7acc946a984940e7b78ced6f0fc69d",
+  "ears": {
+    "L": {
+      "curves": 18600,
+      "adjusted": 16278,
+      "max_raw_tip_mm": 4.128110129386187
+    },
+    "R": {
+      "curves": 18600,
+      "adjusted": 17356,
+      "max_raw_tip_mm": 6.079604383558035
+    }
+  }
+}

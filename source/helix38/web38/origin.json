@@ -1,0 +1,20 @@
+{
+  "master": "companion-helix38.blend",
+  "master_sha256": "c1fe663b3049c942db08ea724a7e7b5340183e499070a7f543dfa99fba805c1f",
+  "blender": "4.5.17 LTS",
+  "body_curves": 509091,
+  "all_curves": 546291,
+  "sampled_cards": 36600,
+  "neck_checked": 2384,
+  "neck_f32_sha256": "e1095a6b2b37df7696584685318a8ddbbe1c9f212bbece0d080b3ee89636567e",
+  "iris_nodes_verified": 383,
+  "source_signature": "870419741a1caeb35e83ab90c1ed6df8b30702623754b4d2b3eae0b7566de9e2",
+  "reference_version": 33,
+  "moved_body_strands": 35605,
+  "tinted_body_strands": 41601,
+  "stable_body_roots": true,
+  "source_tear_drivers": 8,
+  "replaced_short_cards": 17,
+  "retained_slots": 36583,
+  "max_root_offset_mm": 3.541
+}

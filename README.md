@@ -16,6 +16,29 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十八版 · 耳廓与脸纹
+
+[旋转看脸](https://yty25.github.io/cat-companion/?view=face&v=38) · [与第 37 版同机位对照](https://yty25.github.io/cat-companion/studies/helix38/) · [放松表情](https://yty25.github.io/cat-companion/studies/helix38/?angle=rest#compare) · [Blender 工程](https://github.com/yty25/cat-companion/releases/tag/helix38) · [文件校验值](source/helix38/SHA256SUMS)
+
+正面和斜侧沿用上一版的灯光、姿势和机位。放松场景也调整了两耳的朝向。[网页轻量版](source/helix38/web38/README.md)用 36,600 束透明毛片和实时眼睛材质，细节请看 Blender 渲染。[旧版可旋转模型](https://yty25.github.io/cat-companion/?view=face&v=33)仍可单独打开。
+
+- [耳廓](source/helix38/helix38.py)的两侧弧度和高度分别调整，按原有表面坐标重定位耳毛。耳尖沿竖直方向降低约 2.16 与 3.57 毫米。保留皮肤、权重和耳根下方的网格。
+- [脸纹](source/helix38/dye.py)沿额心与颧部的毛束调整了 8,197 根毛的颜色。主毛层 509,091 根毛的位置和长度保持不变。
+- [耳朵试摆](source/helix38/companion-helix38-ears.json)检查初始状态、九组独立旋转及回正，另查[放松](source/helix38/companion-rest38-ears.json)和[抬头](source/helix38/companion-ceiling38-ears.json)。[81 组头颈试摆](source/helix38/distance38.json)沿用上版 667 根眼角短毛的皮肤距离复核和全主毛层自由段对眼部的检测。取样不含首段、发丝半径或连续运动。
+- 两份工程皆为站姿，放松工程附 30 根试摆骨骼，完整眨眼与动画绑定仍需制作。
+
+### 重建第 38 版
+
+将[第 37 版中性母版](https://github.com/yty25/cat-companion/releases/download/glint37/companion-glint37.blend)放在仓库根目录。以下命令在 Blender 4.5.17 LTS 中验证，结果写入 `source/helix38/`。按 F12 渲染完整毛发。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-glint37.blend --python-exit-code 1 -P source/helix38/build.py
+cd source/helix38
+blender -b --factory-startup --disable-autoexec companion-helix38.blend --python-exit-code 1 -P ears_check.py
+SAVE=1 NO_RENDER=1 blender -b --factory-startup --disable-autoexec companion-helix38.blend --python-exit-code 1 -P rest.py
+blender -b --factory-startup --disable-autoexec companion-rest38.blend --python-exit-code 1 -P rest-check.py -P tear_check.py -P lids.py -P ears_check.py
+```
+
 ## 第三十七版 · 泪线与虹膜
 
 [正面窗光](https://yty25.github.io/cat-companion/studies/glint37/) · [窗光侧移](https://yty25.github.io/cat-companion/studies/glint37/?angle=shift&focus=right#compare) · [放松表情](https://yty25.github.io/cat-companion/studies/glint37/rest.webp) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/glint37/companion-glint37.blend) · [放松表情工程](https://github.com/yty25/cat-companion/releases/download/glint37/companion-rest37.blend) · [校验值](source/glint37/SHA256SUMS)

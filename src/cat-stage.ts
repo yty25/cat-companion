@@ -10,8 +10,9 @@ const fieldOfView = 24
 const revision = new URLSearchParams(window.location.search).get('v')
 export const legacyModel = revision === '23'
 const cedarModel = revision === '26'
-export const studyFolder = legacyModel ? 'veil23' : cedarModel ? 'cedar26' : revision === '27' ? 'silk27' : revision === '30' || revision === '31' ? 'chin30' : revision === '32' ? 'lace32' : 'glass33'
-const glassEyes = studyFolder === 'glass33'
+const helixEyes = !revision || revision === '38'
+export const studyFolder = helixEyes ? 'helix38' : legacyModel ? 'veil23' : cedarModel ? 'cedar26' : revision === '27' ? 'silk27' : revision === '30' || revision === '31' ? 'chin30' : revision === '32' ? 'lace32' : 'glass33'
+const glassEyes = helixEyes || studyFolder === 'glass33'
 const fullCoat = studyFolder === 'chin30' || studyFolder === 'lace32' || glassEyes
 const modelUrl = import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : `models/companion-${studyFolder}.glb`)
 
@@ -127,6 +128,7 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
     if (!legacyModel && !cedarModel) shader.defines = { ...shader.defines, SILK_EYES: 1 }
     if (fullCoat) shader.defines = { ...shader.defines, CHIN_EYES: 1 }
     if (studyFolder === 'lace32' || glassEyes) shader.defines = { ...shader.defines, LACE_EYES: 1 }
+    if (helixEyes) shader.defines = { ...shader.defines, HELIX_EYES: 1 }
     if (glassEyes) shader.defines = { ...shader.defines, GLASS_EYES: 1 }
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
     shader.uniforms.daylight = daylight
@@ -213,6 +215,13 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
         room += vec3(1.,.878,.749) * bounce + vec3(.9,.96,1.) * other;
         #ifdef CEDAR_EYES
           // The window divider lives in reflected light space, not on the iris texture.
+          #ifdef HELIX_EYES
+            // A sill and a partially drawn curtain cross the window in reflection
+            // space. Keep the smaller, warm lamp reflection independent.
+            float sill = smoothstep(-.86, -.44, bright.y - .09 * bright.x);
+            float drape = smoothstep(-.97, -.61, bright.x + .055 * sin(4. * bright.y));
+            room -= vec3(.888,.934,1.) * direct * (.53 * (1. - sill * drape));
+          #endif
           float frame = smoothstep(.035, .182, abs(bright.x + .14 * bright.y + .48));
           #ifdef GLASS_EYES
             // Reflected panels move with the camera. Keep the broad corner dim.
@@ -260,6 +269,11 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
                   float gain = .055 * ridges + .205 * socket * scatter;
                   outgoingLight *= 1. + (.24 * ring + limbus) * (gain - .24);
                   outgoingLight += vec3(.004,.006,.008) * socket * transition;
+                  #ifdef HELIX_EYES
+                    float lowArc = (1. - smoothstep(-.19, .032, film.y))
+                                 * smoothstep(.233,.305,iris) * (1. - smoothstep(.344,.404,iris));
+                    outgoingLight += vec3(.018,.025,.034) * lowArc * (.84 + .16 * ridges);
+                  #endif
                   veil *= .92;
                 #endif
               #endif
