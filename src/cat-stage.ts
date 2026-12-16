@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=14'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=15'
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -124,13 +124,27 @@ function addCornealReflection(material: Material, daylight: { value: number }) {
         vec2 dome = (vMapUv - 0.5) * vec2(1.863, -1.825)
                   + vec2(-0.069 * eyeSign - 0.014, -0.012 + 0.006 * eyeSign);
         vec3 cornea = normalize(vec3(dome, sqrt(max(0.04, 1.016064 - dot(dome, dome)))));
+        // The subtle convex patch in the Blender master is local to each eye.
+        // Its analytic slope fades smoothly out before the eyelid contact ring.
+        vec2 mm = dome * 10.0;
+        vec2 offset = mm - vec2(eyeSign > 0.0 ? .268 : -.55, .12 * eyeSign);
+        float radius = length(mm);
+        float edge = clamp((radius - 3.2) / 2.35, 0.0, 1.0);
+        float width = eyeSign > 0.0 ? 3.54 : 3.93;
+        vec2 square = vec2(1., .946 * .946) * (width * width);
+        float domeLift = (eyeSign > 0.0 ? .129 : .101) * exp(-dot(offset / square, offset));
+        float taper = 1.0 - edge * edge * (3.0 - 2.0 * edge);
+        vec2 slope = 2.0 * taper * offset / square
+                   + 6.0 * edge * (1.0 - edge) * mm / (2.35 * max(.001, radius));
+        vec3 film = normalize(cornea + vec3(cornea.z * domeLift * slope, 0.0));
         vec3 sight = normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz);
         // Trace the view reflection to the three nearby panels. Blender's
         // (x,y,z) becomes glTF (x,z,-y). Use eye-relative positions to
         // avoid the offset applied when the model is fitted to the canvas.
-        vec3 ray = reflect(-sight, cornea);
+        vec3 ray = reflect(-sight, film);
         vec3 origin = vec3(.0193 * eyeSign, .2758, .2361) + .01008 * cornea;
-        float visible = smoothstep(.13,.36,ray.z) * smoothstep(.12,.68,dot(sight,cornea));
+        origin.z += .001 * domeLift * taper;
+        float visible = smoothstep(.13,.36,ray.z) * smoothstep(.12,.68,dot(sight,film));
         vec3 travel = ray / max(.12,ray.z);
         vec2 key = origin.xy + travel.xy * (.858-origin.z) - vec2(-.149,.482);
         vec2 second = origin.xy + travel.xy * (.867-origin.z) - vec2(-.261,.507);
@@ -145,9 +159,9 @@ function addCornealReflection(material: Material, daylight: { value: number }) {
         vec2 warm = lamp / (vec2(.022,.019) + blur);
         vec2 right = side / (vec2(.025,.038) + blur);
         vec2 sky = 1.0 - smoothstep(vec2(.236,.137), vec2(.334,.207), abs(pane));
-        float direct = 2.64 / (1.0 + pow(length(bright),5.0));
-        direct += .98 / (1.0 + pow(length(reveal),5.0));
-        float bounce = .66 / (1.0 + pow(length(warm),5.0));
+        float direct = 2.08 / (1.0 + pow(length(bright),5.0));
+        direct += .78 / (1.0 + pow(length(reveal),5.0));
+        float bounce = .55 / (1.0 + pow(length(warm),5.0));
         float other = .151 * exp(-dot(right,right));
         vec3 room = vec3(1.,.95,.89) * (direct + .019 * sky.x * sky.y);
         room += vec3(1.,.878,.749) * bounce + vec3(.9,.96,1.) * other;
@@ -211,7 +225,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const cat = new Group()
   const daylight = { value: 0 }
   const upperLids: { weights: number[], index: number }[] = []
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=14', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=15', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
@@ -325,9 +339,9 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       syncMotion()
     },
     reset: () => controls.reset(),
-    expression(name: 'level' | 'relax' | 'daylight' | 'dim') {
+    expression(name: 'level' | 'alert' | 'relax' | 'daylight' | 'dim') {
       daylight.value = name === 'daylight' ? 1 : name === 'relax' ? .12 : name === 'dim' ? -1 : 0
-      const fall = name === 'relax' ? 1 : name === 'daylight' ? .15 : name === 'dim' ? .11 : 0
+      const fall = name === 'alert' ? -.175 : name === 'relax' ? 1 : name === 'daylight' ? .15 : name === 'dim' ? .11 : 0
       for (const { weights, index } of upperLids) weights[index] = fall
       render()
     },

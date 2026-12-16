@@ -4,9 +4,10 @@ import { createCatStage } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
-const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/gaze14/after-front.webp?v=14' : 'models/cat-companion.png?v=14')
+const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/detail15/after-front.webp?v=15' : 'models/cat-companion.png?v=15')
 const expressions = [
   { name: 'level', label: '平视' },
+  { name: 'alert', label: '好奇' },
   { name: 'relax', label: '放松' },
   { name: 'daylight', label: '日光' },
   { name: 'dim', label: '暗光' },
@@ -101,6 +102,7 @@ export default function CatPage() {
     <header className="cat-room-title">
       <span className="cat-room-icon" aria-hidden="true"><Cat size={25} strokeWidth={1.65} /></span>
       <h1 id="cat-title">数字猫咪</h1>
+      <a className="cat-room-study" href={import.meta.env.BASE_URL + 'studies/detail15/'}>面部对比 ↗</a>
     </header>
     <div className="cat-room-viewer" data-ready={ready}>
       {!ready && <img className="cat-room-poster" src={posterUrl} alt="数字猫咪的静态预览" />}
@@ -135,11 +137,11 @@ export default function CatPage() {
         减少动态效果
       </label>
     </div>
-    <p id={instructions} className="cat-room-hint">日光和暗光调节瞳孔。拖动旋转，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
+    <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
     <p className="cat-room-note">
-      <a href={import.meta.env.BASE_URL + 'studies/gaze14/'}>第十四版眼神对照</a>
+      <a href={import.meta.env.BASE_URL + 'studies/detail15/#light'}>换灯看眼神</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/gaze14/#lift'}>歪头和抬头</a>
+      <a href={import.meta.env.BASE_URL + 'studies/detail15/#lift'}>歪头和抬头</a>
       <br />体型按照片估算，互动版简化了毛发。
     </p>
   </section>

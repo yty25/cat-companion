@@ -1,0 +1,20 @@
+{
+  "Area": {
+    "panes": 5,
+    "horizontal_change_mm": 21.574,
+    "energy_factor": 0.4,
+    "restored": true
+  },
+  "Area.001": {
+    "panes": 3,
+    "horizontal_change_mm": 21.574,
+    "energy_factor": 0.4,
+    "restored": true
+  },
+  "Ivory card": {
+    "panes": 1,
+    "horizontal_change_mm": 21.574,
+    "energy_factor": 0.4,
+    "restored": true
+  }
+}

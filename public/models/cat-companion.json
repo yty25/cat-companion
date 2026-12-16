@@ -1,20 +1,20 @@
 {
-  "revision": 14,
+  "revision": 15,
   "pose": "neutral standing",
   "weight_kg": 4.5,
   "dimensions": "estimated from photographs; not measured",
-  "source": "Neutral standing cat. Shaped from owner photographs, with asymmetric upper lids, varying iris pigment and tapered whiskers. Native Blender strands and a separate web groom.",
-  "editable_source": "source/companion-gaze14.blend",
+  "source": "Neutral standing cat with individual corneal profiles, adjustable upper lids, ear tufts and groomed chin. Native Blender hairs and a separate web groom.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/detail15/companion-detail15.blend",
   "cage_vertices": 7722,
   "cage_quads": 7558,
   "triangles": 256704,
   "meshes": 33,
   "embedded_images": 13,
-  "bytes": 25079784,
-  "sha256": "0f256d5949a0dacf69a1cd6dc5c727ae2693cc47b49cc802fcaec594409c411b",
+  "bytes": 25077392,
+  "sha256": "8cacdb34265cc0670862ac5b234bf350e5803f5b732b75bde41eb12f97821d08",
   "animations": 0,
   "scene_count": 1,
-  "deformation_check": "source/gaze14-check.json",
+  "deformation_check": "source/detail15/deformation-check.json",
   "limitations": [
     "Photograph-based proportions and inferred side profile",
     "Standing pose. Partial lid closure, no production rig or action clips.",
@@ -30,5 +30,17 @@
   "daylight_range": [
     -1,
     1
+  ],
+  "editable_sha256": "977b1f566f349ea4c699305a920d49045ad715f3e36871b71ce755b7650a2832",
+  "lid_range": [
+    -0.15,
+    1
+  ],
+  "web_presets": [
+    "level",
+    "alert",
+    "relax",
+    "daylight",
+    "dim"
   ]
 }

@@ -16,6 +16,18 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第十五版 · 角膜、鼻口与耳廓
+
+[转动模型](https://yty25.github.io/cat-companion/?view=face&v=15) · [双眼对比](https://yty25.github.io/cat-companion/studies/detail15/?angle=eyes&version=split) · [耳廓对比](https://yty25.github.io/cat-companion/studies/detail15/?angle=ear&version=split) · [抬头和歪头](https://yty25.github.io/cat-companion/studies/detail15/#lift) · [下载 Blender 工程](https://github.com/yty25/cat-companion/releases/download/detail15/companion-detail15.blend)
+
+把第十四、十五版放在同一机位下对照。眼睛近照里能看到，摄影棚地面在瞳孔上留下的横线消失了，窗光仍然跟随灯位。下巴后面的短绒接到胸前领毛，鼻翼略收，鼻梁到粉色鼻头的交界多了一层短绒。耳窝更暗，耳底有向外生长的浅色毛束。
+
+在 Blender 4.5 LTS 中打开 companion-detail15.blend，按 F12 查看 Cycles 渲染。选中 Feline skin，用 Relax.L、Relax.R 单独调整两侧眼睑。−0.15 适合好奇地抬头，0 为平视，1 为放松，眉须会随之移动。自定义属性 Daylight 从 −1 到 1 调节瞳孔大小。网页上可切换平视、好奇、放松、日光、暗光，眼神预设独立于棚灯。
+
+Blender 工程保留 546,291 根毛发曲线，网页用 36,600 张毛发面片。站姿和侧面尺寸按照片估计，网格保留了骨骼权重。测试过小幅屈伸、转耳和头尾动作，测试骨架没有保存在工程里。完整闭眼、眼球追踪和行走控制尚未制作。
+
+[十组眼睑测试](source/detail15/controls/posing.json) · [皮肤和毛根](source/detail15/deformation-check.json) · [鼻翼、唇线和须根](source/detail15/facial-distances.json) · [三种灯位](source/detail15/glints.json) · [工程校验值](source/detail15/SHA256SUMS)
+
 ## 第十四版眼神与毛流
 
 [转动模型](https://yty25.github.io/cat-companion/?view=face&v=14) · [第十三、十四版双眼对照](https://yty25.github.io/cat-companion/studies/gaze14/?angle=eyes&version=split) · [换灯观察](https://yty25.github.io/cat-companion/studies/gaze14/#light) · [歪头和抬头](https://yty25.github.io/cat-companion/studies/gaze14/#lift) · [下载 Blender 工程](https://github.com/yty25/cat-companion/raw/refs/heads/main/source/companion-gaze14.blend)
