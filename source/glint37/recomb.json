@@ -1,0 +1,11 @@
+{
+  "moved": 667,
+  "coat_strands": 509091,
+  "root_uv_mesh_weights_except_tear_shape": "44bc94843a88d736f1fb95535109f558507119e058db8062c960a67bde21f5d4",
+  "tip_motion_mm": [
+    0.3963172733783722,
+    3.349769115447998,
+    5.692358016967773
+  ],
+  "min_cosine": 0.9055805206298828
+}

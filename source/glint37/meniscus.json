@@ -1,0 +1,12 @@
+{
+  "L": {
+    "max_rest_adjustment_mm": 0.18913090527399354,
+    "max_key_travel_mm": 0.21571129463349833,
+    "shortest_interval_mm": 0.16695685884090897
+  },
+  "R": {
+    "max_rest_adjustment_mm": 0.23682951141190894,
+    "max_key_travel_mm": 0.2231682225138571,
+    "shortest_interval_mm": 0.17143022438686062
+  }
+}

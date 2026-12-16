@@ -16,6 +16,29 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十七版 · 泪线与虹膜
+
+[正面窗光](https://yty25.github.io/cat-companion/studies/glint37/) · [窗光侧移](https://yty25.github.io/cat-companion/studies/glint37/?angle=shift&focus=right#compare) · [放松表情](https://yty25.github.io/cat-companion/studies/glint37/rest.webp) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/glint37/companion-glint37.blend) · [放松表情工程](https://github.com/yty25/cat-companion/releases/download/glint37/companion-rest37.blend) · [校验值](source/glint37/SHA256SUMS)
+
+用滑杆对比第 36、37 版的窗框反光和虹膜下缘。每组两版的机位、姿势和照明相同。可旋转的[轻量模型](https://yty25.github.io/cat-companion/?view=face&v=33)仍为第 33 版。
+
+- 角膜反射加入近处窗帘的遮挡，两眼共用同一套光源。蓝灰色虹膜下方的亮弧随瞳孔缩放。[眼部材质](source/glint37/glint.py)
+- 两侧泪线各由 125 个截面组成，每个截面 10 个点。每眼 4 个相对形态键跟随同侧的 `Relax`。在 19 组开合设置下检查截面与眼睑及角膜的接触。[站姿检查](source/glint37/companion-glint37-tear.json) · [放松工程检查](source/glint37/companion-rest37-tear.json)
+- [梳理眼角短毛](source/glint37/fringe.py)时固定了毛根。对 667 根调整过的毛做皮肤距离和线段检查。对主毛层全部 509,091 根毛的自由段，用外包框排除远处线段，再查与眼球、角膜及泪线的相交。[81 个头颈样本](source/glint37/distance37.json) · [8 个姿势](source/glint37/angles.json) · [眼睑反向开合](source/glint37/companion-glint37-lid-check.json)
+
+取样不含首段、发丝半径或发丝之间的碰撞。两份工程都保留站姿，放松工程带临时试摆骨骼。仍需制作完整眨眼并验证连续动作。
+
+### 重建第 37 版
+
+把[第 36 版站姿工程](https://github.com/yty25/cat-companion/releases/download/willow36/companion-willow36.blend)放在仓库根目录。以下命令使用 Blender 4.5.17 LTS，工程和检查结果写入 `source/glint37/`。打开工程后按 F12 渲染完整毛发。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-willow36.blend --python-exit-code 1 -P source/glint37/build.py
+cd source/glint37
+SAVE=1 NO_RENDER=1 blender -b --factory-startup --disable-autoexec companion-glint37.blend --python-exit-code 1 -P rest.py
+blender -b --factory-startup --disable-autoexec companion-rest37.blend --python-exit-code 1 -P rest-check.py -P tear_check.py -P lids.py
+```
+
 ## 第三十六版 · 眉弓与脸颊
 
 [同机位对照](https://yty25.github.io/cat-companion/studies/willow36/) · [斜侧脸颊](https://yty25.github.io/cat-companion/studies/willow36/?angle=cheeks&focus=main#compare) · [放松表情](https://yty25.github.io/cat-companion/studies/willow36/rest.webp) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/willow36/companion-willow36.blend) · [放松表情工程](https://github.com/yty25/cat-companion/releases/download/willow36/companion-rest36.blend) · [校验值](source/willow36/SHA256SUMS)
