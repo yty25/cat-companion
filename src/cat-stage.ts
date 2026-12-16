@@ -1,13 +1,13 @@
 import {
   AgXToneMapping, Box3, ClampToEdgeWrapping, Color, DirectionalLight, DynamicDrawUsage, FrontSide, Group,
   HemisphereLight, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry,
-  Scene, Texture, TextureLoader, Vector3, WebGLRenderer, type Material, type Object3D,
+  Scene, Texture, TextureLoader, Vector2, Vector3, WebGLRenderer, type Material, type Object3D,
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=15'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=16'
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -86,17 +86,21 @@ function layerCoat(mesh: Mesh) {
   }
 }
 
-function addCornealReflection(material: Material, daylight: { value: number }) {
+function addCornealReflection(material: Material, daylight: { value: number }, gaze: { value: Vector2 }) {
   if (!['Iris from portrait L', 'Iris from portrait R'].includes(material.name)) return
   material.onBeforeCompile = shader => {
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
     shader.uniforms.daylight = daylight
+    shader.uniforms.gaze = gaze
     // Same angular pupil radius as the Blender material. Only the pigment
     // moves. The iris rim and the reflected window retain their positions.
     shader.fragmentShader = `
       uniform float eyeSign;
       uniform float daylight;
+      uniform vec2 gaze;
       vec2 irisUv(vec2 uv) {
+        // A glTF texture's vertical axis is opposite to Blender's. Highlights stay on the cornea.
+        uv -= vec2(.080, -.060) * gaze;
         vec2 radial = uv - 0.5;
         float r = length(radial);
         vec2 ray = radial / max(r, 0.00001);
@@ -224,8 +228,9 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
   const daylight = { value: 0 }
+  const gaze = { value: new Vector2() }
   const upperLids: { weights: number[], index: number }[] = []
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=15', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=16', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
@@ -299,7 +304,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     gltf.scene.traverse(object => {
       if (!(object instanceof Mesh)) return
       const materials = Array.isArray(object.material) ? object.material : [object.material]
-      materials.forEach(material => addCornealReflection(material, daylight))
+      materials.forEach(material => addCornealReflection(material, daylight, gaze))
       const index = object.morphTargetDictionary?.Relax
       if (index !== undefined && object.morphTargetInfluences) {
         upperLids.push({ weights: object.morphTargetInfluences, index })
@@ -339,6 +344,10 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       syncMotion()
     },
     reset: () => controls.reset(),
+    look(name: 'left' | 'center' | 'right' | 'up') {
+      gaze.value.set(name === 'left' ? -1 : name === 'right' ? 1 : 0, name === 'up' ? 1 : 0)
+      render()
+    },
     expression(name: 'level' | 'alert' | 'relax' | 'daylight' | 'dim') {
       daylight.value = name === 'daylight' ? 1 : name === 'relax' ? .12 : name === 'dim' ? -1 : 0
       const fall = name === 'alert' ? -.175 : name === 'relax' ? 1 : name === 'daylight' ? .15 : name === 'dim' ? .11 : 0

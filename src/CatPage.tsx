@@ -4,7 +4,14 @@ import { createCatStage } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
-const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/detail15/after-front.webp?v=15' : 'models/cat-companion.png?v=15')
+const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/profile16/after-front.webp?v=16' : 'models/cat-companion.png?v=16')
+const looks = [
+  { name: 'left', label: '看左' },
+  { name: 'center', label: '正前' },
+  { name: 'right', label: '看右' },
+  { name: 'up', label: '看上' },
+] as const
+type Look = typeof looks[number]['name']
 const expressions = [
   { name: 'level', label: '平视' },
   { name: 'alert', label: '好奇' },
@@ -24,6 +31,7 @@ export default function CatPage() {
   const instructions = useId()
   const [attempt, setAttempt] = useState(0)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [look, setLook] = useState<Look>('center')
   const [expression, setExpression] = useState<Expression>('level')
   const [reducedBySystem, setReducedBySystem] = useState(() => window.matchMedia(motionPreference).matches)
   const [reducedByChoice, setReducedByChoice] = useState<boolean | null>(null)
@@ -51,7 +59,8 @@ export default function CatPage() {
       stage.current = createCatStage(element, () => {
         if (contextLost) return
         if (expression !== 'level') stage.current?.expression(expression)
-        if (openPortrait || expression !== 'level') stage.current?.portrait()
+        if (look !== 'center') stage.current?.look(look)
+        if (openPortrait || look !== 'center' || expression !== 'level') stage.current?.portrait()
         setStatus('ready')
       }, onError)
     } catch {
@@ -87,6 +96,14 @@ export default function CatPage() {
     setExpression(name)
   }
 
+  function selectLook(name: Look) {
+    const view = stage.current
+    if (!ready || !view) return
+    view.look(name)
+    view.portrait()
+    setLook(name)
+  }
+
   function handleExpressionKeys(event: KeyboardEvent<HTMLDivElement>) {
     if (!ready || !(event.target instanceof HTMLButtonElement)) return
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
@@ -102,7 +119,7 @@ export default function CatPage() {
     <header className="cat-room-title">
       <span className="cat-room-icon" aria-hidden="true"><Cat size={25} strokeWidth={1.65} /></span>
       <h1 id="cat-title">数字猫咪</h1>
-      <a className="cat-room-study" href={import.meta.env.BASE_URL + 'studies/detail15/'}>面部对比 ↗</a>
+      <a className="cat-room-study" href={import.meta.env.BASE_URL + 'studies/profile16/'}>面部对比 ↗</a>
     </header>
     <div className="cat-room-viewer" data-ready={ready}>
       {!ready && <img className="cat-room-poster" src={posterUrl} alt="数字猫咪的静态预览" />}
@@ -132,6 +149,13 @@ export default function CatPage() {
             aria-pressed={expression === name} onClick={() => selectExpression(name)}>{label}</button>
         )}
       </div>
+      <div className="cat-room-expressions cat-room-gaze" role="group" aria-label="选择视线方向并查看脸部近景" onKeyDown={handleExpressionKeys}>
+        <span aria-hidden="true">视线</span>
+        {looks.map(({ name, label }) =>
+          <button type="button" key={name} className="gaze-option" data-look={name} disabled={!ready}
+            aria-pressed={look === name} onClick={() => selectLook(name)}>{label}</button>
+        )}
+      </div>
       <label className="cat-room-motion">
         <input type="checkbox" checked={reducedMotion} onChange={event => setReducedByChoice(event.target.checked)} />
         减少动态效果
@@ -139,9 +163,15 @@ export default function CatPage() {
     </div>
     <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
     <p className="cat-room-note">
-      <a href={import.meta.env.BASE_URL + 'studies/detail15/#light'}>换灯看眼神</a>
+      <a href={import.meta.env.BASE_URL + 'studies/profile16/#light'}>换灯看眼神</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/detail15/#lift'}>歪头和抬头</a>
+      <a href={import.meta.env.BASE_URL + 'studies/profile16/#lift'}>歪头和抬头</a>
+      {' · '}
+      <a href={import.meta.env.BASE_URL + 'studies/profile16/?angle=upward&version=split'}>仰头对比</a>
+      {' · '}
+      <a href={import.meta.env.BASE_URL + 'studies/profile16/#gaze'}>视线特写</a>
+      {' · '}
+      <a href={import.meta.env.BASE_URL + 'studies/profile16/#ceiling'}>室内仰头</a>
       <br />体型按照片估算，互动版简化了毛发。
     </p>
   </section>

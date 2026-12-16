@@ -290,3 +290,27 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Keep the gaze and eyelid controls together, even with a large text size. */
+@media (min-width: 720px) and (min-height: 541px) {
+  .cat-room-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .cat-room-expressions {
+    width: 100%;
+    max-width: none;
+  }
+  .cat-room-actions { grid-area: 2 / 1; }
+  .cat-room-motion { grid-area: 2 / 2; justify-self: end; }
+}
+@media (min-width: 541px) and (max-width: 719px) and (min-height: 541px) {
+  .cat-room-expressions {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+@media (min-width: 720px) and (max-width: 816px) {
+  .cat-room-expressions > span { display: none; }
+  .cat-room .cat-room-expressions button { padding-inline: 4px; }
+}

@@ -1,0 +1,342 @@
+{
+  "L-0.15_R-0.15": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 0.5192,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 6.2,
+        "upper_centre_mm": 6.4,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 6.1,
+        "upper_centre_mm": 6.3,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 0.6214,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 6.2,
+        "upper_centre_mm": 7.0,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 6.1,
+        "upper_centre_mm": 6.9,
+        "lower_centre_mm": 7.2
+      }
+    }
+  },
+  "L-0.15_R0.25": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 0.5192,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 6.2,
+        "upper_centre_mm": 6.4,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 6.1,
+        "upper_centre_mm": 6.3,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 1.0338,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 5.3,
+        "upper_centre_mm": 5.6,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 5.1,
+        "upper_centre_mm": 5.5,
+        "lower_centre_mm": 7.2
+      }
+    }
+  },
+  "L0.60_R-0.15": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 2.0738,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 4.0,
+        "upper_centre_mm": 4.0,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 3.7,
+        "upper_centre_mm": 3.7,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 0.6214,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 6.2,
+        "upper_centre_mm": 7.0,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 6.1,
+        "upper_centre_mm": 6.9,
+        "lower_centre_mm": 7.2
+      }
+    }
+  },
+  "L1.00_R1.00": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 3.4547,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 2.6,
+        "upper_centre_mm": 2.6,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 2.3,
+        "upper_centre_mm": 2.3,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 4.126,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 2.7,
+        "upper_centre_mm": 2.8,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 2.4,
+        "upper_centre_mm": 2.4,
+        "lower_centre_mm": 7.2
+      }
+    }
+  },
+  "L0.50_R0.50": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 1.7284,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 4.3,
+        "upper_centre_mm": 4.3,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 4.0,
+        "upper_centre_mm": 4.1,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 2.0657,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 4.5,
+        "upper_centre_mm": 4.7,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 4.3,
+        "upper_centre_mm": 4.4,
+        "lower_centre_mm": 7.2
+      }
+    }
+  },
+  "L0.25_R0.75": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 0.8646,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 5.1,
+        "upper_centre_mm": 5.1,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 4.9,
+        "upper_centre_mm": 5.0,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 3.0964,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 3.7,
+        "upper_centre_mm": 3.7,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 3.3,
+        "upper_centre_mm": 3.4,
+        "lower_centre_mm": 7.2
+      }
+    }
+  },
+  "L0.75_R0.25": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 2.5917,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 3.5,
+        "upper_centre_mm": 3.5,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 3.1,
+        "upper_centre_mm": 3.1,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 1.0338,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 5.3,
+        "upper_centre_mm": 5.6,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 5.1,
+        "upper_centre_mm": 5.5,
+        "lower_centre_mm": 7.2
+      }
+    }
+  },
+  "L1.00_R0.00": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 3.4547,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 2.6,
+        "upper_centre_mm": 2.6,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 2.3,
+        "upper_centre_mm": 2.3,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 0.0,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 5.9,
+        "upper_centre_mm": 6.5,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 5.8,
+        "upper_centre_mm": 6.4,
+        "lower_centre_mm": 7.2
+      }
+    }
+  },
+  "L0.00_R1.00": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 0.0,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 5.8,
+        "upper_centre_mm": 5.9,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 5.7,
+        "upper_centre_mm": 5.8,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 4.126,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 2.7,
+        "upper_centre_mm": 2.8,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 2.4,
+        "upper_centre_mm": 2.4,
+        "lower_centre_mm": 7.2
+      }
+    }
+  },
+  "L0.00_R0.00": {
+    "cage_intersections": 0,
+    "smooth_intersections": 0,
+    "L": {
+      "max_hair_motion_mm": 0.0,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 5.8,
+        "upper_centre_mm": 5.9,
+        "lower_centre_mm": 7.1
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 5.7,
+        "upper_centre_mm": 5.8,
+        "lower_centre_mm": 7.0
+      }
+    },
+    "R": {
+      "max_hair_motion_mm": 0.0,
+      "dome": {
+        "gaps": 0,
+        "min_mm": 5.9,
+        "upper_centre_mm": 6.5,
+        "lower_centre_mm": 7.3
+      },
+      "iris": {
+        "gaps": 0,
+        "min_mm": 5.8,
+        "upper_centre_mm": 6.4,
+        "lower_centre_mm": 7.2
+      }
+    }
+  }
+}

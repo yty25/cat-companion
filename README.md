@@ -16,6 +16,21 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第十六版 · 鼻尖、须垫与视线
+
+[互动模型](https://yty25.github.io/cat-companion/?view=face&v=16) · [鼻口对比](https://yty25.github.io/cat-companion/studies/profile16/) · [仰头对比](https://yty25.github.io/cat-companion/studies/profile16/?angle=upward&version=split) · [室内灯光](https://yty25.github.io/cat-companion/studies/profile16/#ceiling)
+
+鼻翼略宽，鼻尖下缘更圆。两侧须垫沿脸颊展开，短毛绕着胡须根部分开。下巴的短绒向后收进胸毛。切换网页上的视线方向时，可以保留当前眼睑开度和瞳孔大小。
+
+**两个 Blender 4.5 LTS 工程都能独立打开**，按 F12 查看渲染。
+
+- [站姿模型](https://github.com/yty25/cat-companion/releases/download/profile16/companion-profile16.blend)保留 546,291 根毛发曲线和蒙皮权重，适合继续改形。选中 Feline skin，在自定义属性中调节 GazeX 和 GazeZ，范围为 −1 到 1。正面观察时，正值分别向画面右侧和上方看。Daylight 控制瞳孔大小，形态键 Relax.L 与 Relax.R 控制两侧眼睑。
+- [仰头场景](https://github.com/yty25/cat-companion/releases/download/profile16/companion-ceiling16.blend)另存了 30 根骨骼的测试姿势、室内灯带和约 62° 的俯拍机位。与对比页中 47° 的固定机位分开，方便核对眼神与颏下毛流。
+
+视线通过小幅移动虹膜和瞳孔实现，完整眼球旋转、近物会聚、完全闭眼和行走动画留待后续。身材按照片估算。网页为方便旋转，采用简化的毛发面片。
+
+[视线测试](source/profile16/verify_focus.py) · [仰头测试](source/profile16/raised-check.json) · [鼻口与胡须](source/profile16/facial-distances.json) · [四肢与毛根](source/profile16/deformation-check.json) · [校验值](source/profile16/SHA256SUMS)
+
 ## 第十五版 · 角膜、鼻口与耳廓
 
 [转动模型](https://yty25.github.io/cat-companion/?view=face&v=15) · [双眼对比](https://yty25.github.io/cat-companion/studies/detail15/?angle=eyes&version=split) · [耳廓对比](https://yty25.github.io/cat-companion/studies/detail15/?angle=ear&version=split) · [抬头和歪头](https://yty25.github.io/cat-companion/studies/detail15/#lift) · [下载 Blender 工程](https://github.com/yty25/cat-companion/releases/download/detail15/companion-detail15.blend)
