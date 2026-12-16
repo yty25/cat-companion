@@ -16,9 +16,19 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第十三版下巴与须垫
+
+[互动近景](https://yty25.github.io/cat-companion/?view=face&v=13) · [抬头对照](https://yty25.github.io/cat-companion/studies/jaw13/?angle=lift&version=split) · [暖光肖像](https://yty25.github.io/cat-companion/studies/jaw13/portrait.webp) · [Blender 工程](source/companion-jaw13.blend)
+
+抬头时，短圆的下巴和蓬松的胸前领毛之间有一道浅阴影。本次把下颌前缘略向前推，收短下巴底部的绒毛。两侧须垫的毛发沿着胡须根部向外分开，胡须有不同的弯曲和下垂幅度。可在八个视角拖动比较两版模型。第四种眼神“暗光”会放大瞳孔。光线模式手动调节眼睛，场景灯光保持不变。
+
+工程包含 546,291 根毛发曲线和 7,722 个皮肤控制点。用 Blender 4.5 LTS 打开并按 F12 查看毛发。在 Feline skin 的形态键中调节 Relax.L 和 Relax.R，在自定义属性中调节 Daylight（−1 到 1）。网页互动预览使用 36,600 张毛发面片。模型保留站立姿态和骨骼权重，测试骨架未存入工程。完整闭眼和动作绑定仍待制作。站姿、侧面尺寸按照片估算。
+
+[姿势](source/jaw13-poses.json) · [眼睑](source/jaw13-lids.json) · [虹膜](source/jaw13-eyes.json) · [须根与鼻口](source/jaw13-distances.json) · [皮肤与权重](source/jaw13-check.json)
+
 ## 第十二版鼻口与表情
 
-[转动模型](https://yty25.github.io/cat-companion/?view=face&v=12) · [第十一、十二版鼻口特写](https://yty25.github.io/cat-companion/studies/muzzle12/?angle=muzzle&version=split) · [四种角度和光线](https://yty25.github.io/cat-companion/studies/muzzle12/#lift) · [Blender 工程](source/companion-muzzle12.blend)
+[第十一、十二版鼻口特写](https://yty25.github.io/cat-companion/studies/muzzle12/?angle=muzzle&version=split) · [四种角度和光线](https://yty25.github.io/cat-companion/studies/muzzle12/#lift) · [Blender 工程](source/companion-muzzle12.blend)
 
 按两眼的间距对齐歪头和抬头的照片后，调低鼻头的粉色区域，重塑鼻翼和鼻孔的内弯，缩短嘴角露出的唇线。须垫上的短毛绕过胡须根部，向两侧散开。额头的白毛分出长短不同的几束。七组对照使用同一机位。另有四幅头部姿态渲染和一幅室内暖光肖像。
 
