@@ -1,0 +1,21 @@
+{
+  "study": "Ceiling light",
+  "cage_intersections": 0,
+  "subdivided_intersections": 0,
+  "eye_centres_px": [
+    [
+      711,
+      675
+    ],
+    [
+      983,
+      581
+    ]
+  ],
+  "gaze_X": 0.61,
+  "gaze_Z": -0.36,
+  "Daylight": 0.338,
+  "convergence": 0.64,
+  "pose_bones": 30,
+  "camera_elevation_deg": 61.896
+}

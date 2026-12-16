@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=16'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=17'
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -86,21 +86,24 @@ function layerCoat(mesh: Mesh) {
   }
 }
 
-function addCornealReflection(material: Material, daylight: { value: number }, gaze: { value: Vector2 }) {
+function addCornealReflection(material: Material, daylight: { value: number }, gaze: { value: Vector2 }, convergence: { value: number }) {
   if (!['Iris from portrait L', 'Iris from portrait R'].includes(material.name)) return
   material.onBeforeCompile = shader => {
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
     shader.uniforms.daylight = daylight
     shader.uniforms.gaze = gaze
+    shader.uniforms.convergence = convergence
     // Same angular pupil radius as the Blender material. Only the pigment
     // moves. The iris rim and the reflected window retain their positions.
     shader.fragmentShader = `
       uniform float eyeSign;
       uniform float daylight;
       uniform vec2 gaze;
+      uniform float convergence;
       vec2 irisUv(vec2 uv) {
         // A glTF texture's vertical axis is opposite to Blender's. Highlights stay on the cornea.
         uv -= vec2(.080, -.060) * gaze;
+        uv.x += .040 * eyeSign * clamp(convergence, 0.0, 1.0);
         vec2 radial = uv - 0.5;
         float r = length(radial);
         vec2 ray = radial / max(r, 0.00001);
@@ -152,22 +155,22 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
         vec3 travel = ray / max(.12,ray.z);
         vec2 key = origin.xy + travel.xy * (.858-origin.z) - vec2(-.149,.482);
         vec2 second = origin.xy + travel.xy * (.867-origin.z) - vec2(-.261,.507);
-        vec2 lamp = origin.xy + travel.xy * (.808-origin.z) - vec2(.075,.459);
+        vec2 lamp = origin.xy + travel.xy * (.808-origin.z) - vec2(.132,.373);
         vec2 side = origin.xy + travel.xy * (.961-origin.z) - vec2(.501,.397);
-        vec2 pane = origin.xy + travel.xy * (.953-origin.z) - vec2(-.126,.602);
+        vec2 pane = origin.xy + travel.xy * (.953-origin.z) - vec2(-.150,.631);
         // Smooth these tiny reflections at phone resolutions. The falloff
         // models the convex, moist surface outside the flatter central iris.
         vec2 blur = .36 * fwidth(key);
-        vec2 bright = key / (vec2(.044,.030) + blur);
-        vec2 reveal = second / (vec2(.021,.023) + blur);
-        vec2 warm = lamp / (vec2(.022,.019) + blur);
+        vec2 bright = key / (vec2(.060,.022) + blur);
+        vec2 reveal = second / (vec2(.014,.022) + blur);
+        vec2 warm = lamp / (vec2(.024,.015) + blur);
         vec2 right = side / (vec2(.025,.038) + blur);
         vec2 sky = 1.0 - smoothstep(vec2(.236,.137), vec2(.334,.207), abs(pane));
-        float direct = 2.08 / (1.0 + pow(length(bright),5.0));
-        direct += .78 / (1.0 + pow(length(reveal),5.0));
-        float bounce = .55 / (1.0 + pow(length(warm),5.0));
+        float direct = 1.71 / (1.0 + pow(length(bright),5.0));
+        direct += .27 / (1.0 + pow(length(reveal),5.0));
+        float bounce = .30 / (1.0 + pow(length(warm),5.0));
         float other = .151 * exp(-dot(right,right));
-        vec3 room = vec3(1.,.95,.89) * (direct + .019 * sky.x * sky.y);
+        vec3 room = vec3(1.,.95,.89) * (direct + .008 * sky.x * sky.y);
         room += vec3(1.,.878,.749) * bounce + vec3(.9,.96,1.) * other;
         outgoingLight += visible * room + vec3(.0026,.0031,.0034) * smoothstep(-.16,.51,ray.y);
       #endif
@@ -228,9 +231,10 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
   const daylight = { value: 0 }
+  const convergence = { value: 0 }
   const gaze = { value: new Vector2() }
   const upperLids: { weights: number[], index: number }[] = []
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=16', () => {
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=17', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
@@ -304,7 +308,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     gltf.scene.traverse(object => {
       if (!(object instanceof Mesh)) return
       const materials = Array.isArray(object.material) ? object.material : [object.material]
-      materials.forEach(material => addCornealReflection(material, daylight, gaze))
+      materials.forEach(material => addCornealReflection(material, daylight, gaze, convergence))
       const index = object.morphTargetDictionary?.Relax
       if (index !== undefined && object.morphTargetInfluences) {
         upperLids.push({ weights: object.morphTargetInfluences, index })
@@ -344,6 +348,10 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       syncMotion()
     },
     reset: () => controls.reset(),
+    focusNear(enabled: boolean) {
+      convergence.value = enabled ? 1 : 0
+      render()
+    },
     look(name: 'left' | 'center' | 'right' | 'up') {
       gaze.value.set(name === 'left' ? -1 : name === 'right' ? 1 : 0, name === 'up' ? 1 : 0)
       render()

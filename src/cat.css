@@ -172,6 +172,12 @@
   outline-offset: 1px;
 }
 
+.cat-room-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
 .cat-room-motion {
   min-height: 44px;
   font-size: .9rem;
@@ -302,7 +308,7 @@
     max-width: none;
   }
   .cat-room-actions { grid-area: 2 / 1; }
-  .cat-room-motion { grid-area: 2 / 2; justify-self: end; }
+  .cat-room-toggles { grid-area: 2 / 2; justify-self: end; }
 }
 @media (min-width: 541px) and (max-width: 719px) and (min-height: 541px) {
   .cat-room-expressions {

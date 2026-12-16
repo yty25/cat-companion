@@ -16,6 +16,19 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第十七版 · 眼睑、视线与领毛
+
+[互动看脸](https://yty25.github.io/cat-companion/?view=face&v=17) · [双眼对比](https://yty25.github.io/cat-companion/studies/iris17/) · [切换远近](https://yty25.github.io/cat-companion/studies/iris17/#focus-distance) · [室内仰头](https://yty25.github.io/cat-companion/studies/iris17/?angle=ceiling&version=split)
+
+从眼角看起。外眼角收圆，下眼睑沿着新的弧度留了一条薄薄的泪线。虹膜上缘压暗，下缘保留蓝灰色。勾选“看近处”时，两侧虹膜略微向内靠，灯光的倒影留在角膜上。切换到斜侧面，可以看到眉上的浅色长毛和分束下垂的白领毛。
+
+两个工程都可以在 Blender 4.5 LTS 中独立打开，按 F12 渲染。
+
+- [站姿模型](https://github.com/yty25/cat-companion/releases/download/iris17/companion-iris17.blend)保留蒙皮权重和 546,291 根毛发曲线。选中 Feline skin，在自定义属性中把 Convergence 从 0 调到 1，左右虹膜各向内移动约 0.75 毫米。GazeX 和 GazeZ 调节水平和垂直视线，Daylight 调节瞳孔大小。形态键 Relax.L 和 Relax.R 可以分别调整两侧眼睑。
+- [室内仰头场景](https://github.com/yty25/cat-companion/releases/download/iris17/companion-ceiling17.blend)保留 30 根测试骨骼、约 62° 俯拍机位和室内灯带。近距注视设为 0.64，可与[另一机位的仰头渲染](https://yty25.github.io/cat-companion/studies/iris17/?angle=upward&version=split)比较。
+
+当前通过移动虹膜和瞳孔模拟注视，还不能自动追踪物体、完全闭眼或行走。体型依据照片估算，网页版为便于旋转使用简化的毛发面片。
+
 ## 第十六版 · 鼻尖、须垫与视线
 
 [互动模型](https://yty25.github.io/cat-companion/?view=face&v=16) · [鼻口对比](https://yty25.github.io/cat-companion/studies/profile16/) · [仰头对比](https://yty25.github.io/cat-companion/studies/profile16/?angle=upward&version=split) · [室内灯光](https://yty25.github.io/cat-companion/studies/profile16/#ceiling)
