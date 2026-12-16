@@ -1,0 +1,15 @@
+{
+  "master": "companion-lace32.blend",
+  "master_sha256": "2e55ecd7abbd25302893cf33e2f6ee78a30637d6dd5cdbf6139f55f63b5522cc",
+  "blender": "4.5.17 LTS",
+  "body_curves": 509091,
+  "all_curves": 546291,
+  "sampled_cards": 36600,
+  "neck_checked": 2384,
+  "neck_f32_sha256": "e1095a6b2b37df7696584685318a8ddbbe1c9f212bbece0d080b3ee89636567e",
+  "neck_new_groom": [
+    149546,
+    450818
+  ],
+  "clarity_values_verified": 23
+}

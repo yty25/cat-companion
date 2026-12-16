@@ -1,0 +1,25 @@
+{
+  "sha256": "394212ae86650e29c719fcbe095a7f9d92319318ab154a1d580d397e16f1ec79",
+  "reference_sha256": "569ee8aaa3f4d7dbe7bfdf2781466336499d7ece249e7dfbe48f60693ad7acea",
+  "identical_packed_images": 13,
+  "identical_eye_uv_and_centres": true,
+  "identical_hair_uv_draw_order": true,
+  "matching_node_material_morph_names": true,
+  "changed_vertices_over_1um": {
+    "Feline skin": 0,
+    "Nose leather": 0,
+    "Nostril -1": 0,
+    "Nostril 1": 0,
+    "Philtrum and lip corners": 0,
+    "Mystacial and brow whiskers": 0
+  },
+  "bytes_vs_chin": 228,
+  "unchanged_other_mesh_positions": true,
+  "unchanged_skin_and_whisker_morphs": true,
+  "same_strand_indices": 36600,
+  "matched_ear_cards": 3521,
+  "unchanged_curve_geometry": 34663,
+  "cards_changed_over_1um": 1905,
+  "cards_changed_tint": 2796,
+  "unchanged_cards": 33208
+}

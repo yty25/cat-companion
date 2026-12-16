@@ -1,0 +1,113 @@
+{
+  "master": "companion-lace32.blend",
+  "sha256": "2e55ecd7abbd25302893cf33e2f6ee78a30637d6dd5cdbf6139f55f63b5522cc",
+  "blender": "4.5.17 LTS",
+  "samples": [
+    "p1",
+    "p1-p2 midpoint",
+    "p2",
+    "p2-p3 midpoint",
+    "p3",
+    "p3-p4 midpoint",
+    "p4"
+  ],
+  "definition": "Negative signed nearest-surface normal distance in mm at one or more samples. Counts are per strand. Roots excluded.",
+  "count_per_pose": 36056,
+  "groups": {
+    "brows": 36056
+  },
+  "poses": {
+    "curious": {
+      "brows": {
+        "count": 36056,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 8.746242863288956e-05,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 180419,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "lift": {
+      "brows": {
+        "count": 36056,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.00041429041885976403,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 106743,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "door": {
+      "brows": {
+        "count": 36056,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.00033964797374608224,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 39991,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "sofa": {
+      "brows": {
+        "count": 36056,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.00014866923070400162,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 39991,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "portrait": {
+      "brows": {
+        "count": 36056,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.0003962128687362565,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 39991,
+        "closest_sample": "p4",
+        "indices": []
+      },
+      "contacts": []
+    },
+    "ceiling": {
+      "brows": {
+        "count": 36056,
+        "below": 0,
+        "below_tenth": 0,
+        "min_mm": 0.0003826239023396738,
+        "max_penetration_mm": 0.0,
+        "closest_curve": 106743,
+        "closest_sample": "p1",
+        "indices": []
+      },
+      "contacts": []
+    }
+  },
+  "rest_error_mm": 0.0,
+  "summary": {
+    "brows": {
+      "worst_pose": "curious",
+      "min_mm": 8.746242863288956e-05,
+      "max_penetration_mm": 0.0,
+      "below_pose_strand_pairs": 0,
+      "unique_below": 0,
+      "indices": []
+    }
+  },
+  "all_clear": true,
+  "edits_clear": true,
+  "rest_restored": true
+}

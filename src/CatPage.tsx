@@ -178,6 +178,8 @@ export default function CatPage() {
     </div>
     <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
     <p className="cat-room-note">
+      <a href={import.meta.env.BASE_URL + 'studies/lace32/?angle=front&version=split&detail=blaze#compare'}>第 32 版 · 放大看眉毛与白纹</a>
+      <br />
       <a href={import.meta.env.BASE_URL + 'studies/iris31/'}>第 31 版 Blender 对照 · 虹膜与鬓毛</a>
       <br />
       <a href={import.meta.env.BASE_URL + 'studies/chin30/orbit/'}>第 30 版 · 从 23 个角度看脸</a>

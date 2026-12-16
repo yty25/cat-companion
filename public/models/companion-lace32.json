@@ -1,0 +1,62 @@
+{
+  "revision": 32,
+  "pose": "neutral standing",
+  "dimensions": "estimated from photographs; not measured",
+  "source": "Lace 32. Recombed cheek fans and revised face pigment. Browser hair cards sample the neutral Blender coat.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/lace32/companion-lace32.blend",
+  "cage_vertices": 7722,
+  "cage_quads": 7558,
+  "triangles": 256704,
+  "meshes": 33,
+  "embedded_images": 13,
+  "bytes": 25032172,
+  "sha256": "394212ae86650e29c719fcbe095a7f9d92319318ab154a1d580d397e16f1ec79",
+  "animations": 0,
+  "scene_count": 1,
+  "deformation_check": "source/lace32/deformation-check.json",
+  "limitations": [
+    "Photograph-based proportions and inferred side profile",
+    "Standing pose with partial upper-lid movement. No production rig or action clips.",
+    "Real-time hair cards and viewer shaders approximate the native groom and corneal shading."
+  ],
+  "blender_strands": 546291,
+  "web_hair_cards": 36600,
+  "controls": [
+    "Relax.L",
+    "Relax.R",
+    "Daylight",
+    "GazeX",
+    "GazeZ",
+    "Convergence"
+  ],
+  "daylight_range": [
+    -1,
+    1
+  ],
+  "editable_sha256": "2e55ecd7abbd25302893cf33e2f6ee78a30637d6dd5cdbf6139f55f63b5522cc",
+  "lid_range": [
+    -0.15,
+    1
+  ],
+  "web_presets": [
+    "level",
+    "alert",
+    "relax",
+    "daylight",
+    "dim"
+  ],
+  "gaze_range": [
+    -1,
+    1
+  ],
+  "web_gaze": [
+    "left",
+    "center",
+    "right",
+    "up"
+  ],
+  "convergence_range": [
+    0,
+    1
+  ]
+}

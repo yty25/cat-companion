@@ -16,11 +16,31 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第三十二版 · 眉毛、白纹和耳根
+
+[转动看脸](https://yty25.github.io/cat-companion/?view=face&v=32) · [同机位放大眉心](https://yty25.github.io/cat-companion/studies/lace32/?angle=front&version=split&detail=blaze#compare) · [八组渲染对照](https://yty25.github.io/cat-companion/studies/lace32/) · [站姿母版](https://github.com/yty25/cat-companion/releases/download/lace32/companion-lace32.blend) · [校验文件](https://github.com/yty25/cat-companion/releases/download/lace32/SHA256SUMS)
+
+眉毛沿眼尾向上分束，耳根下方露出深色短毛。额头白纹有两处高低不同的毛尖，眼罩外缘更深，白色胡须垫上补了顺着胡须生长方向的细纹。保留第 31 版的眼距、鼻梁、下颌和蒙皮权重。打开 Blender 工程按 F12，可查看完整毛发。
+
+[本次梳毛](source/lace32/sweep.json)改变了 36,056 根毛发的走向和 79,782 根的颜色，两个范围有重叠。试摆中进一步修正了 1,284 根毛发。对改变走向的整组毛发复测[81 个常规姿态](source/lace32/distance32.json)和[六个特写姿态](source/lace32/angles.json)，每根取四个自由控制点和三个连线中点。采样点未见穿入皮肤，局部间距仍极小。毛根第一段、曲线全长、毛发之间和连续运动仍需检查。骨架只用于试摆，正式动作和完整闭眼尚未制作。
+
+[网页模型](https://yty25.github.io/cat-companion/models/companion-lace32.glb)使用 36,600 束轻量毛片。浏览器近看毛尖和角膜反光与 Blender 的表现有差异。保留第 30 版的取样编号，便于[核对相同位置的毛发](source/lace32/web32/README.md)。
+
+### 复现第 32 版
+
+把第 31 版站姿母版放在仓库根目录，在干净副本中用 Blender 4.5.17 LTS 运行。输出写入 `source/lace32/`。第二行生成临时试摆场景，第三行复查六个特写姿态。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-iris31.blend --python-exit-code 1 -P source/lace32/build.py
+SAVE=1 blender -b --factory-startup --disable-autoexec source/lace32/companion-lace32.blend --python-exit-code 1 -P source/lace32/room.py
+blender -b --factory-startup --disable-autoexec source/lace32/companion-lace32.blend --python-exit-code 1 -P source/lace32/verify_angles.py
+```
+
 ## 第三十一版 · 虹膜与鬓毛
 
 [八组同机位对照](https://yty25.github.io/cat-companion/studies/iris31/) · [看正脸瞳距尺](https://yty25.github.io/cat-companion/studies/iris31/?angle=front&version=split&ruler=1#compare) · [Blender 站姿母版](https://github.com/yty25/cat-companion/releases/download/iris31/companion-iris31.blend) · [校验文件](https://github.com/yty25/cat-companion/releases/download/iris31/SHA256SUMS)
 
-第 31 版保留了第 30 版的头骨、眼距、形态键和权重。12,962 根鬓毛顺着颧骨向后梳，眼睛高度的两侧外缘各收回约 6 毫米。这个数值取自正面投影中毛发坐标的 0.1% 和 99.9% 分位。虹膜上半圈增加了蓝灰色反光，保留瞳孔中心和角膜材质。实时网页仍显示第 30 版。
+第 31 版保留了第 30 版的头骨、眼距、形态键和权重。12,962 根鬓毛顺着颧骨向后梳，眼睛高度的两侧外缘各收回约 6 毫米。这个数值取自正面投影中毛发坐标的 0.1% 和 99.9% 分位。虹膜上半圈增加了蓝灰色反光，保留瞳孔中心和角膜材质。第 31 版的实时入口沿用第 30 版。
 
 [常规动作采样](source/iris31/distance31.json)与[另外六个姿态](source/iris31/angles.json)各检查口鼻、颊侧和颈部的 139,821 根毛发。每根取四个自由控制点和三段连线中点，采样处未发现穿入皮肤。根部第一段、连续曲线和动作间的过渡仍需单独检查。
 

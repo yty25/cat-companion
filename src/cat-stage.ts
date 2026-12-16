@@ -10,7 +10,8 @@ const fieldOfView = 24
 const revision = new URLSearchParams(window.location.search).get('v')
 export const legacyModel = revision === '23'
 const cedarModel = revision === '26'
-export const studyFolder = legacyModel ? 'veil23' : cedarModel ? 'cedar26' : revision === '27' ? 'silk27' : 'chin30'
+export const studyFolder = legacyModel ? 'veil23' : cedarModel ? 'cedar26' : revision === '27' ? 'silk27' : revision === '30' || revision === '31' ? 'chin30' : 'lace32'
+const fullCoat = studyFolder === 'chin30' || studyFolder === 'lace32'
 const modelUrl = import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : `models/companion-${studyFolder}.glb`)
 
 // Each lock consists of two quads, each exported as a pair of triangles.
@@ -30,9 +31,9 @@ function layerCoat(mesh: Mesh) {
   }
 
   material.onBeforeCompile = shader => {
-    if (studyFolder === 'silk27' || studyFolder === 'chin30') {
+    if (studyFolder === 'silk27' || fullCoat) {
       shader.defines = { ...shader.defines, SILK_COAT: 1 }
-      if (studyFolder === 'chin30') shader.defines.CHIN_COAT = 1
+      if (fullCoat) shader.defines.CHIN_COAT = 1
       shader.vertexShader = 'varying float silkBrow;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
         #include <begin_vertex>
         float temple = smoothstep(.009, .027, abs(position.x)) * (1. - smoothstep(.050, .068, abs(position.x)));
@@ -123,7 +124,8 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
     // Keep the historical comparison links on their original lighting.
     if (!legacyModel) shader.defines = { ...shader.defines, CEDAR_EYES: 1 }
     if (!legacyModel && !cedarModel) shader.defines = { ...shader.defines, SILK_EYES: 1 }
-    if (studyFolder === 'chin30') shader.defines = { ...shader.defines, CHIN_EYES: 1 }
+    if (fullCoat) shader.defines = { ...shader.defines, CHIN_EYES: 1 }
+    if (studyFolder === 'lace32') shader.defines = { ...shader.defines, LACE_EYES: 1 }
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
     shader.uniforms.daylight = daylight
     shader.uniforms.gaze = gaze
@@ -232,6 +234,12 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
               float shade = mix(1.19, .90, cover) + .075 * sector;
               outgoingLight += vec3(.020,.031,.046) * (1. - cover) * ring;
               outgoingLight *= mix(1., shade, ring);
+              #ifdef LACE_EYES
+                // Soften the upper lid shadow without lifting the central pupil.
+                float upper = (1. - cover) * smoothstep(.25,.32,iris) * (1. - smoothstep(.336,.418,iris));
+                float returnLight = (.76 + .24 * glimmer) * (.83 + .17 * daylight);
+                outgoingLight += vec3(.022,.034,.049) * upper * returnLight;
+              #endif
             #else
               float veil = mix(.022,.032, smoothstep(-.21,.16,film.y));
             #endif

@@ -1,0 +1,12 @@
+{
+  "bristles": 67,
+  "longest": 7,
+  "clearance_adjusted": 1284,
+  "smoothed": 25,
+  "min_turn_cos": 0.14492703681509994,
+  "moved": 36056,
+  "recolored": 79782,
+  "total_curves": 509091,
+  "mean_tip_shift_mm": 1.2614673469215631,
+  "fixed_head_weights_uv_and_shapes": "9aa5a782a1f99b41a9d31d81fd7a6ff4acd855775fea696f5bd6eba9ab9ecc49"
+}
