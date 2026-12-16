@@ -1,0 +1,250 @@
+{
+  "sha256": "eb272515fbb7e1809e8c8af6772c029a12c5a38a076d337e3262963ac3783dac",
+  "curves": 37200,
+  "root_offset_mm": 0.058,
+  "tolerance_mm": 0.0006,
+  "results": [
+    {
+      "pose": "saved",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 1.0,
+      "max_ratio": 1.0,
+      "max_travel_mm": 0.0
+    },
+    {
+      "pose": "saved",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 1.0,
+      "max_ratio": 1.0,
+      "max_travel_mm": 0.0
+    },
+    {
+      "pose": "-18,-18",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.999244749546051,
+      "max_ratio": 1.0011945962905884,
+      "max_travel_mm": 20.640670776367188
+    },
+    {
+      "pose": "-18,-18",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9993470907211304,
+      "max_ratio": 1.0007165670394897,
+      "max_travel_mm": 28.560955047607422
+    },
+    {
+      "pose": "-18,0",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9986990690231323,
+      "max_ratio": 1.0014076232910156,
+      "max_travel_mm": 18.979616165161133
+    },
+    {
+      "pose": "-18,0",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9993470907211304,
+      "max_ratio": 1.0007165670394897,
+      "max_travel_mm": 28.560955047607422
+    },
+    {
+      "pose": "-18,18",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.999058723449707,
+      "max_ratio": 1.0015496015548706,
+      "max_travel_mm": 26.981922149658203
+    },
+    {
+      "pose": "-18,18",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9993470907211304,
+      "max_ratio": 1.0007165670394897,
+      "max_travel_mm": 28.560955047607422
+    },
+    {
+      "pose": "0,-18",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.999244749546051,
+      "max_ratio": 1.0011945962905884,
+      "max_travel_mm": 20.640670776367188
+    },
+    {
+      "pose": "0,-18",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9991238713264465,
+      "max_ratio": 1.0006608963012695,
+      "max_travel_mm": 20.609882354736328
+    },
+    {
+      "pose": "0,0",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9986990690231323,
+      "max_ratio": 1.0014076232910156,
+      "max_travel_mm": 18.979616165161133
+    },
+    {
+      "pose": "0,0",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9991238713264465,
+      "max_ratio": 1.0006608963012695,
+      "max_travel_mm": 20.609882354736328
+    },
+    {
+      "pose": "0,18",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.999058723449707,
+      "max_ratio": 1.0015496015548706,
+      "max_travel_mm": 26.981922149658203
+    },
+    {
+      "pose": "0,18",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9991238713264465,
+      "max_ratio": 1.0006608963012695,
+      "max_travel_mm": 20.609882354736328
+    },
+    {
+      "pose": "18,-18",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.999244749546051,
+      "max_ratio": 1.0011945962905884,
+      "max_travel_mm": 20.640670776367188
+    },
+    {
+      "pose": "18,-18",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9994453191757202,
+      "max_ratio": 1.000565767288208,
+      "max_travel_mm": 21.479820251464844
+    },
+    {
+      "pose": "18,0",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9986990690231323,
+      "max_ratio": 1.0014076232910156,
+      "max_travel_mm": 18.979616165161133
+    },
+    {
+      "pose": "18,0",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9994453191757202,
+      "max_ratio": 1.000565767288208,
+      "max_travel_mm": 21.479820251464844
+    },
+    {
+      "pose": "18,18",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.999058723449707,
+      "max_ratio": 1.0015496015548706,
+      "max_travel_mm": 26.981922149658203
+    },
+    {
+      "pose": "18,18",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 0.9994453191757202,
+      "max_ratio": 1.000565767288208,
+      "max_travel_mm": 21.479820251464844
+    },
+    {
+      "pose": "restore",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 1.0,
+      "max_ratio": 1.0,
+      "max_travel_mm": 0.0
+    },
+    {
+      "pose": "restore",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 1.0,
+      "max_ratio": 1.0,
+      "max_travel_mm": 0.0
+    }
+  ]
+}

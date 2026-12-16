@@ -1,0 +1,63 @@
+{
+  "master": "companion-window40.blend",
+  "master_sha256": "eb272515fbb7e1809e8c8af6772c029a12c5a38a076d337e3262963ac3783dac",
+  "reference_version": 39,
+  "reference_master_sha256": "bbbfa86de20863a1673c3ffdd378c962fe13579e0771f772cac8afb202a0d85f",
+  "blender": "4.5.17 LTS",
+  "changed_fingerprints": [
+    "iris_L",
+    "iris_R",
+    "iris_cornea"
+  ],
+  "source_signature": "5b8ca95aa698b35c6e419c01abbd6de6b2d9f6e0e99d2f343f0b50f12c27615e",
+  "iris_nodes_verified": 397,
+  "packed_images": 13,
+  "blender_eyes": {
+    "window_scale": [
+      7.5,
+      1.0,
+      18.64
+    ],
+    "reflection_energy": 0.105,
+    "ambient": 0.0165,
+    "shade_plane": -0.356,
+    "fold": 0.158,
+    "penumbra": [
+      0.053,
+      0.035
+    ],
+    "floor": 0.151,
+    "L": {
+      "daylight": [
+        0.082,
+        0.36
+      ],
+      "interior": [
+        0.485,
+        0.006
+      ],
+      "return_gain": 0.009,
+      "arc_gain": 0.34,
+      "sky_gain": 0.65
+    },
+    "R": {
+      "daylight": [
+        0.082,
+        0.36
+      ],
+      "interior": [
+        0.485,
+        0.006
+      ],
+      "return_gain": 0.009,
+      "arc_gain": 0.4,
+      "sky_gain": 0.65
+    },
+    "panes": 5,
+    "pane_translation_mm": [
+      39,
+      0,
+      -135
+    ]
+  }
+}

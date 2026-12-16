@@ -1,0 +1,10 @@
+{
+  "strands": 546291,
+  "moved": 32955,
+  "offsets": "uint32 ids, then five float32 XYZ deltas per moved strand",
+  "exposure": "uint8 at control 0,1,3,4",
+  "files": {
+    "companion-window40-light.bin": "6a19b5079df5809c26d61dbdc0b09cf190c3e781f029df37554b941638c2070a",
+    "companion-window40-motion.bin": "433ac8fbdd595a0b0a88bd430a1090fbb2783096a6c38a32cc24a5bae35e8fd2"
+  }
+}

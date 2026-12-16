@@ -6,19 +6,24 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
+import { loadStrands, pointCount, strandCount } from './strand-coat'
+
 const fieldOfView = 24
-const revision = new URLSearchParams(window.location.search).get('v') || '39'
+const revision = new URLSearchParams(window.location.search).get('v') || '40'
 const studyFolders = new Map([
+  ['40', 'window40'],
   ['39', 'silvertip39'], ['38', 'helix38'], ['33', 'glass33'], ['32', 'lace32'],
   ['31', 'chin30'], ['30', 'chin30'], ['27', 'silk27'], ['26', 'cedar26'], ['23', 'veil23'],
 ])
 export const studyFolder = studyFolders.get(revision) ?? 'glass33'
 export const legacyModel = studyFolder === 'veil23'
 const cedarModel = studyFolder === 'cedar26'
-const helixEyes = studyFolder === 'silvertip39' || studyFolder === 'helix38'
+const windowEyes = studyFolder === 'window40'
+const helixEyes = windowEyes || studyFolder === 'silvertip39' || studyFolder === 'helix38'
 const glassEyes = helixEyes || studyFolder === 'glass33'
 const fullCoat = studyFolder === 'chin30' || studyFolder === 'lace32' || glassEyes
-const modelUrl = import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : `models/companion-${studyFolder}.glb`)
+export const complete = windowEyes && new URLSearchParams(window.location.search).get('quality') !== 'lite'
+const modelUrl = complete ? import.meta.env.BASE_URL + 'models/companion-window40-full.glb' : import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : `models/companion-${studyFolder}.glb`)
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -132,6 +137,7 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
     if (!legacyModel && !cedarModel) shader.defines = { ...shader.defines, SILK_EYES: 1 }
     if (fullCoat) shader.defines = { ...shader.defines, CHIN_EYES: 1 }
     if (studyFolder === 'lace32' || glassEyes) shader.defines = { ...shader.defines, LACE_EYES: 1 }
+    if (windowEyes) shader.defines = { ...shader.defines, WINDOW_EYES: 1 }
     if (helixEyes) shader.defines = { ...shader.defines, HELIX_EYES: 1 }
     if (glassEyes) shader.defines = { ...shader.defines, GLASS_EYES: 1 }
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
@@ -203,10 +209,20 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
         vec2 lamp = origin.xy + travel.xy * (.808-origin.z) - vec2(.132,.373);
         vec2 side = origin.xy + travel.xy * (.961-origin.z) - vec2(.501,.397);
         vec2 pane = origin.xy + travel.xy * (.953-origin.z) - vec2(-.126,.602);
+        #ifdef WINDOW_EYES
+          // The five physical window surfaces move together, independently of the lamp.
+          vec2 shift = vec2(.039,-.135);
+          key -= shift;
+          second -= shift;
+          pane -= shift;
+        #endif
         // Smooth these tiny reflections at phone resolutions. The falloff
         // models the convex, moist surface outside the flatter central iris.
         vec2 blur = .36 * fwidth(key);
         vec2 bright = key / (vec2(.073,.038) + blur);
+        #ifdef WINDOW_EYES
+          bright = key / (vec2(.091,.048) + blur);
+        #endif
         vec2 reveal = second / (vec2(.014,.022) + blur);
         vec2 warm = lamp / (vec2(.020,.015) + blur);
         vec2 right = side / (vec2(.025,.038) + blur);
@@ -224,7 +240,13 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
             // space. Keep the smaller, warm lamp reflection independent.
             float sill = smoothstep(-.86, -.44, bright.y - .09 * bright.x);
             float drape = smoothstep(-.97, -.61, bright.x + .055 * sin(4. * bright.y));
-            room -= vec3(.888,.934,1.) * direct * (.53 * (1. - sill * drape));
+            #ifdef WINDOW_EYES
+              vec2 cut = origin.xy + travel.xy * (.356-origin.z);
+              float blind = mix(1.,.151,smoothstep(.035,.053,cut.x+.158*cut.y));
+              room -= vec3(.888,.934,1.) * direct * (1.-.91*blind*(.68+.32*sill));
+            #else
+              room -= vec3(.888,.934,1.) * direct * (.53 * (1. - sill * drape));
+            #endif
           #endif
           float frame = smoothstep(.035, .182, abs(bright.x + .14 * bright.y + .48));
           #ifdef GLASS_EYES
@@ -277,6 +299,11 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
                     float lowArc = (1. - smoothstep(-.19, .032, film.y))
                                  * smoothstep(.233,.305,iris) * (1. - smoothstep(.344,.404,iris));
                     outgoingLight += vec3(.018,.025,.034) * lowArc * (.84 + .16 * ridges);
+                    #ifdef WINDOW_EYES
+                      float ambient = smoothstep(-.66,.33,daylight);
+                      outgoingLight += vec3(.014,.020,.028) * lowArc * ambient;
+                      veil += .009 * ambient;
+                    #endif
                   #endif
                   veil *= .92;
                 #endif
@@ -331,7 +358,7 @@ function disposeModel(model: Object3D) {
   })
 }
 
-export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, onError: () => void) {
+export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, onError: () => void, progress: (fraction: number) => void) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.toneMapping = AgXToneMapping
   renderer.toneMappingExposure = 1.0
@@ -364,6 +391,8 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   shadow.visible = false
   scene.add(key, fill, shadow, cat)
 
+  const controller = new AbortController()
+  let coat: Awaited<ReturnType<typeof loadStrands>> | null = null
   let model: Object3D | undefined
   const faceTarget = new Vector3()
   let portraitDistance = 0
@@ -372,7 +401,17 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   let animation = 0
 
   // Keep the brush inside the frame when rotating to either side on a phone.
+  // Merge quick successive control changes into one full-resolution draw.
+  let drawFrame = 0
   function render() {
+    if (disposed) return
+    if (complete) {
+      if (!drawFrame) drawFrame = requestAnimationFrame(draw)
+    } else draw()
+  }
+  function draw() {
+    drawFrame = 0
+    if (disposed) return
     const widthFactor = Math.abs(Math.sin(controls.getAzimuthalAngle()))
     const profile = Math.max(0, (widthFactor - .4) / .6)
     const fit = controls.target.distanceTo(faceTarget) < .001 ? 1 : 1 + .26 * profile
@@ -384,7 +423,13 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     }
     renderer.render(scene, camera)
   }
+  let lastMotion = 0
   const animate = (time: number) => {
+    if (complete && time - lastMotion < 80) {
+      animation = requestAnimationFrame(animate)
+      return
+    }
+    lastMotion = time
     cat.scale.y = 1 + Math.sin(time * .002) * .006
     render()
     animation = requestAnimationFrame(animate)
@@ -413,19 +458,35 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   observer.observe(canvas)
   controls.addEventListener('change', render)
   document.addEventListener('visibilitychange', syncMotion)
-  new GLTFLoader().load(modelUrl, gltf => {
+  let surfacePart = 0, coatPart = 0
+  function report() {
+    if (!disposed) progress(complete ? .255 * surfacePart + .745 * coatPart : surfacePart)
+  }
+  const base = new GLTFLoader().loadAsync(modelUrl, e => {
+    if (e.total > 0) surfacePart = e.loaded / e.total
+    report()
+  })
+  const fibres = complete ? loadStrands(controller.signal, part => {coatPart = part; report()}) : Promise.resolve(null)
+  Promise.all([base, fibres]).then(([gltf, strands]) => {
+    coat = strands
+    if (coat) {
+      gltf.scene.add(coat)
+      canvas.dataset.strands = String(strandCount)
+      canvas.dataset.points = String(pointCount)
+    }
     if (disposed) {
       disposeModel(gltf.scene)
       return
     }
     const bounds = new Box3().setFromObject(gltf.scene)
+    if (coat && coat.geometry.boundingBox) bounds.union(coat.geometry.boundingBox)
     if (bounds.isEmpty()) {
       disposeModel(gltf.scene)
       onError()
       return
     }
     gltf.scene.traverse(object => {
-      if (!(object instanceof Mesh)) return
+      if (!(object instanceof Mesh) || object === coat) return
       const materials = Array.isArray(object.material) ? object.material : [object.material]
       materials.forEach(material => addCornealReflection(material, daylight, gaze, convergence))
       const index = object.morphTargetDictionary?.Relax
@@ -442,15 +503,15 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     cat.add(model)
     const extent = Math.max(size.x, size.y, size.z)
     const projectedWidth = size.x * .92 + size.z * .40
-    const distance = Math.max(size.y, projectedWidth) * .57 / Math.tan(fieldOfView * Math.PI / 360) + .08
+    const distance = Math.max(size.y, projectedWidth) * (complete ? .49 : .57) / Math.tan(fieldOfView * Math.PI / 360) + .08
     shadow.visible = true
     // The baked footprint includes a 9 cm border on each side in model space.
     shadow.scale.set(size.x + .18, size.z + .18, 1)
-    controls.target.set(-size.x * .07, size.y * .51, size.z * .023)
+    controls.target.set(-size.x * (complete ? .015 : .07), size.y * .51, size.z * .023)
     camera.position.copy(controls.target).add(new Vector3(distance * .40, distance * .16, distance * .92))
     // The landmark sits on the nose bridge of the standing mesh (glTF metres).
     faceTarget.set(0, .274, .241).add(model.position)
-    portraitDistance = size.y * 1.12
+    portraitDistance = size.y * (complete ? 1.23 : 1.12)
     controls.minDistance = size.y * .52
     controls.maxDistance = extent * 4.5
     controls.enabled = true
@@ -459,7 +520,13 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     resize()
     syncMotion()
     onReady()
-  }, undefined, () => { if (!disposed) onError() })
+  }).catch(error => {
+    controller.abort()
+    if (!disposed) {
+      console.error('Could not prepare cat', error)
+      onError()
+    }
+  })
 
   return {
     setMotion(enabled: boolean) {
@@ -479,6 +546,7 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       daylight.value = name === 'daylight' ? 1 : name === 'relax' ? .12 : name === 'dim' ? -1 : 0
       const fall = name === 'alert' ? -.175 : name === 'relax' ? 1 : name === 'daylight' ? .15 : name === 'dim' ? .11 : 0
       for (const { weights, index } of upperLids) weights[index] = fall
+      if (coat) coat.material.uniforms.fall.value = fall
       render()
     },
     portrait() {
@@ -499,6 +567,8 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     },
     dispose() {
       disposed = true
+      controller.abort()
+      cancelAnimationFrame(drawFrame)
       cancelAnimationFrame(animation)
       document.removeEventListener('visibilitychange', syncMotion)
       observer.disconnect()

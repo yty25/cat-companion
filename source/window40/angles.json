@@ -1,0 +1,295 @@
+{
+  "poses": {
+    "neutral": {
+      "misses": 0,
+      "maximum_miss_mm": 0.0,
+      "coat": {
+        "Tear meniscus.L": {
+          "box_candidates": 410,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Tear meniscus.R": {
+          "box_candidates": 354,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.L": {
+          "box_candidates": 9703,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.R": {
+          "box_candidates": 8648,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.L": {
+          "box_candidates": 8594,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.R": {
+          "box_candidates": 7192,
+          "contacts": [],
+          "self_intersections": 0
+        }
+      }
+    },
+    "front": {
+      "misses": 0,
+      "maximum_miss_mm": 0.0,
+      "coat": {
+        "Tear meniscus.L": {
+          "box_candidates": 410,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Tear meniscus.R": {
+          "box_candidates": 352,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.L": {
+          "box_candidates": 9744,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.R": {
+          "box_candidates": 8700,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.L": {
+          "box_candidates": 8484,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.R": {
+          "box_candidates": 7125,
+          "contacts": [],
+          "self_intersections": 0
+        }
+      }
+    },
+    "curious": {
+      "misses": 0,
+      "maximum_miss_mm": 0.0,
+      "coat": {
+        "Tear meniscus.L": {
+          "box_candidates": 100,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Tear meniscus.R": {
+          "box_candidates": 792,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.L": {
+          "box_candidates": 6094,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.R": {
+          "box_candidates": 4701,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.L": {
+          "box_candidates": 4955,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.R": {
+          "box_candidates": 4164,
+          "contacts": [],
+          "self_intersections": 0
+        }
+      }
+    },
+    "lift": {
+      "misses": 0,
+      "maximum_miss_mm": 0.0,
+      "coat": {
+        "Tear meniscus.L": {
+          "box_candidates": 363,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Tear meniscus.R": {
+          "box_candidates": 544,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.L": {
+          "box_candidates": 6037,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.R": {
+          "box_candidates": 5515,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.L": {
+          "box_candidates": 5275,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.R": {
+          "box_candidates": 4760,
+          "contacts": [],
+          "self_intersections": 0
+        }
+      }
+    },
+    "door": {
+      "misses": 0,
+      "maximum_miss_mm": 0.0,
+      "coat": {
+        "Tear meniscus.L": {
+          "box_candidates": 772,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Tear meniscus.R": {
+          "box_candidates": 518,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.L": {
+          "box_candidates": 6362,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.R": {
+          "box_candidates": 6027,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.L": {
+          "box_candidates": 5796,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.R": {
+          "box_candidates": 5246,
+          "contacts": [],
+          "self_intersections": 0
+        }
+      }
+    },
+    "sofa": {
+      "misses": 0,
+      "maximum_miss_mm": 0.0,
+      "coat": {
+        "Tear meniscus.L": {
+          "box_candidates": 904,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Tear meniscus.R": {
+          "box_candidates": 337,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.L": {
+          "box_candidates": 5507,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.R": {
+          "box_candidates": 6007,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.L": {
+          "box_candidates": 4948,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.R": {
+          "box_candidates": 4847,
+          "contacts": [],
+          "self_intersections": 0
+        }
+      }
+    },
+    "portrait": {
+      "misses": 0,
+      "maximum_miss_mm": 0.0,
+      "coat": {
+        "Tear meniscus.L": {
+          "box_candidates": 95,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Tear meniscus.R": {
+          "box_candidates": 643,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.L": {
+          "box_candidates": 8375,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.R": {
+          "box_candidates": 7095,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.L": {
+          "box_candidates": 6133,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.R": {
+          "box_candidates": 5293,
+          "contacts": [],
+          "self_intersections": 0
+        }
+      }
+    },
+    "ceiling": {
+      "misses": 0,
+      "maximum_miss_mm": 0.0,
+      "coat": {
+        "Tear meniscus.L": {
+          "box_candidates": 876,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Tear meniscus.R": {
+          "box_candidates": 1179,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.L": {
+          "box_candidates": 5501,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Corneal film.R": {
+          "box_candidates": 5108,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.L": {
+          "box_candidates": 4781,
+          "contacts": [],
+          "self_intersections": 0
+        },
+        "Eye.R": {
+          "box_candidates": 4571,
+          "contacts": [],
+          "self_intersections": 0
+        }
+      }
+    }
+  },
+  "coat_strands": 509091,
+  "free_spans": 3,
+  "sections_per_eye": 125
+}

@@ -16,6 +16,37 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第四十版 · 完整模型与窗光
+
+[旋转看脸](https://yty25.github.io/cat-companion/?view=face&v=40) · [全身](https://yty25.github.io/cat-companion/?v=40) · [同机位对比第 39、40 版](https://yty25.github.io/cat-companion/studies/window40/) · [下载 Blender 工程](https://github.com/yty25/cat-companion/releases/tag/window40) · [文件校验值](source/window40/SHA256SUMS)
+
+首页和“看脸”默认加载完整模型，初次请求模型数据约 76 MB。拖动可以转到侧脸，双指张开能看清耳毛和胡须。为减少持续耗电，完整版初始关闭轻微呼吸，可在控制区打开。流量或显存有限时，可手动[切换轻量版](https://yty25.github.io/cat-companion/?v=40&quality=lite)。
+
+- [全部 34 件网格](source/window40/mesh40/README.md)含二级细分的皮肤和双耳，以及独立的角膜。共 304,440 个三角面，内嵌 12 张贴图。
+- [全部 546,291 根毛发](source/window40/web40/README.md)包含双耳绒毛，保留所有 2,731,455 个控制点及各点半径。放松眼睑时有 32,955 根毛发随之移动。单独打开网格 GLB 看不到毛发。
+- Blender 场景调低了角膜反射的窗光，调整日光下瞳孔亮度和虹膜下缘的蓝灰色。网页实时绘制毛发和眼部反光，阴影、透光和发丝边缘与 Cycles 渲染有差别。
+- 两份 Blender 工程都保持站姿。中性母版保留形态键、权重与可编辑毛发。放松表情工程带 30 根试摆骨骼。全身动画绑定与完整眨眼仍在制作中。
+
+### 重建第 40 版
+
+将[第 39 版中性母版](https://github.com/yty25/cat-companion/releases/download/silvertip39/companion-silvertip39.blend)放在仓库根目录，使用 Blender 4.5.17 LTS 生成两份工程。
+
+```sh
+blender -b --factory-startup --disable-autoexec companion-silvertip39.blend --python-exit-code 1 -P source/window40/build.py
+cd source/window40
+SAVE=1 NO_RENDER=1 blender -b --factory-startup --disable-autoexec companion-window40.blend --python-exit-code 1 -P rest.py
+```
+
+如需逐字节复核网站资源，请把发布的[第 40 版母版](https://github.com/yty25/cat-companion/releases/download/window40/companion-window40.blend)也放到仓库根目录，保留两个版本的原始文件名。从根目录执行以下命令，最后一步使用 NumPy 和 SciPy。
+
+```sh
+BLENDER=blender python3 source/window40/web40/build.py
+blender -b --factory-startup --disable-autoexec -t 3 companion-window40.blend --python-exit-code 1 -P source/window40/mesh40/build.py
+python3 source/window40/lighting.py source/window40/web40 source/window40/full
+```
+
+完整版使用 `mesh40` 下的 `-full.glb`、`web40` 下的 `-fur.bin` 和 `full` 下的 `-motion.bin` 与 `-light.bin`。可将它们逐个与 `public/models/` 中的同名文件比较。
+
 ## 第三十九版 · 脸颊与围脖
 
 [拖动对照第 38、39 版](https://yty25.github.io/cat-companion/studies/silvertip39/) · [下巴特写](https://yty25.github.io/cat-companion/studies/silvertip39/?angle=ruff&focus=chin#compare) · [旋转看脸](https://yty25.github.io/cat-companion/?view=face&v=39) · [下载 Blender 工程](https://github.com/yty25/cat-companion/releases/tag/silvertip39) · [文件校验值](source/silvertip39/SHA256SUMS)

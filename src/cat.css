@@ -320,3 +320,25 @@
   .cat-room-expressions > span { display: none; }
   .cat-room .cat-room-expressions button { padding-inline: 4px; }
 }
+
+.quality-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 10px;
+  margin: -4px 2px 12px;
+  font-size: .88rem;
+}
+.quality-line span {
+  color: #bad0da;
+  margin-left: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.model-links { text-align: center; font-size: .9rem; }
+.quality-line a, .model-links a { color: #b0dfed; text-underline-offset: 4px; }
+.quality-line a { font-size: .84rem; }
+@media(max-width: 420px) {
+  .quality-line, .quality-line a { font-size: .78rem; }
+  .quality-line span { margin-left: 6px; }
+}

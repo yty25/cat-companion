@@ -1,0 +1,24 @@
+{
+  "sha256": "65084b06068c04db57d0510d1d500328d8b495a8f159d868189afa66e4b41da6",
+  "reference_sha256": "2d75785b034c194e22f1848e3cebbe6d47bdef2fd10d366cc3d492aad305be01",
+  "identical_bin_chunk": true,
+  "native_comparison": {
+    "matching_local_point_sets_and_triangle_counts": 31,
+    "omitted_from_lite": [
+      "Corneal film.L",
+      "Corneal film.R"
+    ],
+    "lite_skin_triangles": 62408,
+    "native_skin_triangles": 249632
+  },
+  "bin_payload_sha256": "d2707ba42ffa5ae3f0749a590c04bb0483f05431c328773cc125315e53c8a509",
+  "identical_meshes": 33,
+  "identical_materials": 21,
+  "identical_packed_images": 13,
+  "identical_relax_position_channels": 5,
+  "changed_fields": [
+    "asset.extras",
+    "scenes[0].name"
+  ],
+  "bytes_vs_silvertip39": 568
+}

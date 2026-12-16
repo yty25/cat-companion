@@ -1,0 +1,35 @@
+{
+  "before": "bbbfa86de20863a1673c3ffdd378c962fe13579e0771f772cac8afb202a0d85f",
+  "after": "eb272515fbb7e1809e8c8af6772c029a12c5a38a076d337e3262963ac3783dac",
+  "preserved": [
+    "Nose leather",
+    "Nostril -1",
+    "Nostril 1",
+    "Philtrum and lip corners",
+    "cage_faces",
+    "coat",
+    "ear_L",
+    "ear_R",
+    "mesh",
+    "pupil_L",
+    "pupil_R",
+    "shapes",
+    "skin_weights",
+    "tear_L",
+    "tear_R",
+    "tint",
+    "vertices"
+  ],
+  "window_panels": [
+    "Window \u2022 far frame",
+    "Window \u2022 linen",
+    "Window \u2022 opening",
+    "Window \u2022 reveal",
+    "Window \u2022 sill"
+  ],
+  "displacement_m": [
+    0.039,
+    0,
+    -0.135
+  ]
+}

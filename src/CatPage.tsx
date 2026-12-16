@@ -1,14 +1,19 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Cat, ScanFace, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
-import { createCatStage, legacyModel, studyFolder } from './cat-stage'
+import { complete, createCatStage, legacyModel, studyFolder } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
 const posterUrl = import.meta.env.BASE_URL + (legacyModel
   ? (openPortrait ? 'studies/veil23/after-front.webp?v=23' : 'models/cat-companion.png?v=23')
-  : studyFolder === 'silvertip39' || studyFolder === 'helix38'
+  : studyFolder === 'window40' || studyFolder === 'silvertip39' || studyFolder === 'helix38'
     ? (openPortrait ? `studies/${studyFolder}/new-front.webp` : `models/companion-${studyFolder}.webp`)
     : `studies/${studyFolder}/${openPortrait ? 'front' : 'standing'}.webp`)
+const latest = studyFolder === 'window40'
+const altQuality = new URL(window.location.href)
+if (complete) altQuality.searchParams.set('quality', 'lite')
+else altQuality.searchParams.delete('quality')
+
 const looks = [
   { name: 'left', label: '看左' },
   { name: 'center', label: '正前' },
@@ -34,13 +39,14 @@ export default function CatPage() {
   const stage = useRef<ReturnType<typeof createCatStage> | null>(null)
   const instructions = useId()
   const [attempt, setAttempt] = useState(0)
+  const [percent, setPercent] = useState(0)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [near, setNear] = useState(false)
   const [look, setLook] = useState<Look>('center')
   const [expression, setExpression] = useState<Expression>('level')
   const [reducedBySystem, setReducedBySystem] = useState(() => window.matchMedia(motionPreference).matches)
   const [reducedByChoice, setReducedByChoice] = useState<boolean | null>(null)
-  const reducedMotion = reducedByChoice ?? reducedBySystem
+  const reducedMotion = reducedByChoice ?? (complete || reducedBySystem)
   const ready = status === 'ready'
 
   useEffect(() => {
@@ -68,7 +74,7 @@ export default function CatPage() {
         if (near) stage.current?.focusNear(true)
         if (openPortrait || near || look !== 'center' || expression !== 'level') stage.current?.portrait()
         setStatus('ready')
-      }, onError)
+      }, onError, part => setPercent(Math.min(100, Math.floor(part * 100))))
     } catch {
       onError()
     }
@@ -127,15 +133,22 @@ export default function CatPage() {
       <h1 id="cat-title">数字猫咪</h1>
       <a className="cat-room-study" href={import.meta.env.BASE_URL + `studies/${studyFolder}/`}>面部对比 ↗</a>
     </header>
+    {latest && <div className="quality-line">
+      <div><strong>{complete ? '完整模型' : '轻量模型'}</strong>
+        <span>{complete ? '546,291 根毛发' : '36,600 张毛片'}</span>
+      </div>
+      <a href={altQuality.href}>{complete ? '切换轻量版' : '切换完整版'}</a>
+    </div>}
     <div className="cat-room-viewer" data-ready={ready}>
       {!ready && <img className="cat-room-poster" src={posterUrl} alt="数字猫咪的静态预览" />}
       <canvas ref={canvas} key={attempt} className="cat-room-canvas"
         role="img" aria-label="数字猫咪的互动 3D 模型" aria-describedby={instructions}
         aria-hidden={!ready} tabIndex={ready ? 0 : -1} onKeyDown={handleKeyboard} />
-      {status === 'loading' && <p className="cat-room-status" role="status">正在加载 3D 模型…</p>}
+      {status === 'loading' && <p className="cat-room-status" role="status">{complete ? (percent === 100 ? '正在绘制完整毛发…' : '正在加载完整版 · ' + percent + '%') : '正在加载 3D 模型…'}</p>}
       {status === 'error' && <div className="cat-room-status">
         <p role="status">3D 模型暂时无法显示。当前为静态预览。</p>
         <button type="button" onClick={() => {
+          setPercent(0)
           setStatus('loading')
           setAttempt(current => current + 1)
         }}>重新加载 3D</button>
@@ -179,7 +192,13 @@ export default function CatPage() {
       </div>
     </div>
     <p id={instructions} className="cat-room-hint">拖动旋转，滚轮或双指缩放。键盘可用方向键和 <span className="cat-shortcuts">+ / −</span>。</p>
+    {latest && <p className="model-links">
+      <a href="https://github.com/yty25/cat-companion/releases/download/window40/companion-window40.blend">下载 Blender 母版</a>
+      <span> · </span><a href={import.meta.env.BASE_URL + 'studies/window40/#portrait'}>查看实渲</a>
+    </p>}
     <p className="cat-room-note">
+      <a href={import.meta.env.BASE_URL + 'studies/window40/'}>第 40 版 · 窗光与虹膜</a>
+      <br />
       <a href={import.meta.env.BASE_URL + 'studies/silvertip39/'}>第 39 版 · 脸颊与围脖</a>
       <br />
       <a href={import.meta.env.BASE_URL + 'studies/helix38/'}>第 38 版 · 耳廓与脸纹</a>
@@ -219,7 +238,7 @@ export default function CatPage() {
       <a href={import.meta.env.BASE_URL + 'studies/veil23/#ceiling'}>室内仰头</a>
       {' · '}
       <a href={import.meta.env.BASE_URL + 'studies/veil23/#window'}>窗光正脸</a>
-      <br />体型按照片估算，互动版简化了毛发。
+      <br />{complete ? '体型按照片估算。完整网格与全部发丝在浏览器中实时绘制，光照效果与 Blender 渲染略有不同。' : '体型按照片估算，当前使用轻量毛片。'}
     </p>
   </section>
 }

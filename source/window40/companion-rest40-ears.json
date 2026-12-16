@@ -1,0 +1,30 @@
+{
+  "sha256": "cf7b81409a22838993beeda9fe009b7956619c92f1733b60eb1f3ac435858c33",
+  "curves": 37200,
+  "root_offset_mm": 0.058,
+  "tolerance_mm": 0.0006,
+  "results": [
+    {
+      "pose": "saved",
+      "side": "L",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 1.0,
+      "max_ratio": 1.0,
+      "max_travel_mm": 0.0
+    },
+    {
+      "pose": "saved",
+      "side": "R",
+      "intersections": [
+        0,
+        0
+      ],
+      "min_ratio": 1.0,
+      "max_ratio": 1.0,
+      "max_travel_mm": 0.0
+    }
+  ]
+}
