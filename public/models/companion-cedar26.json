@@ -1,0 +1,62 @@
+{
+  "revision": 26,
+  "pose": "neutral standing",
+  "dimensions": "estimated from photographs; not measured",
+  "source": "Cedar 26. Raised nasal planum, shaped chin and asymmetric cheek tints. Browser materials and hair cards approximate the Blender groom.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/cedar26/companion-cedar26.blend",
+  "cage_vertices": 7722,
+  "cage_quads": 7558,
+  "triangles": 256704,
+  "meshes": 33,
+  "embedded_images": 13,
+  "bytes": 25034632,
+  "sha256": "0bf8b922935fe17facea391c6e1ef2903772b213be869cc9c576958c1217c835",
+  "animations": 0,
+  "scene_count": 1,
+  "deformation_check": "source/cedar26/deformation-check.json",
+  "limitations": [
+    "Photograph-based proportions and inferred side profile",
+    "Standing pose. Partial lid closure, no production rig or action clips.",
+    "Real-time groom uses textured hair cards"
+  ],
+  "blender_strands": 546291,
+  "web_hair_cards": 36600,
+  "controls": [
+    "Relax.L",
+    "Relax.R",
+    "Daylight",
+    "GazeX",
+    "GazeZ",
+    "Convergence"
+  ],
+  "daylight_range": [
+    -1,
+    1
+  ],
+  "editable_sha256": "a5ee33671e5af54d91af69bfcaa2f0ac42921bcf12a6b1bcbbcbfc91d0a865aa",
+  "lid_range": [
+    -0.15,
+    1
+  ],
+  "web_presets": [
+    "level",
+    "alert",
+    "relax",
+    "daylight",
+    "dim"
+  ],
+  "gaze_range": [
+    -1,
+    1
+  ],
+  "web_gaze": [
+    "left",
+    "center",
+    "right",
+    "up"
+  ],
+  "convergence_range": [
+    0,
+    1
+  ]
+}

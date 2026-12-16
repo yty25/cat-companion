@@ -16,6 +16,27 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第二十六版 · 从鼻尖到下巴
+
+[旋转查看第 26 版](https://yty25.github.io/cat-companion/?view=face&v=26) · [比较 7 组同机位渲染](https://yty25.github.io/cat-companion/studies/cedar26/) · [放大正面鼻口](https://yty25.github.io/cat-companion/studies/cedar26/?angle=front&version=split&detail=muzzle#compare) · [对照侧脸](https://yty25.github.io/cat-companion/studies/cedar26/?angle=side&version=split&detail=muzzle#compare)
+
+先看鼻尖到嘴角的曲线，再看两侧脸毛怎样接进白围脖。用滑杆对比第 25 和 26 版，或按住切换按钮查看上一版。对照页使用 Blender 渲染图。
+
+[网页模型](https://yty25.github.io/cat-companion/models/companion-cedar26.glb)约 25 MB，用 36,600 组透明毛片近似毛发。视线与瞳孔效果由网页着色器实现，单独打开 GLB 时会与网站不同。旧版可以通过[第 23 版链接](https://yty25.github.io/cat-companion/?view=face&v=23)打开。
+
+- [站姿母版](https://github.com/yty25/cat-companion/releases/download/cedar26/companion-cedar26.blend)保留可编辑的皮肤网格、毛发和蒙皮权重，适合继续建模和绑定。
+- [门后探头](https://github.com/yty25/cat-companion/releases/download/cedar26/companion-maple26.blend)在木地板、门板和圆凳之间观察歪头时的眼神。
+- [柜边暖光](https://github.com/yty25/cat-companion/releases/download/cedar26/companion-linen26.blend)可查看帘边暖光下的瞳孔、眉毛和胸前长毛。
+- [SHA256SUMS](https://github.com/yty25/cat-companion/releases/download/cedar26/SHA256SUMS) 可核对三份工程。
+
+在 Blender 4.5 中打开工程，按 F12 渲染。选中 `Feline skin`，自定义属性 `Dusk` 从 0 到 1 逐渐降低虹膜对比并偏向暖灰。`Daylight` 单独控制瞳孔收放和虹膜亮度。`GazeX`、`GazeZ` 控制视线，`Convergence` 调整近处对焦。形态键 `Relax.L`、`Relax.R` 可单独调节左右眼睑。主灯移动或变色，角膜上的窗光会跟着变。
+
+这次移动了 219 个基础网格顶点，连同鼻翼、唇线、胡须和对应的毛根一起调整。口鼻与两侧面颊的自由毛发控制点重新梳理，眼下棕白分界左右略有不同。虹膜增加了一层有明暗变化的纤维，角膜上的窗格随灯位改变。正脸瞳孔还是偏暗，侧脸下颌的过渡也有待细修。
+
+站姿母版保留原布线、蒙皮权重和毛发附着坐标。八条头颈路径上共 81 个不同采样姿势，另有 28 个大角度姿势，均未检出皮肤控制网格和细分表面自交。颈侧局部仍有拉伸，测试没有覆盖每一帧和所有毛发碰撞。两个室内工程使用试摆骨架，完整闭眼与步态尚未完成。
+
+[本版源文件与复测记录](https://github.com/yty25/cat-companion/tree/main/source/cedar26)中包含重建脚本。用 Blender 4.5.17 在后台打开第 25 版站姿母版，载入同目录的 `assemble.py` 即可另存第 26 版。建议在空目录中重建，避免覆盖自己的修改。运行同目录的 `web_coat.py` 可从第 26 版站姿母版导出网页模型。
+
 ## 第二十五版 · 门后的一眼
 
 [看六组新旧渲染，局部放大眼神、额纹和围脖](https://yty25.github.io/cat-companion/studies/opal25/) · [旋转查看第二十三版轻量模型](https://yty25.github.io/cat-companion/?view=face&v=23)

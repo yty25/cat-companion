@@ -7,7 +7,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=23'
+export const legacyModel = new URLSearchParams(window.location.search).get('v') === '23'
+const modelUrl = import.meta.env.BASE_URL + (legacyModel ? 'models/cat-companion.glb?v=23' : 'models/companion-cedar26.glb')
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -89,6 +90,8 @@ function layerCoat(mesh: Mesh) {
 function addCornealReflection(material: Material, daylight: { value: number }, gaze: { value: Vector2 }, convergence: { value: number }) {
   if (!['Iris from portrait L', 'Iris from portrait R'].includes(material.name)) return
   material.onBeforeCompile = shader => {
+    // Keep the historical comparison links on their original lighting.
+    if (!legacyModel) shader.defines = { ...shader.defines, CEDAR_EYES: 1 }
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
     shader.uniforms.daylight = daylight
     shader.uniforms.gaze = gaze
@@ -172,6 +175,19 @@ function addCornealReflection(material: Material, daylight: { value: number }, g
         float other = .044 * exp(-dot(right,right));
         vec3 room = vec3(.888,.934,1.) * (direct + .0016 * sky.x * sky.y);
         room += vec3(1.,.878,.749) * bounce + vec3(.9,.96,1.) * other;
+        #ifdef CEDAR_EYES
+          // The window divider lives in reflected light space, not on the iris texture.
+          float frame = smoothstep(.035, .182, abs(bright.x + .14 * bright.y + .48));
+          room *= mix(.05, 1., frame);
+          vec2 pigment = irisUv(vMapUv) - vec2(.5);
+          float iris = length(pigment);
+          float ring = smoothstep(.247,.309,iris) * (1. - smoothstep(.34,.46,iris));
+          float glimmer = sin(48. * pigment.x + 3. * sin(26. * pigment.y + eyeSign));
+          float cover = 1. - smoothstep(-.04,.34,film.y);
+          outgoingLight *= mix(1., .59 + .31 * cover + .074 * glimmer, ring);
+          outgoingLight += (.012 + .006 * film.y) * vec3(.87,.92,1.) *
+            (1. - smoothstep(.23,.36,iris)) * (1. + .48 * daylight);
+        #endif
         outgoingLight += visible * room + vec3(.0026,.0031,.0034) * smoothstep(-.16,.51,ray.y);
       #endif
       #include <opaque_fragment>
