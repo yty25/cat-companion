@@ -16,9 +16,37 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第十一版眼神、胸毛和站姿
+
+[互动模型](https://yty25.github.io/cat-companion/?view=face&v=11) · [眼睛近照](https://yty25.github.io/cat-companion/studies/nuance/?angle=eyes&version=split) · [站姿对照](https://yty25.github.io/cat-companion/studies/nuance/?angle=standing&version=split) · [Blender 工程](source/companion-nuance.blend)
+
+这一版调整了上眼睑下方的阴影和虹膜下缘的明暗，左右眼参考同一扇窗的实际距离计算反光。鼻翼的转折更清楚，唇角略向下。下巴两侧的胸毛向外分开，后背到臀部的过渡放缓。两版对照采用同一机位。站立时的背线仍为估计。
+
+母版使用 546,083 根毛发曲线，保留下文列出的三项神态控制。网页模型通过 36,600 张毛发面片简化显示，支持旋转、缩放和手动切换神态。打开 Blender 工程可分别调整左右眼睑。
+
+[皮肤与权重验证](source/nuance-check.json) · [眼睑测试](source/nuance-lids.json) · [角膜及虹膜检查](source/nuance-eyes.json) · [鼻翼、唇线和胡须根部](source/nuance-distances.json) · [抬头姿态检查](source/nuance-poses.json)
+
+## 第十版脸型与眼神
+
+[与第九版对照](https://yty25.github.io/cat-companion/studies/likeness/?angle=side&version=split) · [歪头和抬头](https://yty25.github.io/cat-companion/studies/likeness/#lift) · [下载 Blender 母版](source/companion-likeness.blend)
+
+新增的抬头照片能看清鼻翼、上唇中沟和下巴。第十版重塑了鼻梁和两侧须垫，收窄额头白斑的上部，调整耳廓、浅色眉毛和后颈白毛的走向。转台短片在同一模型上展示眼睑与瞳孔的变化。原照片及含原照的对照图均留在本机。
+
+在 Blender 4.5 LTS 打开工程，选中 `Feline skin`。在物体数据属性中调整形态键 `Relax.L` 和 `Relax.R`，在物体的自定义属性中调整 `Daylight`。用 Cycles 渲染查看虹膜与高光。
+
+| 神态 | 左上眼睑 | 右上眼睑 | Daylight |
+| --- | ---: | ---: | ---: |
+| 平视 | 0 | 0 | 0 |
+| 放松 | 0.85 | 0.75 | 0.12 |
+| 日光 | 0.16 | 0.075 | 1 |
+
+日光预设手动收小瞳孔。母版有 546,125 根毛发曲线，网页用 36,600 张透明毛发面片和一组联动的眼睑形变近似。下载的 GLB 保留放松形态，动态瞳孔及角膜反光由网页着色器实现。
+
+[皮肤和权重检查](source/likeness-check.json)覆盖自然站姿、抬腿、转头、摆尾和转耳。[眼睑测试](source/likeness-lids.json)检查七组开度下的眼部开口和眉毛移动。[抬头测试](source/likeness-poses.json)检查歪头与抬头时的皮肤自交。还可查看[口鼻贴合距离](source/likeness-distances.json)和[双眼可见范围](source/likeness-eyes.json)。模型的身高和侧面深度为照片估算。母版只保留权重和局部神态控制，上眼睑可降到半睁，完整闭眼和正式动作骨架尚未制作。
+
 ## 第九版眼神与毛流
 
-[互动模型正脸](https://yty25.github.io/cat-companion/?view=face&v=9) · [双眼放大对照](https://yty25.github.io/cat-companion/studies/expression/?angle=eyes&version=split) · [胸毛对照与转台视频](https://yty25.github.io/cat-companion/studies/expression/?angle=ruff&version=split) · [Blender 工程](source/companion-expression.blend)
+[双眼放大对照](https://yty25.github.io/cat-companion/studies/expression/?angle=eyes&version=split) · [胸毛对照与转台视频](https://yty25.github.io/cat-companion/studies/expression/?angle=ruff&version=split) · [Blender 工程](source/companion-expression.blend)
 
 第九版分别调整了两侧眼睑的弧线、内眼角的小块深色毛和虹膜下缘的明暗。眼睛里的窗光会随视角移动。耳根、颊毛与白色胸毛分层梳理，肩颈两侧收窄，胸前中间的毛束长一些。对照页采用相同机位的两版 Blender 渲染，可以拖动分隔线，也可以单独放大一只眼睛。
 

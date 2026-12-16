@@ -4,7 +4,13 @@ import { createCatStage } from './cat-stage'
 import './cat.css'
 
 const openPortrait = new URLSearchParams(window.location.search).get('view') === 'face'
-const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/expression/after-front.webp?v=9' : 'models/cat-companion.png?v=9')
+const posterUrl = import.meta.env.BASE_URL + (openPortrait ? 'studies/nuance/after-front.webp?v=11' : 'models/cat-companion.png?v=11')
+const expressions = [
+  { name: 'level', label: '平视' },
+  { name: 'relax', label: '放松' },
+  { name: 'daylight', label: '日光' },
+] as const
+type Expression = typeof expressions[number]['name']
 const motionPreference = '(prefers-reduced-motion: reduce)'
 const directions: Record<string, [number, number] | undefined> = {
   ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1],
@@ -16,6 +22,7 @@ export default function CatPage() {
   const instructions = useId()
   const [attempt, setAttempt] = useState(0)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [expression, setExpression] = useState<Expression>('level')
   const [reducedBySystem, setReducedBySystem] = useState(() => window.matchMedia(motionPreference).matches)
   const [reducedByChoice, setReducedByChoice] = useState<boolean | null>(null)
   const reducedMotion = reducedByChoice ?? reducedBySystem
@@ -41,7 +48,8 @@ export default function CatPage() {
     try {
       stage.current = createCatStage(element, () => {
         if (contextLost) return
-        if (openPortrait) stage.current?.portrait()
+        if (expression !== 'level') stage.current?.expression(expression)
+        if (openPortrait || expression !== 'level') stage.current?.portrait()
         setStatus('ready')
       }, onError)
     } catch {
@@ -67,6 +75,25 @@ export default function CatPage() {
     else if (event.key === '+' || event.key === '=' || event.key === '-') view.zoom(event.key !== '-')
     else return
     event.preventDefault()
+  }
+
+  function selectExpression(name: Expression) {
+    const view = stage.current
+    if (!ready || !view) return
+    view.expression(name)
+    view.portrait()
+    setExpression(name)
+  }
+
+  function handleExpressionKeys(event: KeyboardEvent<HTMLDivElement>) {
+    if (!ready || !(event.target instanceof HTMLButtonElement)) return
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    const buttons = Array.from(event.currentTarget.querySelectorAll('button'))
+    const step = event.key === 'ArrowLeft' ? -1 : 1
+    const next = buttons[(buttons.indexOf(event.target) + step + buttons.length) % buttons.length]
+    next.focus()
+    next.click()
   }
 
   return <section className="cat-room" aria-labelledby="cat-title">
@@ -95,16 +122,23 @@ export default function CatPage() {
         <button type="button" disabled={!ready} onClick={() => stage.current?.portrait()}><ScanFace size={17} aria-hidden="true" />看脸</button>
         <button type="button" disabled={!ready} onClick={() => stage.current?.reset()}><RotateCcw size={17} aria-hidden="true" />重置视角</button>
       </div>
+      <div className="cat-room-expressions" role="group" aria-label="选择神态并查看脸部近景" onKeyDown={handleExpressionKeys}>
+        <span aria-hidden="true">神态</span>
+        {expressions.map(({ name, label }) =>
+          <button type="button" key={name} data-expression={name} disabled={!ready}
+            aria-pressed={expression === name} onClick={() => selectExpression(name)}>{label}</button>
+        )}
+      </div>
       <label className="cat-room-motion">
         <input type="checkbox" checked={reducedMotion} onChange={event => setReducedByChoice(event.target.checked)} />
         减少动态效果
       </label>
     </div>
-    <p id={instructions} className="cat-room-hint">拖动转动视角，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
+    <p id={instructions} className="cat-room-hint">选神态看近景。拖动旋转，滚轮或双指缩放。键盘可用方向键和 + / −。</p>
     <p className="cat-room-note">
-      <a href={import.meta.env.BASE_URL + 'studies/expression/'}>第九版眼神与毛流</a>
+      <a href={import.meta.env.BASE_URL + 'studies/nuance/'}>第十一版对照</a>
       {' · '}
-      <a href={import.meta.env.BASE_URL + 'studies/muzzle/?angle=muzzle&version=split'}>第八版口鼻特写</a>
+      <a href={import.meta.env.BASE_URL + 'studies/nuance/#lift'}>歪头和抬头</a>
       <br />体型按照片估算，互动版简化了毛发。
     </p>
   </section>

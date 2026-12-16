@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const fieldOfView = 24
-const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=9'
+const modelUrl = import.meta.env.BASE_URL + 'models/cat-companion.glb?v=11'
 
 // Each lock consists of two quads, each exported as a pair of triangles.
 // Keep the overlapping translucent locks in depth order as the camera moves.
@@ -65,35 +65,63 @@ function layerCoat(mesh: Mesh) {
   }
 }
 
-function addCornealReflection(material: Material) {
+function addCornealReflection(material: Material, daylight: { value: number }) {
   if (!['Iris from portrait L', 'Iris from portrait R'].includes(material.name)) return
   material.onBeforeCompile = shader => {
     shader.uniforms.eyeSign = { value: material.name.endsWith('L') ? 1 : -1 }
-    shader.fragmentShader = 'uniform float eyeSign;\n' + shader.fragmentShader
+    shader.uniforms.daylight = daylight
+    // Same angular pupil radius as the Blender material. Only the pigment
+    // moves. The iris rim and the reflected window retain their positions.
+    shader.fragmentShader = `
+      uniform float eyeSign;
+      uniform float daylight;
+      vec2 irisUv(vec2 uv) {
+        vec2 radial = uv - 0.5;
+        float r = length(radial);
+        vec2 ray = radial / max(r, 0.00001);
+        float contracted = 1.0 / max(1.0, length(ray * vec2(7.69, 5.38)));
+        float pupil = mix(0.296, contracted, daylight);
+        float blend = clamp(min(r / pupil, (0.423 - r) / max(0.001, 0.423 - pupil)), 0.0, 1.0);
+        return uv + ray * blend * (0.296 - pupil);
+      }
+    ` + shader.fragmentShader
+      .replace('#include <map_fragment>', `
+        #ifdef USE_MAP
+          diffuseColor *= texture2D(map, irisUv(vMapUv));
+        #endif
+      `)
+      .replace('#include <emissivemap_fragment>', `
+        #ifdef USE_EMISSIVEMAP
+          totalEmissiveRadiance = texture2D(emissiveMap, irisUv(vEmissiveMapUv)).rgb * (0.151 + 0.44 * daylight);
+        #endif
+      `)
     // Undo the offset of the pigment within each 18.63 × 18.25 mm UV map.
     // The corneal dome still has its origin at the centre of the eyeball.
     shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
       #ifdef USE_MAP
         vec2 dome = (vMapUv - 0.5) * vec2(1.863, -1.825)
-                  + vec2(-0.024 * eyeSign - 0.026, -0.012 + 0.006 * eyeSign);
+                  + vec2(-0.069 * eyeSign - 0.014, -0.012 + 0.006 * eyeSign);
         vec3 cornea = normalize(vec3(dome, sqrt(max(0.04, 1.016064 - dot(dome, dome)))));
         vec3 sight = normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz);
-        vec3 reflected = reflect(-sight, cornea);
+        vec3 reflected = normalize(reflect(-sight, cornea) + vec3(0.03435 * eyeSign, 0.0, 0.0));
         vec3 pane = normalize(vec3(-0.206, 0.241, 1.0));
         vec3 rightward = normalize(cross(vec3(0.0, 1.0, 0.0), pane));
         vec2 offset = vec2(dot(reflected, rightward), dot(reflected, cross(pane, rightward)));
         float visible = smoothstep(0.60, 0.94, dot(reflected, pane))
                       * smoothstep(0.15, 0.72, dot(sight, cornea));
-        vec2 halfSize = vec2(0.114, 0.056);
+        vec2 halfSize = vec2(0.089, 0.049);
         vec2 blur = vec2(0.021) + 0.47 * fwidth(offset);
         vec2 edge = 1.0 - smoothstep(halfSize - blur, halfSize + blur, abs(offset));
         vec2 halo = offset / vec2(0.46, 0.22);
-        vec2 spark = (offset + vec2(0.174, 0.015)) / (vec2(0.033, 0.037) + 0.28 * fwidth(offset));
-        float glint = 2.38 * edge.x * edge.y + 0.84 * exp(-dot(spark, spark));
+        vec2 spark = (offset + vec2(0.196, 0.028)) / (vec2(0.033, 0.037) + 0.28 * fwidth(offset));
+        float glint = 2.65 * edge.x * edge.y + 1.14 * exp(-dot(spark, spark));
         vec2 bar = (offset - vec2(0.245, 0.073)) / vec2(0.029, 0.158);
-        glint += 0.041 * exp(-dot(bar, bar));
-        float sky = 0.006 * smoothstep(-0.11, 0.66, reflected.y);
-        outgoingLight += vec3(0.88, 0.95, 1.0) * (visible * (glint + 0.016 * exp(-dot(halo, halo))) + sky);
+        glint += 0.026 * exp(-dot(bar, bar));
+        vec2 distant = (offset - vec2(0.739, -0.189)) / (vec2(0.045, 0.042) + 0.26 * fwidth(offset));
+        vec2 upright = (offset - vec2(-0.225, 0.174)) / vec2(0.032, 0.185);
+        glint += 0.196 * exp(-dot(distant,distant)) + 0.059 * exp(-dot(upright,upright));
+        float sky = 0.005 * smoothstep(-0.11, 0.66, reflected.y);
+        outgoingLight += vec3(0.88, 0.95, 1.0) * (visible * (glint + 0.008 * exp(-dot(halo, halo))) + sky);
       #endif
       #include <opaque_fragment>
     `)
@@ -151,7 +179,9 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
   const fill = new DirectionalLight('#e8f1ff', .78)
   fill.position.set(1.4, .8, -1)
   const cat = new Group()
-  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=9', () => {
+  const daylight = { value: 0 }
+  const upperLids: { weights: number[], index: number }[] = []
+  const shadowMap = new TextureLoader().load(import.meta.env.BASE_URL + 'models/contact.png?v=11', () => {
     if (!disposed) render()
   })
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({
@@ -225,7 +255,11 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
     gltf.scene.traverse(object => {
       if (!(object instanceof Mesh)) return
       const materials = Array.isArray(object.material) ? object.material : [object.material]
-      materials.forEach(addCornealReflection)
+      materials.forEach(material => addCornealReflection(material, daylight))
+      const index = object.morphTargetDictionary?.Relax
+      if (index !== undefined && object.morphTargetInfluences) {
+        upperLids.push({ weights: object.morphTargetInfluences, index })
+      }
       materials.forEach(softenWhiskers)
       layerCoat(object)
     })
@@ -261,6 +295,12 @@ export function createCatStage(canvas: HTMLCanvasElement, onReady: () => void, o
       syncMotion()
     },
     reset: () => controls.reset(),
+    expression(name: 'level' | 'relax' | 'daylight') {
+      daylight.value = name === 'daylight' ? 1 : name === 'relax' ? .12 : 0
+      const fall = name === 'relax' ? 1 : name === 'daylight' ? .15 : 0
+      for (const { weights, index } of upperLids) weights[index] = fall
+      render()
+    },
     portrait() {
       if (!model) return
       controls.target.copy(faceTarget)

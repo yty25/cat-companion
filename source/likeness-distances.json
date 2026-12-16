@@ -1,0 +1,22 @@
+{
+  "Nostril 1": {
+    "median_mm": 0.04,
+    "max_mm": 0.074
+  },
+  "Nostril -1": {
+    "median_mm": 0.0392,
+    "max_mm": 0.0753
+  },
+  "alar edge": {
+    "median_mm": 0.1003,
+    "max_mm": 0.1682
+  },
+  "lip centreline": {
+    "median_mm": 0.0504,
+    "max_mm": 0.0799
+  },
+  "bristle roots": {
+    "median_mm": 0.1805,
+    "max_mm": 0.2196
+  }
+}

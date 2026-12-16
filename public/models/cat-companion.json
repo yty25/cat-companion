@@ -1,25 +1,30 @@
 {
-  "revision": 9,
+  "revision": 11,
   "pose": "neutral standing",
   "weight_kg": 4.5,
   "dimensions": "estimated from photographs; not measured",
-  "source": "Neutral standing cat. Fitted to two sets of owner photographs. Native Blender strands and a separate web groom.",
-  "editable_source": "source/companion-expression.blend",
+  "source": "Neutral standing cat. Shaped from owner photographs including the new raised-head and nape references. Native Blender strands and a separate web groom.",
+  "editable_source": "source/companion-nuance.blend",
   "cage_vertices": 7722,
   "cage_quads": 7558,
-  "triangles": 255024,
+  "triangles": 256704,
   "meshes": 33,
   "embedded_images": 13,
-  "bytes": 21103008,
-  "sha256": "61991a08dfffad68f3e198d5907002e4d57843b79fe1770560cac07a52cc11bc",
+  "bytes": 25019528,
+  "sha256": "81372454a8ba2298b98d5d2ad8cf286035a61153b11ac205145c795afb1b4d41",
   "animations": 0,
   "scene_count": 1,
-  "deformation_check": "source/expression-check.json",
+  "deformation_check": "source/nuance-check.json",
   "limitations": [
     "Photograph-based proportions and inferred side profile",
-    "Static neutral standing pose; production rig, corrective poses and action clips remain future work",
+    "Standing pose. Partial lid closure, no production rig or action clips.",
     "Real-time groom uses textured hair cards"
   ],
-  "blender_strands": 504051,
-  "web_hair_cards": 36600
+  "blender_strands": 546083,
+  "web_hair_cards": 36600,
+  "controls": [
+    "Relax.L",
+    "Relax.R",
+    "Daylight"
+  ]
 }

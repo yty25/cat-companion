@@ -1,0 +1,51 @@
+{
+  "cage_vertices": 7722,
+  "cage_faces": 7882,
+  "cage_quads": 7558,
+  "connected_components": 1,
+  "boundary_edges": 0,
+  "rest_self_intersections": 0,
+  "subdivided_rest_intersections": 0,
+  "fully_weighted_objects": 35,
+  "poses": {
+    "foreleg": {
+      "max_travel_cm": 3.414,
+      "groom_max_travel_cm": 3.376,
+      "p99_edge_ratio": 1.175,
+      "self_intersections": 0,
+      "subdivided_intersections": 0
+    },
+    "hindleg": {
+      "max_travel_cm": 2.853,
+      "groom_max_travel_cm": 2.849,
+      "p99_edge_ratio": 1.076,
+      "self_intersections": 0,
+      "subdivided_intersections": 0
+    },
+    "head_tail": {
+      "max_travel_cm": 6.891,
+      "groom_max_travel_cm": 6.835,
+      "p99_edge_ratio": 1.044,
+      "self_intersections": 0,
+      "subdivided_intersections": 0
+    }
+  },
+  "pinnae": {
+    "L": {
+      "rotation_deg": 17,
+      "root_max_error_mm": 0.00014,
+      "root_max_travel_mm": 8.4543,
+      "strands": 18600,
+      "opposite_max_offset_mm": 0.0
+    },
+    "R": {
+      "rotation_deg": -17,
+      "root_max_error_mm": 0.00014,
+      "root_max_travel_mm": 8.8749,
+      "strands": 18600,
+      "opposite_max_offset_mm": 0.0
+    }
+  },
+  "strand_count": 546125,
+  "rest_restored": true
+}
