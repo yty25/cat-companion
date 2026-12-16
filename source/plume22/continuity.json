@@ -1,0 +1,36 @@
+{
+  "baseline": "focus21",
+  "revision": "plume22",
+  "relax_targets": {
+    "Relax.L": {
+      "vertices": 57,
+      "max_movement_mm": 1.534104
+    },
+    "Relax.R": {
+      "vertices": 56,
+      "max_movement_mm": 1.483173
+    }
+  },
+  "changed_neck_weights": 754,
+  "unchanged_mesh_topology_and_rest_positions": 35,
+  "body_curve_roots_unchanged": 509091,
+  "max_evaluated_root_offset_mm": 1.71e-05,
+  "body_curves_changed": 65466,
+  "body_tints_changed": 441,
+  "pinnae": {
+    "L": {
+      "fixed_roots": 18600,
+      "max_evaluated_root_offset_mm": 0.0,
+      "unchanged_uv": true,
+      "reshaped": 0,
+      "radius_changes": 0
+    },
+    "R": {
+      "fixed_roots": 18600,
+      "max_evaluated_root_offset_mm": 0.0,
+      "unchanged_uv": true,
+      "reshaped": 0,
+      "radius_changes": 0
+    }
+  }
+}

@@ -16,6 +16,23 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第二十二版 · 低头时的眼睑与额间白毛
+
+[看正脸](https://yty25.github.io/cat-companion/?view=face&v=22) · [低头近照](https://yty25.github.io/cat-companion/studies/plume22/?angle=nook&version=split) · [放大额间白斑](https://yty25.github.io/cat-companion/studies/plume22/?angle=front&version=split) · [颈胸长毛](https://yty25.github.io/cat-companion/studies/plume22/?angle=ruff&version=split)
+
+对照页左侧为第二十一版，右侧为第二十二版。两版低头近照使用相同的机位、姿势和灯光。把分隔线拖过画面右侧的眼睛，可以看到上眼睑盖住更多虹膜，近侧眼睛仍然露出一圈蓝灰色。切到正脸，选「额间白斑」放大白毛顶端。胸前的长毛分成了长短交错的几层。
+
+- [站姿工程](https://github.com/yty25/cat-companion/releases/download/plume22/companion-plume22.blend)保留 546,291 根毛发曲线。选中 Feline skin，用形态键 Relax.L 和 Relax.R 分别调节上眼睑。自定义属性 GazeX、GazeZ、Convergence 和 Daylight 可调视线、近距会聚和瞳孔大小。
+- [低头工程](https://github.com/yty25/cat-companion/releases/download/plume22/companion-nook22.blend)保留了低头近照的头颈姿势、透视机位和景深。
+- [窗光工程](https://github.com/yty25/cat-companion/releases/download/plume22/companion-window22.blend)以稍低的机位检查白色须垫、鼻翼与眼睛反光。
+- [仰头工程](https://github.com/yty25/cat-companion/releases/download/plume22/companion-ceiling22.blend)保存了测试骨架和室内灯光。用 Blender 4.5 打开后按 F12 可重渲。
+
+两版低头近照以 900 × 1200 像素测量。计算皮肤遮挡后，远侧可见角膜的投影从 3,787 缩至 2,875 像素，近侧从 8,483 缩至 7,827 像素。测量只计算模型表面，未计毛发与景深。
+
+保留了 35 个网格的基础形状和拓扑。共调整 65,466 根毛发的曲线以及 754 个颈肩顶点的蒙皮权重。毛根附着点不变。[下载页](https://github.com/yty25/cat-companion/releases/tag/plume22)附有四个工程的 SHA-256 校验文件。
+
+侧脸深度和身体比例依照片估算。颈部大角度转动仍有拉伸，测试骨架只用于检查姿势。尚未完成闭眼、目标追踪和步行动画。网页使用简化毛发，近看细节以 Blender 渲染为准。
+
 ## 第二十一版 · 上眼睑与低头眼神
 
 [看正脸](https://yty25.github.io/cat-companion/?view=face&v=21) · [低头近照对照](https://yty25.github.io/cat-companion/studies/focus21/?angle=nook&version=split) · [单眼近景](https://yty25.github.io/cat-companion/studies/focus21/?angle=macro&version=split) · [全身侧面](https://yty25.github.io/cat-companion/studies/focus21/?angle=flank&version=split)
