@@ -16,6 +16,21 @@ npm run build
 
 Vite 基础路径为 `/cat-companion/`，本地开发请打开输出地址下的这个路径。
 
+## 第二十一版 · 上眼睑与低头眼神
+
+[看正脸](https://yty25.github.io/cat-companion/?view=face&v=21) · [低头近照对照](https://yty25.github.io/cat-companion/studies/focus21/?angle=nook&version=split) · [单眼近景](https://yty25.github.io/cat-companion/studies/focus21/?angle=macro&version=split) · [全身侧面](https://yty25.github.io/cat-companion/studies/focus21/?angle=flank&version=split)
+
+对照页左侧为第二十版，右侧为第二十一版。拖动低头近照上的分隔线，可以看到上眼睑盖住了更多虹膜，蓝灰色集中在下缘。鼻尖下缘更圆，两侧唇线微微上提，长须向外舒展。两版使用相同的低头角度、镜头和灯光。
+
+- [站姿工程](https://github.com/yty25/cat-companion/releases/download/focus21/companion-focus21.blend)保留 546,291 根毛发曲线。选中 Feline skin，用形态键 Relax.L 和 Relax.R 分别调节上眼睑。自定义属性 GazeX、GazeZ、Convergence 和 Daylight 可调视线、近距会聚和瞳孔大小。
+- [低头工程](https://github.com/yty25/cat-companion/releases/download/focus21/companion-nook21.blend)保留了低头近照的头颈姿势、透视机位和景深。
+- [窗光工程](https://github.com/yty25/cat-companion/releases/download/focus21/companion-window21.blend)以稍低的机位检查白色须垫、鼻翼与眼睛反光。
+- [仰头工程](https://github.com/yty25/cat-companion/releases/download/focus21/companion-ceiling21.blend)保存了测试骨架和室内灯光。用 Blender 4.5 打开后按 F12 可重渲。
+
+本轮调整了 79,797 根面部毛发的走向。与第二十版比较，35 个网格的拓扑和蒙皮权重保持一致。原始毛根附着点不变，其中 18,498 根在上眼睑及眉弓一带随新曲面移动。[下载页](https://github.com/yty25/cat-companion/releases/tag/focus21)附有四个工程的 SHA-256 校验文件。
+
+侧脸深度与身体比例仍按照片估算。互动网页使用简化毛发，视线通过虹膜与瞳孔位移模拟。大幅转头仍会挤压颈侧网格，尚未完成闭眼、目标追踪或步行动画。
+
 ## 第二十版 · 鼻口、耳绒与长毛
 
 [鼻口近景](https://yty25.github.io/cat-companion/studies/velvet20/?angle=muzzle&version=split) · [正脸对照](https://yty25.github.io/cat-companion/studies/velvet20/) · [全身侧面](https://yty25.github.io/cat-companion/studies/velvet20/?angle=flank&version=split) · [互动看脸](https://yty25.github.io/cat-companion/?view=face&v=20)

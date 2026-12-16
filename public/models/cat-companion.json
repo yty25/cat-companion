@@ -1,20 +1,20 @@
 {
-  "revision": 20,
+  "revision": 21,
   "pose": "neutral standing",
   "weight_kg": 4.5,
   "dimensions": "estimated from photographs; not measured",
-  "source": "Neutral standing cat with tapered pink nose, soft whisker pads, ear tufts, layered saddle and haunch fur, grey-blue irises and lamp-driven highlights, adjustable gaze, near-focus convergence, upper lids and pupil size. Native Blender hairs and a separate web groom.",
-  "editable_source": "https://github.com/yty25/cat-companion/releases/download/velvet20/companion-velvet20.blend",
+  "source": "Neutral standing cat with asymmetric eyelid arcs, a softened pink nose, long swept whiskers, blended brow and muzzle fur, grey-blue irises and lamp-driven highlights, adjustable gaze, near-focus convergence, upper lids and pupil size. Native Blender hairs and a separate web groom.",
+  "editable_source": "https://github.com/yty25/cat-companion/releases/download/focus21/companion-focus21.blend",
   "cage_vertices": 7722,
   "cage_quads": 7558,
   "triangles": 256704,
   "meshes": 33,
   "embedded_images": 13,
-  "bytes": 25028200,
-  "sha256": "5b7b3304d058e0e7bb4eb4a90a4e8e8ba1148bccfc9065caa7b6b1b420aa2397",
+  "bytes": 25024544,
+  "sha256": "835043d72f227219ce47e0db3c58831a299f26057332353df38b5f07e8553f9a",
   "animations": 0,
   "scene_count": 1,
-  "deformation_check": "source/velvet20/deformation-check.json",
+  "deformation_check": "source/focus21/deformation-check.json",
   "limitations": [
     "Photograph-based proportions and inferred side profile",
     "Standing pose. Partial lid closure, no production rig or action clips.",
@@ -34,7 +34,7 @@
     -1,
     1
   ],
-  "editable_sha256": "c9ea138e71baf5b12c263af1d5ad1e429f1a7fdfdf10ebade0359cd72fc8958c",
+  "editable_sha256": "0073dbfc7101c50d196c8d3c54eebd8d835f26df83d6b1397ea3d9ab51f2b83d",
   "lid_range": [
     -0.15,
     1

@@ -1,0 +1,33 @@
+{
+  "baseline": "velvet20",
+  "revision": "focus21",
+  "lid_cage_vertices_over_1um": 126,
+  "peak_lid_delta_mm": 1.253151,
+  "same_mesh_topology_and_weights": 35,
+  "adjusted_mesh_vertices_in": [
+    "Mystacial and brow whiskers",
+    "Nose leather",
+    "Philtrum and lip corners"
+  ],
+  "body_curve_roots_unchanged": 509091,
+  "evaluated_roots_following_eyelids": 18498,
+  "max_evaluated_root_offset_mm": 1.0183299,
+  "body_curves_changed": 79797,
+  "body_tints_changed": 99002,
+  "pinnae": {
+    "L": {
+      "fixed_roots": 18600,
+      "max_evaluated_root_offset_mm": 0.0,
+      "unchanged_uv": true,
+      "reshaped": 0,
+      "radius_changes": 0
+    },
+    "R": {
+      "fixed_roots": 18600,
+      "max_evaluated_root_offset_mm": 0.0,
+      "unchanged_uv": true,
+      "reshaped": 0,
+      "radius_changes": 0
+    }
+  }
+}
