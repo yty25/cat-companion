@@ -1,0 +1,50 @@
+{
+  "Nostril 1": {
+    "median_mm": 0.0337,
+    "max_mm": 0.0947
+  },
+  "Nostril -1": {
+    "median_mm": 0.0331,
+    "max_mm": 0.0727
+  },
+  "alar edge": {
+    "median_mm": 0.1064,
+    "max_mm": 0.1663
+  },
+  "lip centreline": {
+    "median_mm": 0.0674,
+    "max_mm": 0.085
+  },
+  "bristle roots": {
+    "median_mm": 0.165,
+    "max_mm": 0.2195
+  },
+  "brows L1.0 R1.0": {
+    "min_burial_mm": 0.0953,
+    "max_burial_mm": 0.2195
+  },
+  "brows L0.5 R0.5": {
+    "min_burial_mm": 0.0953,
+    "max_burial_mm": 0.2198
+  },
+  "brows L0.25 R0.75": {
+    "min_burial_mm": 0.0953,
+    "max_burial_mm": 0.2195
+  },
+  "brows L0.75 R0.25": {
+    "min_burial_mm": 0.0953,
+    "max_burial_mm": 0.2195
+  },
+  "brows L1.0 R0.0": {
+    "min_burial_mm": 0.0953,
+    "max_burial_mm": 0.2195
+  },
+  "brows L0.0 R1.0": {
+    "min_burial_mm": 0.0953,
+    "max_burial_mm": 0.2195
+  },
+  "brows L0.0 R0.0": {
+    "min_burial_mm": 0.0953,
+    "max_burial_mm": 0.2195
+  }
+}
